@@ -1,5 +1,5 @@
 {
- "generated_at": "20261201T105012Z",
+ "generated_at": "20261201T105736Z",
  "data_as_of": "2026-11-30",
  "rules": {
   "rules_version": "1.0",
@@ -8,8 +8,8 @@
  "market": {
   "light": "red",
   "vol_percentile": 0.95482,
-  "var95_1d": 0.048839,
-  "vol_1d_ann": 0.473523,
+  "var95_1d": 0.048841,
+  "vol_1d_ann": 0.473526,
   "exposure_cap": 0.4,
   "exposure_band": "D",
   "v2_weight": 0.25,
@@ -165,7 +165,7 @@
    "risk": {
     "level": "green",
     "vol_1d_ann": 0.321299,
-    "var95": 0.029005,
+    "var95": 0.029004,
     "vol_percentile": 0.420602,
     "beta_1y": 0.24609,
     "ret_1m": 0.015359,
@@ -187,10 +187,10 @@
    "from_high_260d": -0.1217,
    "risk": {
     "level": "yellow",
-    "vol_1d_ann": 0.329209,
+    "vol_1d_ann": 0.329208,
     "var95": 0.02965,
     "vol_percentile": 0.668425,
-    "beta_1y": 0.518511,
+    "beta_1y": 0.51851,
     "ret_1m": -0.079222,
     "from_52w_high": -0.121732
    }
@@ -210,8 +210,8 @@
    "from_high_260d": -0.3624,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 1.158321,
-    "var95": 0.098897,
+    "vol_1d_ann": 1.158322,
+    "var95": 0.098898,
     "vol_percentile": 0.962205,
     "beta_1y": 1.591666,
     "ret_1m": -0.286015,
@@ -234,7 +234,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.54072,
-    "var95": 0.048385,
+    "var95": 0.048386,
     "vol_percentile": 0.961855,
     "beta_1y": 0.741323,
     "ret_1m": 0.039955,
@@ -349,7 +349,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.858215,
-    "var95": 0.074576,
+    "var95": 0.074575,
     "vol_percentile": 0.955553,
     "beta_1y": 1.570153,
     "ret_1m": -0.208656,
@@ -372,7 +372,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 1.125463,
-    "var95": 0.099294,
+    "var95": 0.099295,
     "vol_percentile": 0.990979,
     "beta_1y": 2.562374,
     "ret_1m": -0.357011,
@@ -418,7 +418,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.752455,
-    "var95": 0.070395,
+    "var95": 0.070394,
     "vol_percentile": 0.975125,
     "beta_1y": 1.542659,
     "ret_1m": 0.047859,
@@ -579,7 +579,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.639647,
-    "var95": 0.061294,
+    "var95": 0.061295,
     "vol_percentile": 0.957389,
     "beta_1y": 0.895069,
     "ret_1m": -0.292785,
@@ -763,7 +763,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.815738,
-    "var95": 0.077332,
+    "var95": 0.077331,
     "vol_percentile": 0.992535,
     "beta_1y": 1.681486,
     "ret_1m": -0.152819,

@@ -1,5 +1,5 @@
 {
- "as_of": "20261201T105012Z",
+ "as_of": "20261201T105736Z",
  "settings": {
   "var_level": 0.05,
   "min_days_var": 250,
@@ -149,7 +149,7 @@
   }
  },
  "last_run": {
-  "forecasts_added": 15,
+  "forecasts_added": 0,
   "new_var_breaches": []
  },
  "panel": {
