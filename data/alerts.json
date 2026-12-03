@@ -1,19 +1,38 @@
 {
- "as_of": "20261203T012130Z",
- "events": [],
- "recent": [],
+ "as_of": "20261203T213225Z",
+ "events": [
+  {
+   "type": "cap_band_change",
+   "date": "2026-12-03",
+   "from": "D",
+   "to": "C",
+   "confirmed_closes": 2,
+   "cap_to": 0.5
+  }
+ ],
+ "recent": [
+  {
+   "type": "cap_band_change",
+   "date": "2026-12-03",
+   "from": "D",
+   "to": "C",
+   "confirmed_closes": 2,
+   "cap_to": 0.5,
+   "run": "20261203T213225Z"
+  }
+ ],
  "state": {
   "light": {
    "confirmed": "red",
    "candidate": null,
    "count": 0,
-   "last_date": "2026-12-02"
+   "last_date": "2026-12-03"
   },
   "cap": {
-   "confirmed": "D",
-   "candidate": "C",
-   "count": 1,
-   "last_date": "2026-12-02"
+   "confirmed": "C",
+   "candidate": null,
+   "count": 0,
+   "last_date": "2026-12-03"
   }
  }
 }
