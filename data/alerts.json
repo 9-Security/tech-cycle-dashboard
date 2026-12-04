@@ -1,15 +1,6 @@
 {
- "as_of": "20261203T213225Z",
- "events": [
-  {
-   "type": "cap_band_change",
-   "date": "2026-12-03",
-   "from": "D",
-   "to": "C",
-   "confirmed_closes": 2,
-   "cap_to": 0.5
-  }
- ],
+ "as_of": "20261204T110221Z",
+ "events": [],
  "recent": [
   {
    "type": "cap_band_change",
