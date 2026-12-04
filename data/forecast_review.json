@@ -1,5 +1,5 @@
 {
- "as_of": "20261204T110221Z",
+ "as_of": "20261204T114058Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -136,7 +136,7 @@
    "by_level": {
     "red": {
      "n": 72,
-     "realized_vol_ann": 0.839718233202949,
+     "realized_vol_ann": 0.8397182332029489,
      "forecast_vol_ann": 0.8469842081678264
     }
    },
@@ -414,6 +414,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 18
+  "forecasts_added": 0
  }
 }
