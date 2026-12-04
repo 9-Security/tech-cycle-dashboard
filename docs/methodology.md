@@ -558,6 +558,12 @@ No hysteresis is applied to the light or the cap now (changing the light's rule 
 
 *Effect of amendment 1 (computed after it was registered; context only).* With the 2-close confirmation, light alerts fall from about 20 to 10 a year and cap-band alerts from about 22 to 12 (median run of the confirmed level 9 trading days instead of 3). The share of confirmed changes reversed within 5 trading days is still 34% (light) and 30% (cap), at or just above the 30% review line; no further change is made on this result (choosing a longer confirmation now would be fitted to it).
 
+### 21b. Only closed VIX sessions in the site's signals (2026-12-04)
+
+**Found:** the 2026-12-04 11:40 UTC refresh (before the US open) published provisional signals with `vix_last` 20.16, a 2026-12-04 `^VIX` value that was not a close, while `^NDX`/XLK still ended on 2026-12-03 (health `sources`: VIX 2026-12-04, XLK 2026-12-03). `^VIX` quotes outside the US session, and the session guard only looks at `^NDX`. The range feed already dropped unfinished VIX bars (§ 22); the main pipeline did not.
+
+**Fix:** right after fetching, `cli.final_vix` keeps only VIX bars whose US session has closed (`bar_is_final("US", ...)`, the rule of the forecast ledgers and the feed), unless `--allow-intraday` is passed. The provisional regime and signals therefore change only with the US close. Month-end weights, the backtest and every `model_id` are unchanged: historical bars are all final, and the filter sits in the run, not in the hashed model code.
+
 ## 22. Data feed for a private agent paper-trading range (2026-11-24)
 
 `data/feed.json` (schema `range-feed/1`, module `engine/tcd/feed.py`) is a compact, read-only feed for the owner's **private** simulation range, where AI agents submit target weights and are settled on later closes. It holds:

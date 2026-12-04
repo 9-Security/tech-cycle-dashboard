@@ -228,3 +228,17 @@ def test_session_guard():
     assert not session_in_progress("US", d, datetime(2024, 1, 3, 22, 15, tzinfo=timezone.utc))  # after the close
     assert session_in_progress("TW", d, datetime(2024, 1, 3, 2, 0, tzinfo=timezone.utc))        # 10:00 Taipei
     assert not session_in_progress("TW", d, datetime(2024, 1, 3, 7, 7, tzinfo=timezone.utc))    # 15:07 Taipei
+
+
+def test_final_vix_drops_unfinished_same_day_bar():
+    # 2026-12-04 11:40 UTC (before the US open): ^VIX already had a 2026-12-04 bar
+    # (20.16) while ^NDX/XLK ended 2026-12-03; the provisional signals used it.
+    import pandas as pd
+    from tcd.cli import final_vix
+    v = pd.Series([18.46, 20.16], index=pd.DatetimeIndex(["2026-12-03", "2026-12-04"]))
+    pre_open = final_vix(v, datetime(2026, 12, 4, 11, 40, tzinfo=timezone.utc))
+    assert list(pre_open.index.strftime("%Y-%m-%d")) == ["2026-12-03"] and pre_open.iloc[-1] == 18.46
+    in_session = final_vix(v, datetime(2026, 12, 4, 18, 0, tzinfo=timezone.utc))
+    assert in_session.index[-1] == pd.Timestamp("2026-12-03")
+    after_close = final_vix(v, datetime(2026, 12, 4, 22, 15, tzinfo=timezone.utc))
+    assert after_close.index[-1] == pd.Timestamp("2026-12-04")
