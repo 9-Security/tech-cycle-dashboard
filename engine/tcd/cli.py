@@ -83,6 +83,20 @@ def session_in_progress(market: str, last_bar: pd.Timestamp, now_utc: datetime) 
     return not ledger.bar_is_final(market, str(pd.Timestamp(last_bar).date()), now_utc)
 
 
+def final_vix(vix: pd.Series, now_utc: datetime) -> pd.Series:
+    """Drop VIX bars whose US session has not closed. ^VIX quotes before the US open
+    (and during the session), so a run at e.g. 11:40 UTC would otherwise carry an
+    unfinished same-day value into the provisional signals while ^NDX/XLK still end
+    the day before. Same rule as the range feed (feed.py) and the forecast ledgers."""
+    if not len(vix):
+        return vix
+    keep = [ledger.bar_is_final("US", str(pd.Timestamp(d).date()), now_utc) for d in vix.index]
+    dropped = len(vix) - sum(keep)
+    if dropped:
+        log.info("VIX: %d unfinished bar(s) left out (last %s)", dropped, pd.Timestamp(vix.index[-1]).date())
+    return vix[keep]
+
+
 def refresh(args: argparse.Namespace) -> int:
     cfg = EngineConfig()
     issues: list[dict] = []  # failures of report-only blocks; the core model is fail-closed
@@ -101,6 +115,8 @@ def refresh(args: argparse.Namespace) -> int:
         log.warning("US session in progress (last bar %s is not final): nothing written. "
                     "Re-run after the close, or pass --allow-intraday.", last_bar.date())
         return 0
+    if not args.allow_intraday:
+        raw.vix = final_vix(raw.vix, now)  # only closed sessions, like ^NDX/XLK and the range feed
     log.info("building PIT monthly panel")
     panel = build_panel(raw, cfg.features)
     bt = prepare(panel, cfg.backtest)
