@@ -1,5 +1,5 @@
 {
- "as_of": "20261205T033814Z",
+ "as_of": "20261205T044404Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -542,8 +542,8 @@
   }
  },
  "updated": {
-  "US": "20261205T033814Z",
-  "TW": "20261205T033814Z"
+  "US": "20261205T044404Z",
+  "TW": "20261205T044404Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
