@@ -1,5 +1,5 @@
 {
- "as_of": "20261205T013145Z",
+ "as_of": "20261205T033814Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -62,17 +62,17 @@
    "by_level": {
     "green": {
      "n": 5,
-     "realized_vol_ann": 0.1370134242045027,
+     "realized_vol_ann": 0.13701342420450263,
      "forecast_vol_ann": 0.3066688204501397
     },
     "red": {
      "n": 34,
-     "realized_vol_ann": 0.7141312806627303,
+     "realized_vol_ann": 0.7141312806627301,
      "forecast_vol_ann": 0.7864808037940659
     },
     "yellow": {
      "n": 11,
-     "realized_vol_ann": 0.31756831236259403,
+     "realized_vol_ann": 0.317568312362594,
      "forecast_vol_ann": 0.43699341929761576
     }
    },
@@ -82,7 +82,7 @@
     "scored": 50,
     "pending": 10
    },
-   "backtest_breach_rate_mean": 0.04721239305219344
+   "backtest_breach_rate_mean": 0.04720292514838735
   },
   "TW": {
    "n": 72,
@@ -364,7 +364,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.048002272296913465
+   "backtest_breach_rate": 0.04790759325885249
   },
   "META": {
    "n": 5,
@@ -414,6 +414,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 10
+  "forecasts_added": 0
  }
 }

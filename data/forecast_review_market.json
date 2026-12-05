@@ -1,5 +1,5 @@
 {
- "as_of": "20261205T013145Z",
+ "as_of": "20261205T033814Z",
  "settings": {
   "var_level": 0.05,
   "min_days_var": 250,
@@ -150,15 +150,8 @@
   }
  },
  "last_run": {
-  "forecasts_added": 14,
-  "new_var_breaches": [
-   {
-    "origin_date": "2026-12-03",
-    "target_end": "2026-12-04",
-    "var95": 0.03696437,
-    "ret": -0.03758451418714041
-   }
-  ]
+  "forecasts_added": 0,
+  "new_var_breaches": []
  },
  "panel": {
   "model_id": "019a7aa98ffc",
