@@ -1,5 +1,5 @@
 {
- "as_of": "20261209T213135Z",
+ "as_of": "20261209T222055Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -226,18 +226,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2454.TW": {
    "market": "TW",
@@ -247,18 +245,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3661.TW": {
    "market": "TW",
@@ -268,18 +264,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3443.TW": {
    "market": "TW",
@@ -289,18 +283,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2317.TW": {
    "market": "TW",
@@ -310,18 +302,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2382.TW": {
    "market": "TW",
@@ -331,18 +321,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3231.TW": {
    "market": "TW",
@@ -352,18 +340,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "6669.TW": {
    "market": "TW",
@@ -373,18 +359,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2356.TW": {
    "market": "TW",
@@ -394,18 +378,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
-   "max_abs_diff": 3.712600749050665e-08,
+   "compared": 28,
+   "max_abs_diff": 3.781608193254016e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2308.TW": {
    "market": "TW",
@@ -415,18 +397,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3017.TW": {
    "market": "TW",
@@ -436,18 +416,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3324.TWO": {
    "market": "TW",
@@ -457,18 +435,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2059.TW": {
    "market": "TW",
@@ -478,18 +454,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2345.TW": {
    "market": "TW",
@@ -499,18 +473,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.003857279932776181,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2383.TW": {
    "market": "TW",
@@ -520,18 +492,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3037.TW": {
    "market": "TW",
@@ -541,18 +511,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3711.TW": {
    "market": "TW",
@@ -562,18 +530,16 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "3131.TWO": {
    "market": "TW",
@@ -583,23 +549,21 @@
     "2026-12-09"
    ],
    "official_last": "2026-12-09",
-   "compared": 27,
+   "compared": 28,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-09"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   }
  },
  "updated": {
   "US": "20261209T213135Z",
-  "TW": "20261209T213135Z"
+  "TW": "20261209T222055Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
@@ -611,12 +575,11 @@
    "ok": 10
   },
   "TW": {
-   "warn": 18
+   "ok": 18
   }
  },
  "summary": {
-  "warn": 18,
-  "ok": 10
+  "ok": 28
  },
  "n": 28
 }
