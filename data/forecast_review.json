@@ -1,5 +1,5 @@
 {
- "as_of": "20261209T064321Z",
+ "as_of": "20261209T075651Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -414,6 +414,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 18
+  "forecasts_added": 0
  }
 }

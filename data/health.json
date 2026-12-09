@@ -2,13 +2,13 @@
  "ok": true,
  "mode": "live",
  "allow_stale": false,
- "as_of": "20261209T064321Z",
- "run_at": "2026-12-09T06:43:21Z",
+ "as_of": "20261209T075651Z",
+ "run_at": "2026-12-09T07:56:51Z",
  "engine_version": "3.9.0",
- "git_sha": "4eb171d904ee",
+ "git_sha": "71df5e7fc865",
  "panel_end": "2026-11-30",
  "data_through": "2026-12-08",
- "runtime_s": 36.9,
+ "runtime_s": 22.3,
  "checks": [
   {
    "name": "market_freshness",
@@ -95,191 +95,191 @@
  "raw_manifest": {
   "yahoo_IDX_NDX.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ENDX?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "2a09e2fd37098da207f709af67a33ecc1001f9a9d9cbbb66091d94bfceb86374",
+   "sha256": "667e975c4204393eba0e4cf8feb5d81e8f1999fe9523f7ffecd92b3c75c9d608",
    "bytes": 1103153,
-   "fetched_at": "2026-12-09T06:43:21Z"
+   "fetched_at": "2026-12-09T07:56:51Z"
   },
   "yahoo_XLK.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLK?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "0092b74b6cca390d4aa16ecff5b9d5183c829db9bb78c7d48d8b5e06f86f1e0d",
-   "bytes": 752173,
-   "fetched_at": "2026-12-09T06:43:21Z"
+   "sha256": "b822c3d404e6ffa2b00db40d606b4bbc8bdc7e7a6f096b887469d74026dcd780",
+   "bytes": 752196,
+   "fetched_at": "2026-12-09T07:56:51Z"
   },
   "fred_DTB3.csv": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTB3",
    "sha256": "c6a818ac03fa7d4958e5f46f5d3407fa6eac386becdf006e089360327e640f86",
    "bytes": 301945,
-   "fetched_at": "2026-12-09T06:43:22Z"
+   "fetched_at": "2026-12-09T07:56:52Z"
   },
   "fred_A679RC1Q027SBEA.csv": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=A679RC1Q027SBEA",
    "sha256": "09932bacb41b8ddfed04a3788562e3469f9a8681569db21dae2bf9b1831e5c28",
    "bytes": 5891,
-   "fetched_at": "2026-12-09T06:43:22Z"
+   "fetched_at": "2026-12-09T07:56:52Z"
   },
   "fred_GDP.csv": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=GDP",
    "sha256": "4d486572ad2e9611d2739aa0d9cd0a2f146bcf78b74a8f7fc2eef6fdd2400be7",
    "bytes": 6419,
-   "fetched_at": "2026-12-09T06:43:22Z"
+   "fetched_at": "2026-12-09T07:56:52Z"
   },
   "fred_CP.csv": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=CP",
    "sha256": "f4e22a6541dcf3b99601949e908628c8cc33c51fd349c1c300a515ed0d5cf61b",
    "bytes": 6061,
-   "fetched_at": "2026-12-09T06:43:23Z"
+   "fetched_at": "2026-12-09T07:56:52Z"
   },
   "fred_VIXCLS.csv": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=VIXCLS",
    "sha256": "03fa53d5fd67a71b5da09d9d00ad3168bbdb7c3cf75ca0ab7c02d1a2a96db3f4",
    "bytes": 162241,
-   "fetched_at": "2026-12-09T06:43:23Z"
+   "fetched_at": "2026-12-09T07:56:52Z"
   },
   "fred_USEPUINDXD.csv": {
    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=USEPUINDXD",
    "sha256": "3d7bc1e84d8c7a3671bc362f0e577da30cb21c9c9dfab449c99d05b4fb2d6bb7",
    "bytes": 267337,
-   "fetched_at": "2026-12-09T06:43:23Z"
+   "fetched_at": "2026-12-09T07:56:53Z"
   },
   "yahoo_IDX_VIX.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "2593876a0d65dbb183046c92e94acbe6a26552664903ed23a1bc52ec37a955b9",
+   "sha256": "db619637d6871002f68583adef97e6d12152c46d04a847f0ea6295938542e3db",
    "bytes": 975961,
-   "fetched_at": "2026-12-09T06:43:23Z"
+   "fetched_at": "2026-12-09T07:56:53Z"
   },
   "sec_AAPL.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000320193.json",
    "sha256": "f085735b4d08fb116ade18d24247ffabe11df8eb52eae6556b165831f15ef1ad",
    "bytes": 3859564,
-   "fetched_at": "2026-12-09T06:43:24Z"
+   "fetched_at": "2026-12-09T07:56:53Z"
   },
   "yahoo_AAPL.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AAPL?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "9c7c8e923189c4dd9ad1b5b9b0a698c4d637655c96b92556bd472e4bad922507",
-   "bytes": 1309837,
-   "fetched_at": "2026-12-09T06:43:24Z"
+   "sha256": "95c1a078e7cec9bc309a2903c711d56bd9e5bf5d7349ced9d2eeba1b10b2a2df",
+   "bytes": 1309818,
+   "fetched_at": "2026-12-09T07:56:54Z"
   },
   "sec_MSFT.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000789019.json",
    "sha256": "8c1903c041f5c27e86ed15f37debb1f41882b7904bba129ef9edc76478b1e8ea",
    "bytes": 4938072,
-   "fetched_at": "2026-12-09T06:43:24Z"
+   "fetched_at": "2026-12-09T07:56:54Z"
   },
   "yahoo_MSFT.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/MSFT?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "c044597cd7ec2e18b65e59f87668d643b54e1d3b4e832e9a7ff18d5c658eb59a",
-   "bytes": 1064754,
-   "fetched_at": "2026-12-09T06:43:25Z"
+   "sha256": "a00ac0be42bf74d5909f92e5aa01763992a075e49ddd178dd544d880a502466f",
+   "bytes": 1064907,
+   "fetched_at": "2026-12-09T07:56:54Z"
   },
   "sec_AMZN.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
    "sha256": "acddb7c0a6973a1fd08372de3b292298a34eae7f42a7eedc4bdebd3ac659c8fd",
    "bytes": 4554378,
-   "fetched_at": "2026-12-09T06:43:25Z"
+   "fetched_at": "2026-12-09T07:56:54Z"
   },
   "yahoo_AMZN.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMZN?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "3efeb0554427f62b3f5ba1de9acfa466389e05a0674816c5a393961188f138d9",
+   "sha256": "0ae132dcff5b6664b4e6325332f7f8e09b0b38285a9d690b5592ab444c3cedae",
    "bytes": 820868,
-   "fetched_at": "2026-12-09T06:43:25Z"
+   "fetched_at": "2026-12-09T07:56:55Z"
   },
   "sec_GOOGL.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json",
    "sha256": "e4b7685f57b8d6fc9be74c23dc891dfd81de5716d0551338914385fa11bf43a6",
    "bytes": 3251685,
-   "fetched_at": "2026-12-09T06:43:25Z"
+   "fetched_at": "2026-12-09T07:56:55Z"
   },
   "yahoo_GOOGL.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/GOOGL?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "032c07c39b639c3e0dd4deaa355062bf64929642cb423d9773700b961deeda36",
-   "bytes": 626110,
-   "fetched_at": "2026-12-09T06:43:26Z"
+   "sha256": "134bdcd7363b72c431aad543ebc889b92634253ec59f8806964c0c59405ed328",
+   "bytes": 626078,
+   "fetched_at": "2026-12-09T07:56:55Z"
   },
   "sec_META.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json",
    "sha256": "f8e539cea9d363752df2f9bb33078c19ae897ff7f34d49fe4d9a732d032b94f7",
    "bytes": 2810958,
-   "fetched_at": "2026-12-09T06:43:26Z"
+   "fetched_at": "2026-12-09T07:56:56Z"
   },
   "yahoo_META.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/META?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "0e727b5779db4ca32e1bdaadacb7645e12a36254c62c5f09e6c4ed5c4f2048d9",
-   "bytes": 394562,
-   "fetched_at": "2026-12-09T06:43:27Z"
+   "sha256": "e7e1633046bb1344e7f7410cfb749a5d4e1bd577e133cbc06a5db0ce80c30679",
+   "bytes": 394557,
+   "fetched_at": "2026-12-09T07:56:56Z"
   },
   "sec_NVDA.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001045810.json",
    "sha256": "19ef503a5770f5660964b3c3aea6937579d9b359da344afe6a9adf59c63d26ff",
    "bytes": 4092966,
-   "fetched_at": "2026-12-09T06:43:27Z"
+   "fetched_at": "2026-12-09T07:56:56Z"
   },
   "yahoo_NVDA.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "29a5078fba8cd61183d47a71090758d97f00bfa08705511d9461b1e7ff8dae21",
-   "bytes": 813729,
-   "fetched_at": "2026-12-09T06:43:27Z"
+   "sha256": "a716af00e36efc2a2001390491bb72c6a698755ba99bf27852a17a061df3823f",
+   "bytes": 813687,
+   "fetched_at": "2026-12-09T07:56:57Z"
   },
   "sec_ORCL.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001341439.json",
    "sha256": "fe93b258bc0ba8f3076ddebb5d8bb91c46deaa1f7b06d2ff2e3eaed85fee8a63",
    "bytes": 3964639,
-   "fetched_at": "2026-12-09T06:43:27Z"
+   "fetched_at": "2026-12-09T07:56:57Z"
   },
   "yahoo_ORCL.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/ORCL?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "7065028e30543c25726ca9871b1e8e524d0e5f7a92a3d9f8a8f0cf986ae84502",
-   "bytes": 1110504,
-   "fetched_at": "2026-12-09T06:43:28Z"
+   "sha256": "e2d6d235b624d2c9554dd3a3ab0560fcbbf146532bbade8d5d08e65d07652bd3",
+   "bytes": 1110479,
+   "fetched_at": "2026-12-09T07:56:57Z"
   },
   "sec_AMD.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000002488.json",
    "sha256": "dcde3491321ccee802ee64ede0c7253ea4f7e4708709122b685ba2a1d7488be8",
    "bytes": 3733700,
-   "fetched_at": "2026-12-09T06:43:28Z"
+   "fetched_at": "2026-12-09T07:56:57Z"
   },
   "yahoo_AMD.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AMD?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "c982f1e1a4aacd681d1a6d6be5a6f00cf94456f354600bc53dd1539bb8dfd7d9",
-   "bytes": 997854,
-   "fetched_at": "2026-12-09T06:43:29Z"
+   "sha256": "25198cacf11644842910a02c6dc5aaeff0b32388ec53fd7dd1611901be493400",
+   "bytes": 997853,
+   "fetched_at": "2026-12-09T07:56:58Z"
   },
   "sec_INTC.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
    "sha256": "9c568557a91cfbc234c999183d6434f8bbf7b8ebf2f29577f28d761a9becb59d",
    "bytes": 4363467,
-   "fetched_at": "2026-12-09T06:43:29Z"
+   "fetched_at": "2026-12-09T07:56:58Z"
   },
   "yahoo_INTC.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/INTC?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "5382748e085d3a53f491a744f130e7ce6b376660df506cb561eb8b7272f17786",
-   "bytes": 1194513,
-   "fetched_at": "2026-12-09T06:43:29Z"
+   "sha256": "1c9cb16de1436d3806e931bb9890a7e768345eaf05abc181204f15ba6d19aa41",
+   "bytes": 1194476,
+   "fetched_at": "2026-12-09T07:56:58Z"
   },
   "sec_AVGO.json": {
    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001730168.json",
    "sha256": "3bdb6644c12addf1e63c4dc861008d7804fbf3d3f5aa6eb9b97f72c0e89a7adf",
    "bytes": 2351559,
-   "fetched_at": "2026-12-09T06:43:29Z"
+   "fetched_at": "2026-12-09T07:56:59Z"
   },
   "yahoo_AVGO.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/AVGO?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "8c277ac21927d37e6a068761e27860415c8e0b06025f605cfa3871b1b329e750",
-   "bytes": 486189,
-   "fetched_at": "2026-12-09T06:43:30Z"
+   "sha256": "67e63b308cd1b365b7c5907c9fe98c86fe4c510ca48d02e104b3c63d356137d2",
+   "bytes": 486100,
+   "fetched_at": "2026-12-09T07:56:59Z"
   }
  },
  "label": "Live - GitHub Actions daily refresh",
  "report_issues": [],
  "raw_archive": {
   "store": "r2 (private)",
-  "index": "runs/48245858286-1-full.json",
+  "index": "runs/48256227827-1-full.json",
   "blobs": "blobs/<sha256>.gz",
   "restore": "engine/tools/restore_raw.py"
  },
  "range_feed": {
   "public": "data/feed.json",
   "private": "r2:feeds/latest.json",
-  "private_sha256": "a71f3c154d90821b1aeb9db703807b53a24cce479c05aaa1b3a53f04203f7d74"
+  "private_sha256": "59185b198fa56475c9e676924c9c50004d399eb09f2cbf9f3017ebd31d30b41d"
  },
  "close_fills": [],
  "degraded": false
