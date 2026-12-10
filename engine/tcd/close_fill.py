@@ -9,11 +9,15 @@ Rule (owner decision 2026-11-24, option A): the missing close is filled from
 `meta.regularMarketPrice` only if ALL hold
   * the null bar is the LAST bar, and `meta.regularMarketTime` falls on that
     bar's exchange-local date at or after the regular session end;
-  * the symbol is US-listed (no index `^`, no `.TW` / `.TWO` suffix);
+  * the symbol is a US-listed stock / ETF, or a Taiwan stock (.TW / .TWO);
+    never an index (`^`) or FX;
   * no dividend or split event is dated on that bar (adjusted history would
     not yet reflect it);
-  * Nasdaq's quote API independently reports the official close of the SAME
-    date ("Closed at <date> 4:00 PM ET") within TOLERANCE of Yahoo's price.
+  * a second, official source reports the close of the SAME date within
+    TOLERANCE of Yahoo's price: Nasdaq's quote API for US symbols ("Closed at
+    <date> 4:00 PM ET"), TWSE / TPEx daily trading data for Taiwan symbols
+    (added 2026-12-10: Yahoo left the 2026-12-09 Taiwan closes null for hours
+    and the range's settlement stopped a day behind).
 Otherwise the bar stays dropped (fail closed). Every attempt is recorded in
 LOG and published in health.json -> close_fills.
 """
@@ -26,6 +30,7 @@ from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
+from .sources import twofficial
 from .sources.http import FetchError
 from .sources.store import RawStore
 
@@ -116,24 +121,43 @@ def nasdaq_close(store: RawStore, symbol: str, day: str) -> tuple[float | None, 
     return None, f"Nasdaq quote unavailable ({last_err or 'unknown symbol'})"
 
 
+def taiwan_close(store: RawStore, symbol: str, day: str) -> tuple[float | None, str | None]:
+    """Official close of `day` from TWSE / TPEx (the same source as official_check), or (None, reason).
+    The cache key carries the day, so a month file fetched earlier that day is not reused."""
+    v, code, d = twofficial.venue(symbol), symbol.split(".")[0], pd.Timestamp(day)
+    url = twofficial.TWSE_URL if v == "TWSE" else twofficial.TPEX_URL
+    params = ({"date": f"{d:%Y%m}01", "stockNo": code, "response": "json"} if v == "TWSE" else
+              {"code": code, "date": f"{d:%Y/%m}/01", "response": "json"})
+    try:
+        raw = store.get(f"{v.lower()}_{code}_{d:%Y%m}_fill_{d:%Y%m%d}.json", url, headers=twofficial.HEADERS, params=params)
+        closes = twofficial.parse_twse(raw) if v == "TWSE" else twofficial.parse_tpex(raw)
+    except (FetchError, ValueError) as exc:
+        return None, f"{v} data unavailable ({type(exc).__name__})"
+    if d not in closes.index or closes.loc[d] is None:
+        return None, f"no {v} close for {day} yet"
+    return float(closes.loc[d]), None
+
+
 def apply(df: pd.DataFrame, result: dict, symbol: str, store: RawStore | None) -> pd.DataFrame:
     p = pending(result)
     if p is None:
         return df
+    taiwan = twofficial.venue(symbol) is not None
     rec = {"symbol": symbol, "date": p["date"], "yahoo": p["price"], "nasdaq": None, "filled": False}
-    if not us_listed(symbol):
-        rec["reason"] = "not a US-listed symbol"
+    if not (us_listed(symbol) or taiwan):
+        rec["reason"] = "not a US-listed or Taiwan symbol"
     elif p["event_on_day"]:
         rec["reason"] = "dividend or split on that day"
     elif store is None:
         rec["reason"] = "no store for the second source"
     else:
-        nq, why = nasdaq_close(store, symbol, p["date"])
-        rec["nasdaq"] = nq
+        src = "official" if taiwan else "Nasdaq"
+        nq, why = (taiwan_close if taiwan else nasdaq_close)(store, symbol, p["date"])
+        rec["nasdaq" if not taiwan else "official"] = nq
         if nq is None:
             rec["reason"] = why
         elif abs(p["price"] / nq - 1) > TOLERANCE:
-            rec["reason"] = f"differs from Nasdaq by {abs(p['price'] / nq - 1):.2%}"
+            rec["reason"] = f"differs from {src} by {abs(p['price'] / nq - 1):.2%}"
         else:
             day = pd.Timestamp(p["date"])
             if day not in df.index and (df.empty or day > df.index[-1]):
