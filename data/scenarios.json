@@ -1,9 +1,9 @@
 {
- "as_of": "20261210T113437Z",
+ "as_of": "20261210T213129Z",
  "DATA_SOURCE": "REAL",
  "data_source": "REAL",
  "engine_version": "3.9.0",
- "git_sha": "160e0ad89a18",
+ "git_sha": "62d78f9568dc",
  "n_months": 323,
  "panel_start": "2000-01-31",
  "panel_end": "2026-11-30",
@@ -34,25 +34,25 @@
   "target_weight": 0.25
  },
  "mode": "rule_based",
- "interpretation": "Official regime at 2026-11-30 month-end: Shock (risk weight 0.25 held through 2026-12). Month-to-date (2026-12, data through 2026-12-09) signals point to Shock; if the month ended today next month's weight would be 0.25. Parameters were chosen by walk-forward using data through Dec 2025 only. These are rule-based trigger distances, not return forecasts.",
+ "interpretation": "Official regime at 2026-11-30 month-end: Shock (risk weight 0.25 held through 2026-12). Month-to-date (2026-12, data through 2026-12-10) signals point to Shock; if the month ended today next month's weight would be 0.25. Parameters were chosen by walk-forward using data through Dec 2025 only. These are rule-based trigger distances, not return forecasts.",
  "triggers": [
   {
    "id": "shock",
    "signal": "VIX (monthly mean)",
-   "value": 20.512856892177037,
+   "value": 21.22749972343445,
    "threshold": 18.0,
    "direction": "above",
-   "distance": -2.5128568921770373,
+   "distance": -3.2274997234344482,
    "active": true,
    "weight": 0.25
   },
   {
    "id": "overheat",
    "signal": "Overheat score",
-   "value": 0.5932889194829434,
+   "value": 0.5002667593392247,
    "threshold": 1.5,
    "direction": "above",
-   "distance": 0.9067110805170566,
+   "distance": 0.9997332406607753,
    "active": false,
    "weight": 0.75
   },
@@ -73,8 +73,8 @@
    "horizon": "1-3 months",
    "thesis": "Signals stay on their current side of every threshold; regime remains Shock.",
    "flip_conditions": [
-    "VIX 20.51 vs Shock threshold 18.00",
-    "Overheat 0.59 vs threshold 1.50",
+    "VIX 21.23 vs Shock threshold 18.00",
+    "Overheat 0.50 vs threshold 1.50",
     "Earnings score 0.55 vs Digestion threshold -1.50"
    ],
    "suggested_defensive_posture": {
@@ -85,7 +85,7 @@
   {
    "id": "overheat",
    "horizon": "1-3 months",
-   "thesis": "Valuation extension + Capex intensity lift the overheat score by 0.91 to cross 1.50 while VIX stays below 18.00.",
+   "thesis": "Valuation extension + Capex intensity lift the overheat score by 1.00 to cross 1.50 while VIX stays below 18.00.",
    "flip_conditions": [
     "Overheat score > threshold",
     "Shock not active (Shock has priority)"
@@ -98,7 +98,7 @@
   {
    "id": "shock",
    "horizon": "1-3 months",
-   "thesis": "Shock trigger already active (monthly-average VIX 20.51 > 18.00); Shock overrides every other regime.",
+   "thesis": "Shock trigger already active (monthly-average VIX 21.23 > 18.00); Shock overrides every other regime.",
    "flip_conditions": [
     "Monthly mean VIX > threshold"
    ],

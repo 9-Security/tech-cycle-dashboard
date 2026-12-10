@@ -1,6 +1,14 @@
 {
- "as_of": "20261210T113437Z",
- "events": [],
+ "as_of": "20261210T213129Z",
+ "events": [
+  {
+   "type": "var_breach",
+   "origin_date": "2026-12-09",
+   "target_end": "2026-12-10",
+   "var95": 0.04001943,
+   "ret": -0.04146203997884452
+  }
+ ],
  "recent": [
   {
    "type": "cap_band_change",
@@ -27,6 +35,14 @@
    "confirmed_closes": 2,
    "cap_to": 0.4,
    "run": "20261208T074010Z"
+  },
+  {
+   "type": "var_breach",
+   "origin_date": "2026-12-09",
+   "target_end": "2026-12-10",
+   "var95": 0.04001943,
+   "ret": -0.04146203997884452,
+   "run": "20261210T213129Z"
   }
  ],
  "state": {
@@ -34,13 +50,13 @@
    "confirmed": "red",
    "candidate": null,
    "count": 0,
-   "last_date": "2026-12-09"
+   "last_date": "2026-12-10"
   },
   "cap": {
    "confirmed": "D",
-   "candidate": "C",
-   "count": 1,
-   "last_date": "2026-12-09"
+   "candidate": null,
+   "count": 0,
+   "last_date": "2026-12-10"
   }
  }
 }
