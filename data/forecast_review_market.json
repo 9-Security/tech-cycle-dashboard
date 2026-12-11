@@ -1,5 +1,5 @@
 {
- "as_of": "20261210T213129Z",
+ "as_of": "20261211T113336Z",
  "settings": {
   "var_level": 0.05,
   "min_days_var": 250,
@@ -150,15 +150,8 @@
   }
  },
  "last_run": {
-  "forecasts_added": 14,
-  "new_var_breaches": [
-   {
-    "origin_date": "2026-12-09",
-    "target_end": "2026-12-10",
-    "var95": 0.04001943,
-    "ret": -0.04146203997884452
-   }
-  ]
+  "forecasts_added": 0,
+  "new_var_breaches": []
  },
  "panel": {
   "model_id": "019a7aa98ffc",

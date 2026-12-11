@@ -1,5 +1,5 @@
 {
- "as_of": "20261211T064609Z",
+ "as_of": "20261211T113336Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -136,7 +136,7 @@
    "by_level": {
     "red": {
      "n": 144,
-     "realized_vol_ann": 0.8903216437079473,
+     "realized_vol_ann": 0.8903216437079472,
      "forecast_vol_ann": 0.8229182449167657
     }
    },
@@ -411,8 +411,9 @@
  },
  "last_run": {
   "markets": [
+   "US",
    "TW"
   ],
-  "forecasts_added": 18
+  "forecasts_added": 0
  }
 }
