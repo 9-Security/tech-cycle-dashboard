@@ -1,5 +1,5 @@
 {
- "as_of": "20261211T213130Z",
+ "as_of": "20261212T115058Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -62,7 +62,7 @@
    "by_level": {
     "green": {
      "n": 10,
-     "realized_vol_ann": 0.20810219604298305,
+     "realized_vol_ann": 0.208102196042983,
      "forecast_vol_ann": 0.28469072871030415
     },
     "red": {
@@ -72,7 +72,7 @@
     },
     "yellow": {
      "n": 21,
-     "realized_vol_ann": 0.4260882123073323,
+     "realized_vol_ann": 0.4260882123073322,
      "forecast_vol_ann": 0.4196420965869845
     }
    },
@@ -414,6 +414,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 10
+  "forecasts_added": 0
  }
 }
