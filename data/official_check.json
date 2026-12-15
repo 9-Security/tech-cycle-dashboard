@@ -1,5 +1,5 @@
 {
- "as_of": "20261215T064626Z",
+ "as_of": "20261215T213110Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -13,11 +13,11 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
-   "max_abs_diff": 3.901483092150215e-08,
+   "official_last": "2026-12-14",
+   "compared": 30,
+   "max_abs_diff": 4.036352652114772e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -25,7 +25,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -34,10 +34,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 9.603996761864408e-06,
    "mismatches": [],
    "n_mismatch": 0,
@@ -46,7 +46,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -55,10 +55,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 5.6801107151116526e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -67,7 +67,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -76,10 +76,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 1.6704679816959e-05,
    "mismatches": [],
    "n_mismatch": 0,
@@ -88,7 +88,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -97,10 +97,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 4.913769247050226e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -109,7 +109,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -118,10 +118,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 5.5143944965863056e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -130,7 +130,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -139,10 +139,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 3.803405901336987e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -151,7 +151,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -160,10 +160,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 4.415638010790701e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -172,7 +172,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -181,10 +181,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 3.349286059606271e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -193,7 +193,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -202,10 +202,10 @@
    "venue": "Nasdaq",
    "window": [
     "2026-11-02",
-    "2026-12-11"
+    "2026-12-14"
    ],
-   "official_last": "2026-12-11",
-   "compared": 29,
+   "official_last": "2026-12-14",
+   "compared": 30,
    "max_abs_diff": 4.868855119077864e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -214,7 +214,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [
-    "2026-12-14"
+    "2026-12-15"
    ],
    "status": "ok"
   },
@@ -432,10 +432,10 @@
    "venue": "TPEx",
    "window": [
     "2026-11-02",
-    "2026-12-14"
+    "2026-12-15"
    ],
-   "official_last": "2026-12-14",
-   "compared": 31,
+   "official_last": "2026-12-15",
+   "compared": 32,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
@@ -443,9 +443,7 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [
-    "2026-12-15"
-   ],
+   "not_yet": [],
    "status": "ok"
   },
   "2059.TW": {
@@ -548,10 +546,10 @@
    "venue": "TPEx",
    "window": [
     "2026-11-02",
-    "2026-12-14"
+    "2026-12-15"
    ],
-   "official_last": "2026-12-14",
-   "compared": 31,
+   "official_last": "2026-12-15",
+   "compared": 32,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
@@ -559,15 +557,13 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [
-    "2026-12-15"
-   ],
+   "not_yet": [],
    "status": "ok"
   }
  },
  "updated": {
-  "US": "20261214T213127Z",
-  "TW": "20261215T064626Z"
+  "US": "20261215T213110Z",
+  "TW": "20261215T213110Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
