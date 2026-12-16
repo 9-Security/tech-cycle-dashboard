@@ -1,9 +1,9 @@
 {
- "as_of": "20261216T094952Z",
+ "as_of": "20261216T101811Z",
  "DATA_SOURCE": "REAL",
  "data_source": "REAL",
  "engine_version": "3.9.0",
- "git_sha": "6046e08e83ff",
+ "git_sha": "62ba6f87a778",
  "n_months": 323,
  "panel_start": "2000-01-31",
  "criteria": {
@@ -55,20 +55,20 @@
    "oos_start": "2006-01-31",
    "oos_end": "2026-11-30",
    "months": 251,
-   "v3_sharpe": 0.7813340298587382,
-   "bh_sharpe": 0.647939792751574,
-   "vm_sharpe": 0.6479397927515738,
-   "sharpe_diff": 0.13339423710716447,
-   "v3_max_dd": -0.12877340579162233,
-   "vm_max_dd": -0.3371336840645166,
-   "bh_max_dd": -0.5078480157535485,
-   "v3_cagr": 0.08771168644814087,
-   "bh_cagr": 0.10831213623223634,
-   "vm_cagr": 0.0745866588314783,
-   "v3_vol": 0.09102202193379491,
-   "bh_vol": 0.15010960790326341,
-   "avg_weight": 0.733116820231129,
-   "risk_fraction": 0.6063703929761319,
+   "v3_sharpe": 0.7813349218812304,
+   "bh_sharpe": 0.6479399207836024,
+   "vm_sharpe": 0.6479399207836023,
+   "sharpe_diff": 0.13339500109762814,
+   "v3_max_dd": -0.12877295083964513,
+   "vm_max_dd": -0.3371337783447774,
+   "bh_max_dd": -0.5078482251605437,
+   "v3_cagr": 0.08771175267569209,
+   "bh_cagr": 0.10831215045246134,
+   "vm_cagr": 0.07458665437354428,
+   "v3_vol": 0.09102199371803177,
+   "bh_vol": 0.15010959650759084,
+   "avg_weight": 0.733117011720418,
+   "risk_fraction": 0.6063702510414043,
    "beats_sharpe": true,
    "beats_mdd": true,
    "last_params": {
@@ -88,20 +88,20 @@
    "oos_start": "2012-01-31",
    "oos_end": "2026-11-30",
    "months": 179,
-   "v3_sharpe": 0.6616915506969049,
-   "bh_sharpe": 0.7335939646138739,
-   "vm_sharpe": 0.7335939646138739,
-   "sharpe_diff": -0.07190241391696905,
-   "v3_max_dd": -0.17429514200892415,
-   "vm_max_dd": -0.21328986927304538,
-   "bh_max_dd": -0.317851096524448,
-   "v3_cagr": 0.09059368601311579,
-   "bh_cagr": 0.13984764280033435,
-   "vm_cagr": 0.099615457697116,
-   "v3_vol": 0.1159826558196265,
-   "bh_vol": 0.17786675498334215,
-   "avg_weight": 0.7167339223531188,
-   "risk_fraction": 0.6520760770076942,
+   "v3_sharpe": 0.661692347098301,
+   "bh_sharpe": 0.73359418180489,
+   "vm_sharpe": 0.7335941818048901,
+   "sharpe_diff": -0.07190183470658906,
+   "v3_max_dd": -0.1742950804718819,
+   "vm_max_dd": -0.21328977111401504,
+   "bh_max_dd": -0.3178510742229296,
+   "v3_cagr": 0.09059375064195163,
+   "bh_cagr": 0.13984766988840502,
+   "vm_cagr": 0.09961544439043268,
+   "v3_vol": 0.11598259560806953,
+   "bh_vol": 0.1778667300956177,
+   "avg_weight": 0.7167336669823645,
+   "risk_fraction": 0.6520758297277941,
    "beats_sharpe": false,
    "beats_mdd": true,
    "last_params": {
@@ -121,20 +121,20 @@
    "oos_start": "2012-01-31",
    "oos_end": "2026-11-30",
    "months": 179,
-   "v3_sharpe": 0.0955299948198528,
-   "bh_sharpe": 0.3464697652874801,
-   "vm_sharpe": 0.3464697652874802,
-   "sharpe_diff": -0.2509397704676274,
-   "v3_max_dd": -0.5513895295118669,
-   "vm_max_dd": -0.3768486742133407,
-   "bh_max_dd": -0.6397245704375656,
-   "v3_cagr": 0.020289020086101006,
+   "v3_sharpe": 0.09552895576413467,
+   "bh_sharpe": 0.3464697189884294,
+   "vm_sharpe": 0.3464697189884295,
+   "sharpe_diff": -0.2509407632242948,
+   "v3_max_dd": -0.5513907100543322,
+   "vm_max_dd": -0.3768485536597579,
+   "bh_max_dd": -0.6397245485389507,
+   "v3_cagr": 0.020288864700240383,
    "bh_cagr": 0.07660139337720495,
-   "vm_cagr": 0.05840383339536648,
-   "v3_vol": 0.14581142077512863,
-   "bh_vol": 0.26889579236650857,
-   "avg_weight": 0.6269866223181069,
-   "risk_fraction": 0.542259956884657,
+   "vm_cagr": 0.05840383032064711,
+   "v3_vol": 0.1458114366534876,
+   "bh_vol": 0.26889590580637196,
+   "avg_weight": 0.6269864458965178,
+   "risk_fraction": 0.5422597871701487,
    "beats_sharpe": false,
    "beats_mdd": false,
    "last_params": {
@@ -154,20 +154,20 @@
    "oos_start": "2012-01-31",
    "oos_end": "2026-11-30",
    "months": 179,
-   "v3_sharpe": 0.8349880750976464,
-   "bh_sharpe": 0.8751272345296754,
-   "vm_sharpe": 0.8751272345296757,
-   "sharpe_diff": -0.04013915943202928,
-   "v3_max_dd": -0.11269525937927616,
-   "vm_max_dd": -0.11020293900095313,
-   "bh_max_dd": -0.1561817222326073,
-   "v3_cagr": 0.1036056716056053,
-   "bh_cagr": 0.13659065109001833,
-   "vm_cagr": 0.10812180241214575,
-   "v3_vol": 0.10431012506205782,
-   "bh_vol": 0.13808876253235564,
-   "avg_weight": 0.7792215365959796,
-   "risk_fraction": 0.7553846029840181,
+   "v3_sharpe": 0.8349881214470896,
+   "bh_sharpe": 0.8751273578320419,
+   "vm_sharpe": 0.875127357832042,
+   "sharpe_diff": -0.040139236384952426,
+   "v3_max_dd": -0.11269554229575884,
+   "vm_max_dd": -0.11020286753862729,
+   "bh_max_dd": -0.15618158674144544,
+   "v3_cagr": 0.10360568212326005,
+   "bh_cagr": 0.13659064573664637,
+   "vm_cagr": 0.1081218215992985,
+   "v3_vol": 0.1043101307266976,
+   "bh_vol": 0.13808873277239533,
+   "avg_weight": 0.7792216409956142,
+   "risk_fraction": 0.7553848068011944,
    "beats_sharpe": false,
    "beats_mdd": false,
    "last_params": {
@@ -187,20 +187,20 @@
    "oos_start": "2010-01-31",
    "oos_end": "2026-11-30",
    "months": 203,
-   "v3_sharpe": 0.34493549940323703,
-   "bh_sharpe": 0.44071534223660536,
-   "vm_sharpe": 0.44071534223660525,
-   "sharpe_diff": -0.09577984283336821,
-   "v3_max_dd": -0.2194736870175017,
-   "vm_max_dd": -0.2305497782800634,
-   "bh_max_dd": -0.28863986808185293,
-   "v3_cagr": 0.04799739394671265,
-   "bh_cagr": 0.06941136070155851,
-   "vm_cagr": 0.059211393682214286,
-   "v3_vol": 0.11093452418704218,
-   "bh_vol": 0.1416248626198375,
-   "avg_weight": 0.7788180775248512,
-   "risk_fraction": 0.7832983710270056,
+   "v3_sharpe": 0.3449354072964061,
+   "bh_sharpe": 0.44071558681789974,
+   "vm_sharpe": 0.44071558681789974,
+   "sharpe_diff": -0.09578017952149365,
+   "v3_max_dd": -0.21947356357752112,
+   "vm_max_dd": -0.2305497720939047,
+   "bh_max_dd": -0.288639806927097,
+   "v3_cagr": 0.047997376293456906,
+   "bh_cagr": 0.06941137739124947,
+   "vm_cagr": 0.059211412413421094,
+   "v3_vol": 0.11093449513489351,
+   "bh_vol": 0.1416247975495841,
+   "avg_weight": 0.7788180905223913,
+   "risk_fraction": 0.7832985257829185,
    "beats_sharpe": false,
    "beats_mdd": true,
    "last_params": {
@@ -220,20 +220,20 @@
    "oos_start": "2010-01-31",
    "oos_end": "2026-11-30",
    "months": 203,
-   "v3_sharpe": 0.2053379498083926,
-   "bh_sharpe": 0.30933780240578385,
-   "vm_sharpe": 0.30933780240578373,
-   "sharpe_diff": -0.10399985259739114,
-   "v3_max_dd": -0.2254069064433466,
-   "vm_max_dd": -0.2486915191873892,
-   "bh_max_dd": -0.4170923712995921,
-   "v3_cagr": 0.0323039558886955,
-   "bh_cagr": 0.05897484403845876,
-   "vm_cagr": 0.044601020524761115,
-   "v3_vol": 0.11386991245607402,
-   "bh_vol": 0.20606936051249264,
-   "avg_weight": 0.6543250597981414,
-   "risk_fraction": 0.5525805106245808,
+   "v3_sharpe": 0.205338197682544,
+   "bh_sharpe": 0.309337772141329,
+   "vm_sharpe": 0.309337772141329,
+   "sharpe_diff": -0.10399957445878502,
+   "v3_max_dd": -0.22540658814902603,
+   "vm_max_dd": -0.24869139613715108,
+   "bh_max_dd": -0.41709221245971506,
+   "v3_cagr": 0.03230398745752061,
+   "bh_cagr": 0.05897484403845854,
+   "vm_cagr": 0.04460102250109621,
+   "v3_vol": 0.11386993901343387,
+   "bh_vol": 0.2060694145423922,
+   "avg_weight": 0.6543249680412373,
+   "risk_fraction": 0.5525804946177919,
    "beats_sharpe": false,
    "beats_mdd": true,
    "last_params": {
@@ -253,20 +253,20 @@
    "oos_start": "2010-01-31",
    "oos_end": "2026-11-30",
    "months": 203,
-   "v3_sharpe": 0.22643007518208857,
-   "bh_sharpe": 0.35524552470065407,
-   "vm_sharpe": 0.35524552470065407,
-   "sharpe_diff": -0.1288154495185655,
-   "v3_max_dd": -0.24501993073938633,
-   "vm_max_dd": -0.19908017361490138,
-   "bh_max_dd": -0.2997066282508305,
-   "v3_cagr": 0.033533587176181934,
-   "bh_cagr": 0.06081571634165517,
-   "vm_cagr": 0.04748660357446721,
-   "v3_vol": 0.10395339965881456,
-   "bh_vol": 0.16115531225005464,
-   "avg_weight": 0.7362815859637805,
-   "risk_fraction": 0.6450510269094732,
+   "v3_sharpe": 0.22643040881436272,
+   "bh_sharpe": 0.35524546758975206,
+   "vm_sharpe": 0.355245467589752,
+   "sharpe_diff": -0.1288150587753893,
+   "v3_max_dd": -0.24501987043451146,
+   "vm_max_dd": -0.1990801620545085,
+   "bh_max_dd": -0.29970658570077013,
+   "v3_cagr": 0.033533624524743955,
+   "bh_cagr": 0.060815709379574034,
+   "vm_cagr": 0.0474866007257968,
+   "v3_vol": 0.10395341148181077,
+   "bh_vol": 0.16115532069265792,
+   "avg_weight": 0.7362815618097968,
+   "risk_fraction": 0.6450510664805297,
    "beats_sharpe": false,
    "beats_mdd": false,
    "last_params": {
@@ -286,20 +286,20 @@
    "oos_start": "2017-01-31",
    "oos_end": "2026-11-30",
    "months": 119,
-   "v3_sharpe": 0.34062651328179233,
-   "bh_sharpe": 0.37432957427240915,
-   "vm_sharpe": 0.37432957427240915,
-   "sharpe_diff": -0.03370306099061682,
-   "v3_max_dd": -0.2846985041697033,
-   "vm_max_dd": -0.28332434898862024,
-   "bh_max_dd": -0.3654935949664352,
-   "v3_cagr": 0.062530586132723,
-   "bh_cagr": 0.0777480642045858,
-   "vm_cagr": 0.06721114642966963,
-   "v3_vol": 0.13041511209199036,
-   "bh_vol": 0.17482919309338169,
-   "avg_weight": 0.7328744476494413,
-   "risk_fraction": 0.7459572957150904,
+   "v3_sharpe": 0.3406266532320237,
+   "bh_sharpe": 0.37432964563802623,
+   "vm_sharpe": 0.37432964563802623,
+   "sharpe_diff": -0.03370299240600255,
+   "v3_max_dd": -0.2846986060604585,
+   "vm_max_dd": -0.28332444884214947,
+   "bh_max_dd": -0.3654937116613456,
+   "v3_cagr": 0.06253061128745907,
+   "bh_cagr": 0.07774808606986805,
+   "vm_cagr": 0.06721116300329366,
+   "v3_vol": 0.13041513548981915,
+   "bh_vol": 0.1748292256538538,
+   "avg_weight": 0.7328744636972567,
+   "risk_fraction": 0.7459572906193008,
    "beats_sharpe": false,
    "beats_mdd": false,
    "last_params": {
@@ -314,10 +314,10 @@
   }
  ],
  "pooled": {
-  "mean_sharpe_diff": -0.06924364008986925,
+  "mean_sharpe_diff": -0.0692435651710332,
   "ci": [
-   -0.15872679675057216,
-   -0.0044099672046286655
+   -0.15872678691380898,
+   -0.004409905815571509
   ],
   "p_positive": 0.041,
   "union_months": 251,
@@ -347,153 +347,153 @@
  "raw_manifest": {
   "yahoo_IDX_SOX.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "4f631756c98ba9ab959c7b8a47dae72f111a72b8ad40f9be25a744eef0528dcc",
+   "sha256": "10e2db82cafed04cc61ece7be1335918b8048df5e48ee2f486f4e77513c92de9",
    "bytes": 822060,
-   "fetched_at": "2026-12-16T09:51:35Z"
+   "fetched_at": "2026-12-16T10:20:14Z"
   },
   "yahoo_SPY.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "65b656c798b81e7ca89ad638a133e2b275a3a8fe36bf43e3dc2cd2a07421e874",
-   "bytes": 862646,
-   "fetched_at": "2026-12-16T09:51:35Z"
+   "sha256": "7ade9ef4f50cefd1681c06b5731472e4eb57be308dcbefcefe45baacd650277e",
+   "bytes": 862607,
+   "fetched_at": "2026-12-16T10:20:14Z"
   },
   "nasdaq_info_SPY_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/SPY/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:51:38Z"
+   "fetched_at": "2026-12-16T10:20:15Z"
   },
   "nasdaq_info_SPY_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/SPY/info?assetclass=etf",
-   "sha256": "e1dfa3398101cb6b6a0a0d96d6da53bd4ec783cd7b26d6ac02f74d5bc4379b0f",
-   "bytes": 931,
-   "fetched_at": "2026-12-16T09:51:40Z"
+   "sha256": "596cb9e3317fe16b955cf444e2b60ceeb57131e86e4b98c8ce9f46137c2c8cbf",
+   "bytes": 935,
+   "fetched_at": "2026-12-16T10:20:17Z"
   },
   "yahoo_XLF.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLF?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "328c423c01caca55a57e4f95e4e4590564117850070c31692b621340b9b99ebd",
-   "bytes": 792146,
-   "fetched_at": "2026-12-16T09:51:40Z"
+   "sha256": "89c573e3e0c40aeffd9aba74cf9654ef5784a1ac66e3ec91798f8818cc00f06d",
+   "bytes": 792034,
+   "fetched_at": "2026-12-16T10:20:18Z"
   },
   "nasdaq_info_XLF_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/XLF/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:51:43Z"
+   "fetched_at": "2026-12-16T10:20:20Z"
   },
   "nasdaq_info_XLF_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/XLF/info?assetclass=etf",
-   "sha256": "4e4dfa5cee76043d230ea4e3c2b5f35c0b1429a8a10f29c101ec2f0d1ad99864",
+   "sha256": "34b8cf6d123800ba3181004bf0fa9773fae50acb704b5aa8765c9140b1a36886",
    "bytes": 941,
-   "fetched_at": "2026-12-16T09:51:44Z"
+   "fetched_at": "2026-12-16T10:20:21Z"
   },
   "yahoo_XLE.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLE?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "7c84c5765156deff870b3133f051c6ac6a35994d6e73af0c94a5a5ca6bd27edf",
-   "bytes": 757419,
-   "fetched_at": "2026-12-16T09:51:44Z"
+   "sha256": "51df011f36f383eef1b1e0a723106aeacfcbdd7b477e566ad836715939e37863",
+   "bytes": 757464,
+   "fetched_at": "2026-12-16T10:20:21Z"
   },
   "nasdaq_info_XLE_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/XLE/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:51:47Z"
+   "fetched_at": "2026-12-16T10:20:23Z"
   },
   "nasdaq_info_XLE_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/XLE/info?assetclass=etf",
-   "sha256": "cef539b30d8a42ef4dbbae8c39c6158c2d5db8d2e5e7d94c71dfb100e21118ef",
-   "bytes": 932,
-   "fetched_at": "2026-12-16T09:51:50Z"
+   "sha256": "d3b8e9a535d4b0e53f09c4e441421588708eff9ad9256775fa6cfdde09e8c007",
+   "bytes": 937,
+   "fetched_at": "2026-12-16T10:20:27Z"
   },
   "yahoo_XLV.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/XLV?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "555fe22bbd695541a8b41716ae6a3ada358fbc959d90b5f49e43947ee6da56cd",
-   "bytes": 746734,
-   "fetched_at": "2026-12-16T09:51:50Z"
+   "sha256": "bdceb31adf99af5697b8adca71bb75fdb33850c9c7fe352073dd30009e7b825c",
+   "bytes": 746902,
+   "fetched_at": "2026-12-16T10:20:27Z"
   },
   "nasdaq_info_XLV_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/XLV/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:51:53Z"
+   "fetched_at": "2026-12-16T10:20:30Z"
   },
   "nasdaq_info_XLV_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/XLV/info?assetclass=etf",
-   "sha256": "caa7bfc466867702bd7ba8d18ed688099c35fa35e62d996e9107be5412650d58",
+   "sha256": "4fd319342aada6cde24fb407ee8f433ccad149bd8f160f7a8b72ef36af19df31",
    "bytes": 937,
-   "fetched_at": "2026-12-16T09:51:56Z"
+   "fetched_at": "2026-12-16T10:20:33Z"
   },
   "yahoo_EWJ.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWJ?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "b0f748aa1689347ee682ecd9f3c4f9c21ddfd4f8519ac49469a5be94794ad3cf",
-   "bytes": 775847,
-   "fetched_at": "2026-12-16T09:51:57Z"
+   "sha256": "b8fac5d3d79614e17f614195daa42af828445f9f5780a7cf56571ee7fa91efbb",
+   "bytes": 775858,
+   "fetched_at": "2026-12-16T10:20:33Z"
   },
   "nasdaq_info_EWJ_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EWJ/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:51:58Z"
+   "fetched_at": "2026-12-16T10:20:36Z"
   },
   "nasdaq_info_EWJ_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EWJ/info?assetclass=etf",
    "sha256": "720c855d69218793076386904e7080fe9097c40f2496afb2e1188b11085a325d",
    "bytes": 923,
-   "fetched_at": "2026-12-16T09:52:02Z"
+   "fetched_at": "2026-12-16T10:20:37Z"
   },
   "yahoo_EWG.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWG?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "a77122bb289e80e1fedce017d699bbe30706632b22ea558f5600df9b578de509",
-   "bytes": 788857,
-   "fetched_at": "2026-12-16T09:52:02Z"
+   "sha256": "85347ba13c9a0b70ad674cba2e25e080d7b168ab7fe75c0dbd51cac42d8c9820",
+   "bytes": 788746,
+   "fetched_at": "2026-12-16T10:20:37Z"
   },
   "nasdaq_info_EWG_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EWG/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:52:03Z"
+   "fetched_at": "2026-12-16T10:21:03Z"
   },
   "nasdaq_info_EWG_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EWG/info?assetclass=etf",
    "sha256": "71dc94140eb133c860990e61db9e945e0c54562aa20a56956fc68cb31a1559f9",
    "bytes": 919,
-   "fetched_at": "2026-12-16T09:52:04Z"
+   "fetched_at": "2026-12-16T10:21:06Z"
   },
   "yahoo_EWU.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EWU?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "0ff067efc06bbeedf62d7accf04182e3b0bb4a8ccc961ec2f486d0fd8c356374",
-   "bytes": 779873,
-   "fetched_at": "2026-12-16T09:52:05Z"
+   "sha256": "174c76b557d93af33a82d8b0ac80d7408821b829ded6c86f4b11384870756bb4",
+   "bytes": 779843,
+   "fetched_at": "2026-12-16T10:21:06Z"
   },
   "nasdaq_info_EWU_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EWU/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:52:06Z"
+   "fetched_at": "2026-12-16T10:21:09Z"
   },
   "nasdaq_info_EWU_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EWU/info?assetclass=etf",
    "sha256": "044a14381f7a2f6c957155090dd61f10b74f330c7d654005c71a7c2de7a8d002",
    "bytes": 924,
-   "fetched_at": "2026-12-16T09:52:08Z"
+   "fetched_at": "2026-12-16T10:21:13Z"
   },
   "yahoo_EEM.json": {
    "url": "https://query1.finance.yahoo.com/v8/finance/chart/EEM?period1=0&period2=9999999999&interval=1d&events=div%2Csplit",
-   "sha256": "3b2515693eee4a57f1a2f66dc43f820d225d620b273dab41c7067ff4d772b78a",
-   "bytes": 657549,
-   "fetched_at": "2026-12-16T09:52:08Z"
+   "sha256": "bf6d892971a836e1113de2e8ab6e0b6b81a16b94e91dda2fd750a6a315e76ead",
+   "bytes": 657550,
+   "fetched_at": "2026-12-16T10:21:13Z"
   },
   "nasdaq_info_EEM_stocks_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EEM/info?assetclass=stocks",
    "sha256": "cbe508b6af79789851ca0053cc7e528bbb2e5a443696388c74b51577a052136f",
    "bytes": 142,
-   "fetched_at": "2026-12-16T09:52:11Z"
+   "fetched_at": "2026-12-16T10:21:15Z"
   },
   "nasdaq_info_EEM_etf_20261215.json": {
    "url": "https://api.nasdaq.com/api/quote/EEM/info?assetclass=etf",
-   "sha256": "09c5ddffa00817b7b44ac08949fc11f4be1e5190bd3c858f140516a82b5718d8",
+   "sha256": "a94e34f78fa730b603c18a603013302cfb42366262753c90d1d091cc19421ce0",
    "bytes": 927,
-   "fetched_at": "2026-12-16T09:52:14Z"
+   "fetched_at": "2026-12-16T10:21:16Z"
   }
  }
 }
