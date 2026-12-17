@@ -1,9 +1,9 @@
 {
- "as_of": "20261216T213125Z",
+ "as_of": "20261217T022103Z",
  "DATA_SOURCE": "REAL",
  "data_source": "REAL",
  "engine_version": "3.9.0",
- "git_sha": "06d6f87d066b",
+ "git_sha": "873ad4b4867c",
  "n_months": 323,
  "panel_start": "2000-01-31",
  "panel_end": "2026-11-30",
@@ -49,20 +49,20 @@
   {
    "id": "overheat",
    "signal": "Overheat score",
-   "value": 0.555123170357658,
+   "value": 0.5212578232547491,
    "threshold": 1.5,
    "direction": "above",
-   "distance": 0.944876829642342,
+   "distance": 0.9787421767452509,
    "active": false,
    "weight": 0.75
   },
   {
    "id": "digestion",
    "signal": "Earnings momentum score",
-   "value": 0.536074368761545,
+   "value": 0.6261233965030474,
    "threshold": -1.5,
    "direction": "below",
-   "distance": 2.036074368761545,
+   "distance": 2.1261233965030475,
    "active": false,
    "weight": 0.5
   }
@@ -74,8 +74,8 @@
    "thesis": "Signals stay on their current side of every threshold; regime remains Shock.",
    "flip_conditions": [
     "VIX 22.24 vs Shock threshold 18.00",
-    "Overheat 0.56 vs threshold 1.50",
-    "Earnings score 0.54 vs Digestion threshold -1.50"
+    "Overheat 0.52 vs threshold 1.50",
+    "Earnings score 0.63 vs Digestion threshold -1.50"
    ],
    "suggested_defensive_posture": {
     "risk_weight": 0.25,
@@ -85,7 +85,7 @@
   {
    "id": "overheat",
    "horizon": "1-3 months",
-   "thesis": "Valuation extension + Capex intensity lift the overheat score by 0.94 to cross 1.50 while VIX stays below 18.00.",
+   "thesis": "Valuation extension + Capex intensity lift the overheat score by 0.98 to cross 1.50 while VIX stays below 18.00.",
    "flip_conditions": [
     "Overheat score > threshold",
     "Shock not active (Shock has priority)"
@@ -110,7 +110,7 @@
   {
    "id": "digestion",
    "horizon": "1-3 months",
-   "thesis": "Aggregate TTM earnings momentum drops 2.04 std units to below -1.50 (Capex digestion / earnings downgrade cycle).",
+   "thesis": "Aggregate TTM earnings momentum drops 2.13 std units to below -1.50 (Capex digestion / earnings downgrade cycle).",
    "flip_conditions": [
     "Earnings score < threshold",
     "Neither Shock nor Overheat active"
