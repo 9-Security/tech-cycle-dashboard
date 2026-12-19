@@ -1,5 +1,5 @@
 {
- "as_of": "20261219T141330Z",
+ "as_of": "20261219T144511Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -82,7 +82,7 @@
     "scored": 140,
     "pending": 10
    },
-   "backtest_breach_rate_mean": 0.047169980996709646
+   "backtest_breach_rate_mean": 0.04717943994487461
   },
   "TW": {
    "n": 216,
@@ -364,7 +364,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04795686719636776
+   "backtest_breach_rate": 0.048051456678017405
   },
   "META": {
    "n": 14,
