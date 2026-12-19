@@ -405,10 +405,11 @@
   add("st.upd", "Prices through <strong>{d}</strong> · updated {u}", "股價資料截至 <strong>{d}</strong> · 更新時間 {u}");
   add("st.off.line.TW", "Official close check (TWSE / TPEx, last 2 months): {n} names — {ok} match, {diff} with price differences or missing days, {ex} with extra Yahoo bars on non-trading days, {na} unavailable · checked {u}",
     "官方收盤價比對（證交所／櫃買中心，近兩個月）：{n} 檔中 {ok} 檔完全一致、{diff} 檔價格有差異或缺日、{ex} 檔 Yahoo 多出非交易日 K 棒、{na} 檔無法取得 · 比對時間 {u}");
-  add("st.off.line.US", "Second-source close check (Nasdaq, last 2 months): {n} names — {ok} match, {diff} with price differences or missing days, {ex} with extra Yahoo bars on non-trading days, {na} unavailable · checked {u}",
-    "第二來源收盤價比對（Nasdaq，近兩個月）：{n} 檔中 {ok} 檔完全一致、{diff} 檔價格有差異或缺日、{ex} 檔 Yahoo 多出非交易日 K 棒、{na} 檔無法取得 · 比對時間 {u}");
+  add("st.off.line.US", "Close check (last 2 months, Nasdaq with Stock Analysis fallback × {fallback}): {n} names — {ok} match, {diff} with price differences or missing days, {ex} with extra Yahoo bars on non-trading days, {na} unavailable · checked {u}",
+    "收盤價比對（Nasdaq，另有 {fallback} 檔使用 Stock Analysis，近兩個月）：{n} 檔中 {ok} 檔完全一致、{diff} 檔價格有差異或缺日、{ex} 檔 Yahoo 多出非交易日 K 棒、{na} 檔無法取得 · 比對時間 {u}");
   add("st.off.src.TW", "Official close check", "官方收盤價比對");
-  add("st.off.src.US", "Second-source check (Nasdaq)", "第二來源比對（Nasdaq）");
+  add("st.off.src.US", "Second-source check", "第二來源比對");
+  add("st.off.stale", "The latest check failed. The comparison below is from an earlier run.", "本次比對失敗，以下沿用先前的比對結果。");
   add("st.d.off", "{src}: {n} days compared ({w0} to {w1}), {m} price differences (max {mx}), {miss} trading days missing in Yahoo.",
     "{src}：比對 {n} 天（{w0} 至 {w1}），價格差異 {m} 天（最大 {mx}），Yahoo 缺少 {miss} 個交易日。");
   add("st.d.off.extra", "Yahoo also has bars on days the exchange did not trade ({d}): carried-forward prices, ignored by the forecast ledger.",
