@@ -1,23 +1,28 @@
 {
- "as_of": "20261219T144511Z",
+ "as_of": "20261219T151735Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
   "pause_s": 2.0,
   "backoff_s": 15.0,
   "max_listed": 10,
-  "max_consecutive_failures": 2
+  "max_consecutive_failures": 2,
+  "us_timeout_s": 10.0,
+  "us_max_lag_days": 5
  },
  "stocks": {
   "AAPL": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "GET https://api.nasdaq.com/api/quote/AAPL/historical failed after 1 attempts: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=10.0)"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 4.036352652114772e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -26,19 +31,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "GET https://api.nasdaq.com/api/quote/AAPL/historical failed after 2 attempts: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60.0)"
+   "status": "ok"
   },
   "MSFT": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "GET https://api.nasdaq.com/api/quote/MSFT/historical failed after 1 attempts: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=10.0)"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 9.603996761864408e-06,
    "mismatches": [],
    "n_mismatch": 0,
@@ -47,19 +53,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "GET https://api.nasdaq.com/api/quote/MSFT/historical failed after 2 attempts: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=60.0)"
+   "status": "ok"
   },
   "AMZN": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 5.6801107151116526e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -68,19 +75,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "GOOGL": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 1.6704679816959e-05,
    "mismatches": [],
    "n_mismatch": 0,
@@ -89,19 +97,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "META": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 4.913769247050226e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -110,19 +119,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "NVDA": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 5.5143944965863056e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -131,19 +141,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "ORCL": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 3.803405901336987e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -152,20 +163,21 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "AMD": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
-   "max_abs_diff": 4.415638010790701e-08,
+   "official_last": "2026-12-18",
+   "compared": 34,
+   "max_abs_diff": 5.236617406367827e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -173,19 +185,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "INTC": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 3.349286059606271e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -194,19 +207,20 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "AVGO": {
    "market": "US",
-   "venue": "Nasdaq",
+   "venue": "Stock Analysis",
+   "source_errors": {
+    "Nasdaq": "skipped after consecutive failures"
+   },
    "window": [
     "2026-11-02",
-    "2026-12-16"
+    "2026-12-18"
    ],
-   "official_last": "2026-12-16",
-   "compared": 32,
+   "official_last": "2026-12-18",
+   "compared": 34,
    "max_abs_diff": 4.868855119077864e-08,
    "mismatches": [],
    "n_mismatch": 0,
@@ -215,9 +229,7 @@
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "ok",
-   "stale": true,
-   "last_error": "skipped: 2 names in a row failed"
+   "status": "ok"
   },
   "2330.TW": {
    "market": "TW",
@@ -563,13 +575,14 @@
   }
  },
  "updated": {
-  "US": "20261217T033132Z",
-  "TW": "20261219T144511Z"
+  "US": "20261219T151735Z",
+  "TW": "20261219T151735Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
   "TPEx": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock",
-  "Nasdaq": "https://api.nasdaq.com/api/quote/{symbol}/historical"
+  "Nasdaq": "https://api.nasdaq.com/api/quote/{symbol}/historical",
+  "Stock Analysis": "https://api.stockanalysis.com/api/symbol/s/{symbol}/history"
  },
  "summary_by_market": {
   "US": {
