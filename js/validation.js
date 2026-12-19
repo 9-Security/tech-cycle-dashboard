@@ -101,10 +101,32 @@
       pct(r.v3_max_dd), pct(r.vm_max_dd), pct(r.v3_cagr), pct(r.bh_cagr), fmt(r.avg_weight)]));
   }
 
+  function renderHoldout(h) {
+    if (!h) {
+      setText("holdoutStatus", t("holdout.missing"));
+      return;
+    }
+    const n = h.dates.length;
+    const status = n === 0 ? "holdout.wait" : n === 1 ? "holdout.first" : "holdout.range";
+    setText("holdoutStatus", t(status, {
+      start: h.first_month, end: h.dates[n - 1], n,
+    }));
+    const labels = h.models.map((m) => t("val.model." + m.model));
+    table("holdoutTable", cols("holdout.cols"), h.models.map((m, i) => [
+      esc(labels[i]), pct(m.period_return, 2), fmt(m.v3_minus_model_pp, 2), fmt(m.final_nav, 4),
+      pct(m.max_dd, 2), pct(m.cagr, 2), pct(m.ann_vol, 2), fmt(m.sharpe, 3),
+    ]));
+    if (!n) return;
+    document.getElementById("holdoutHistory").hidden = false;
+    table("holdoutMonths", [t("holdout.month"), ...labels], h.dates.map((date, i) =>
+      [esc(date), ...h.models.map((m) => pct(m.monthly_returns[i], 2))]).reverse());
+  }
+
   async function boot() {
     const [v, health, cross] = await Promise.all([loadJSON("data/validation.json"), loadJSON("data/health.json").catch(() => null),
       loadJSON("data/cross_market.json").catch(() => null)]);
     renderCross(cross);
+    renderHoldout(v.holdout);
     document.body.dataset.ready = "1";
     renderBanner(health);
     setHTML("asof-line", t("val.asof", { asof: esc(v.as_of) }));

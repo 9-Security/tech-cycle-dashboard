@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import __version__
+from . import __version__, holdout
 from .config import EngineConfig
 from .export import build_series, write_all
 from .features import build_panel
@@ -190,6 +190,7 @@ def refresh(args: argparse.Namespace) -> int:
     validation = {**meta, **vrun.report, "config": cfg.to_dict(),
                   "candidate": {**vrun3.report, "design_date": V3_DESIGN_DATE, "since_design": since_design,
                                 "promotion": promo},
+                  "holdout": holdout.comparison(bt, vrun3.wf, cfg.backtest),
                   "model_comparison": [
                       {"model": "regime_v2", "label": "v2 regime (live)", **m2},
                       {"model": "tilt_v3", "label": "v3 tilt + vol target (candidate)", **m3},
