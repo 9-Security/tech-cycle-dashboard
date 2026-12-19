@@ -187,7 +187,7 @@ Design rules fixed *before* the v3 walk-forward was run:
 * Sensitivity (vol target × c_pe) is a smooth plateau, not an isolated peak.
 
 ### Evaluation protocol from here
-* v3's design was informed by full-sample studies, so the table above is still optimistic. Months after **2026-11-23** are the only clean test; they are tracked in `validation.json → candidate.since_design` and `data/history.csv` (`v3_weight`).
+* Full-sample studies informed the original v3 design on **2026-11-23**, so the historical results may be optimistic. The walk-forward execution fix reset the design date to **2026-12-19**. December's weight had already been set under the previous rules. Independent returns in `validation.json → candidate.since_design` therefore start with **2027-01**. The earliest decision follows **2028-12**. C6 monitors refresh gaps from the design date, including the first interval.
 * Promotion is governed by the pre-registered rule in [model-promotion.md](model-promotion.md) (adopted 2026-11-23): ≥ 24 post-design months, v3 Sharpe above vol-matched buy & hold, Max DD within 5 pts, unchanged spec, reliable daily refresh. Status is computed daily; the switch is an owner decision.
 
 
@@ -424,7 +424,7 @@ Four independent reviewers (point-in-time correctness, statistical methods, stoc
 | "Aggregate P/E 18.4×" was a chain-linked index (≈ 25% below the level) | New `pe_level` = Σ market cap ÷ Σ TTM net income shown everywhere a P/E is quoted; the chain-linked series is kept only for the z-score | Light and dashboard show the actual level (≈ 25× at 2026-10) |
 | Ledger `model_id` hashed all of `stocks.py` but not the shared fitting code | Hash of the forecasting functions (incl. `short_risk.design/fit_var`, `light.level_for`) + config | Forecast-irrelevant edits no longer change the id; changes to shared fitting code now do |
 
-**v3 pre-registration.** The point-in-time fix changes `fundamentals.py`, which is part of the frozen v3 specification. Following the promotion rule (C5: a spec change resets the design date), the design date is reset to 2026-11-23 — the same day, so the first counted month stays 2026-12 and no post-design evidence existed yet. The fingerprint changes from `88e42dfd…ab61d` to `6855f924…fdb98e`; see the changelog in [model-promotion.md](model-promotion.md).
+**v3 pre-registration.** The point-in-time fix changes `fundamentals.py`, which is part of the frozen v3 specification. Following the promotion rule (C5: a spec change resets the design date), the design date is reset to 2026-11-23 — the same day, so the first counted month at that time remained 2026-12 (superseded by the December reset in § 8) and no post-design evidence existed yet. The fingerprint changes from `88e42dfd…ab61d` to `6855f924…fdb98e`; see the changelog in [model-promotion.md](model-promotion.md).
 
 **Fixed in the second round (operations and security, no effect on published numbers):** report-only failures recorded in health.json and the banner; second-source outages keep the last good results; per-job concurrency groups; hash-pinned dependencies and no persisted write token; ci.yml with read-only permissions; freshness and no-new-bar gates on the Taiwan-only run; secret sanitising and redacted request errors; pre-commit data validation (strict JSON/CSV, append-only ledger against the previous commit, no e-mail addresses); git commit and run mode recorded; full request URLs in manifests; a real append check in the ledger. Not done: pinning Actions by commit SHA.
 

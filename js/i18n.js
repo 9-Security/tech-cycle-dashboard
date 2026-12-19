@@ -125,8 +125,10 @@
   add("index.m.vol", "vol {v}", "波動 {v}");
   add("index.nav.h2", "NAV — v2 walk-forward (live) vs v3 candidate vs buy &amp; hold vs in-sample (hindsight)",
     "淨值 — v2 walk-forward（上線）vs v3 候選 vs 買進持有 vs 樣本內（事後諸葛）");
-  add("index.nav.note", "The dashed \"in-sample\" line uses parameters picked with knowledge of the whole sample; the gap to the walk-forward line is the cost of hindsight. The v3 candidate is also walk-forward, but its design was chosen on 2026-11-23 after seeing full-sample studies — see Validation.",
-    "虛線「樣本內」是用整段歷史挑出的參數，它與 walk-forward 線的差距，就是「事後諸葛」造成的高估。v3 候選同樣是 walk-forward，但它的設計是在 2026-11-23 看過全樣本研究後才決定的，詳見驗證頁。");
+  add("index.nav.note", "The dashed in-sample line uses parameters chosen with hindsight. Full-sample research informed the original v3 design on 2026-11-23, so its walk-forward results may be optimistic.",
+    "虛線使用事後選出的樣本內參數。v3 最初於 2026-11-23 參考全樣本研究設計，歷史滾動驗證績效可能偏樂觀。");
+  add("index.nav.design", "The current v3 evaluation counts full months after {d}. See Validation.",
+    "本次 v3 驗證從 {d} 的次月起計入完整月份，詳見驗證頁。");
   add("index.nav.v2", "Walk-forward strategy (OOS)", "Walk-forward 策略（樣本外）");
   add("index.nav.bh", "Buy & hold", "買進持有");
   add("index.nav.is", "In-sample tuned (hindsight)", "樣本內調參（事後諸葛）");
@@ -220,10 +222,10 @@
   add("val.model.rv63_25", "RV63 25% (exploratory)", "RV63 25%（探索性）");
   add("val.model.buy_hold", "Buy & hold", "買進持有");
   add("val.model.vol_matched_bh_v3", "Vol-matched B&H (to v3, ex-post)", "同波動買進持有（對齊 v3，事後）");
-  add("val.design.none", "v3 was designed on {d} after seeing the full-sample signal study, so its walk-forward numbers above are still optimistic. Only months after the design date are a clean test: none yet.",
-    "v3 是在 {d} 看過全樣本訊號研究後才設計的，所以上方的 walk-forward 數字仍偏樂觀。只有設計日之後的月份才是乾淨的檢驗：目前尚無資料。");
-  add("val.design.some", "v3 was designed on {d} after seeing the full-sample signal study, so its walk-forward numbers above are still optimistic. Only months after the design date are a clean test: {n} month(s) so far, v3 {v3} vs B&H {bh}.",
-    "v3 是在 {d} 看過全樣本訊號研究後才設計的，所以上方的 walk-forward 數字仍偏樂觀。只有設計日之後的月份才是乾淨的檢驗：目前 {n} 個月，v3 {v3}，買進持有 {bh}。");
+  add("val.design.none", "The original v3 design used full-sample research on 2026-11-23. No full month since the current design date ({d}) has been evaluated yet.",
+    "v3 最初於 2026-11-23 參考全樣本研究設計。本次設計基準日（{d}）的次月起，尚無完整月份的驗證結果。");
+  add("val.design.some", "The original v3 design used full-sample research on 2026-11-23. Over {n} complete months after the current design date ({d}), v3 returned {v3} and buy & hold returned {bh}.",
+    "v3 最初於 2026-11-23 參考全樣本研究設計。自本次設計基準日（{d}）的次月起，已驗證 {n} 個完整月份，v3 累計報酬 {v3}，買進持有 {bh}。");
   add("val.promo.h2", "v3 promotion rule — pre-registered", "v3 切換規則 — 事先登錄");
   add("val.promo.doc", "docs/model-promotion.md", "docs/model-promotion.md（英文）");
   add("val.promo.cols", "#|Criterion|Status|Detail", "#|標準|狀態|細節");
@@ -247,7 +249,7 @@
   add("promo.C3", "v3 Max DD no worse than vol-matched B&H by > {tol}", "v3 最大回撤不比同波動買進持有差超過 {tol}");
   add("promo.C4", "Full OOS history (2000+): v3 Sharpe >= B&H Sharpe", "完整樣本外期間（2000 起）：v3 夏普 ≥ 買進持有");
   add("promo.C5", "v3 specification unchanged since design date", "設計日後 v3 規格未變更");
-  add("promo.C6", "No gap > {d} days between successful daily refreshes", "成功的每日更新間隔不超過 {d} 天");
+  add("promo.C6", "No refresh gap longer than {d} days since the design date", "自設計日起，更新間隔不超過 {d} 天");
   add("promo.d.needs2", "needs >= 2 months", "需至少 2 個月");
   add("promo.d.fpOk", "fingerprint matches", "指紋相符");
   add("promo.d.fpChanged", "changed: reset design date", "已變更：需重設設計日");
