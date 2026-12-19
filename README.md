@@ -75,4 +75,12 @@ python3 -m http.server 8765 --bind 127.0.0.1
 3. Risk alerts are posted as comments on one open issue labelled `risk-alert` (created by the workflow); watch the repository's issues to receive them.
 4. Merge to `main`; trigger **Actions → Daily refresh & deploy → Run workflow** once.
 
+### FRED availability
+
+For an optional authenticated fallback, add a [FRED API key](https://fred.stlouisfed.org/docs/api/api_key.html) as the Actions repository secret `FRED_API_KEY`. Only the full refresh step receives it. Local runs use the same environment variable.
+
+The engine tries each FRED series via public CSV, then the official observations API if configured, then FRED's public table. A 403 advances immediately to the next source. Transient failures use bounded exponential backoff. If no source supplies valid observations, the refresh stops and leaves the last deployment intact.
+
+Check `data/health.json` for the source URL, hash and latest observation dates. Offline PIT checks replay the recorded raw format without network access or a key. After merging, run **Daily refresh & deploy** with scope **full** and enable the real-data PIT check. Verify that step separately because deployment can proceed even if PIT fails.
+
 See [docs/methodology.md](docs/methodology.md) for details.

@@ -98,7 +98,10 @@ def test_archive_dedups_and_restore_round_trips(tmp_path):
 
 def test_restore_rejects_a_tampered_blob(tmp_path):
     env = _env(tmp_path)
-    _run("archive_raw.py", ["--cache", str(_cache(tmp_path)), "--scope", "tw", "--run-id", "9"], env)
+    env["GITHUB_RUN_ATTEMPT"] = "2"
+    archive = _run("archive_raw.py", ["--cache", str(_cache(tmp_path)), "--scope", "tw",
+                                      "--run-id", "9", "--attempt", "1"], env)
+    assert archive.returncode == 0, archive.stderr
     h = hashlib.sha256(b'{"q": 2}').hexdigest()
     (tmp_path / "store" / "blobs" / f"{h}.gz").write_bytes(gzip.compress(b'{"q": 3}'))
     r = _run("restore_raw.py", ["--index", "runs/9-1-tw.json", "--out", str(tmp_path / "o")], env)

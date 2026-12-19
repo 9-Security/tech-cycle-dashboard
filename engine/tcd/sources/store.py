@@ -30,16 +30,20 @@ class RawStore:
         self.root = Path(self.root)
         self.root.mkdir(parents=True, exist_ok=True)
 
-    def get(self, name: str, url: str, *, headers: dict | None = None, params: dict | None = None) -> bytes:
+    def get(self, name: str, url: str, *, headers: dict | None = None, params: dict | None = None,
+            private_params: dict | None = None) -> bytes:
         path = self.root / name
         if self.offline:
             if not path.exists():
                 raise http.FetchError(f"offline mode: missing cached raw file {path}")
             data = path.read_bytes()
-            fetched_at = self._cached_meta(name).get("fetched_at", "cache")
+            fetched_at = self.cached_meta(name).get("fetched_at", "cache")
         else:
-            resp = http.get(url, headers=headers, params=params, timeout=self.timeout, retries=self.retries)
+            query = {**(params or {}), **private_params} if private_params else params
+            resp = http.get(url, headers=headers, params=query, timeout=self.timeout, retries=self.retries)
             data = resp.content
+            if private_params and any(value.encode() in data for value in private_params.values()):
+                raise http.FetchError("Response echoed a private parameter")
             tmp = path.with_suffix(path.suffix + ".tmp")
             tmp.write_bytes(data)
             tmp.replace(path)
@@ -53,7 +57,7 @@ class RawStore:
         }
         return data
 
-    def _cached_meta(self, name: str) -> dict:
+    def cached_meta(self, name: str) -> dict:
         mpath = self.root / "manifest.json"
         if mpath.exists():
             try:
