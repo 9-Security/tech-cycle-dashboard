@@ -12,7 +12,7 @@ from .validation import run
 EXTRA_BPS = 10
 
 
-def _factors(raw, cache, dates, risk, safe):
+def _factors(raw, cache, dates, risk, safe, evidence=None):
     """Split each monthly gross return at its first session's adjusted open."""
     name = "yahoo_XLK.json"
     payload = (cache / name).read_bytes()
@@ -45,6 +45,13 @@ def _factors(raw, cache, dates, risk, safe):
     cash = (1 + safe) ** (elapsed / days)
     if not np.isfinite([equity, cash]).all() or np.min([equity, cash]) <= 0:
         raise ValueError("Missing or invalid first-session price or cash factor")
+    if evidence is not None:
+        for i, day in enumerate(first.index):
+            evidence.append(dict(month=dates[i].strftime("%Y-%m"), session=day,
+                                 raw_open=opens.at[day], adjusted_open=equity[i] * close[i],
+                                 prior_adjusted_close=close[i], adjusted_close=close[i+1],
+                                 risk_return=risk[i], cash_return=safe[i],
+                                 pre_fill_cash_factor=cash[i]))
     return equity, cash
 
 

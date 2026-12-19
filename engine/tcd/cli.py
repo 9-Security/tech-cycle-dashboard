@@ -7,6 +7,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import logging
 import os
@@ -17,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import __version__, holdout, next_open
+from . import __version__, execution_ledger, holdout, next_open
 from .config import EngineConfig
 from .export import build_series, write_all
 from .features import build_panel
@@ -217,6 +218,20 @@ def refresh(args: argparse.Namespace) -> int:
                       {"model": "vol_matched_bh_v3", "label": "Vol-matched B&H (to v3, ex-post)", **vrun3.report["vol_matched_bh"]},
                       *fixed_rv63(bt, cfg.backtest),
                   ]}
+    validation["refresh_run_id"] = os.environ.get("GITHUB_RUN_ID")
+    validation["execution_ledger"] = None
+    try:
+        book = execution_ledger.build(
+            bt, vrun3.wf, cfg.backtest, raw, Path(args.cache), validation)
+        book["as_of"] = as_of
+        digest = None
+        if not args.offline and _raw_archive("full"):
+            private = Path(args.cache) / "execution_ledger.json"
+            _write_json_atomic(private, book)
+            digest = hashlib.sha256(private.read_bytes()).hexdigest()
+        validation["execution_ledger"] = execution_ledger.public_view(book, digest)
+    except Exception as exc:  # independent audit must not change either portfolio
+        _issue(issues, "execution_ledger", exc)
     last_obs = pd.Timestamp(panel.attrs["last_obs"])
     health = {
         "ok": True,
@@ -378,7 +393,6 @@ def refresh(args: argparse.Namespace) -> int:
         from .export import clean
         body = json.dumps(clean(full), allow_nan=False, sort_keys=True).encode()
         fp.write_bytes(body)
-        import hashlib
         health["range_feed"] = {"public": "data/feed.json", "private": "r2:feeds/latest.json",
                                 "private_sha256": hashlib.sha256(body).hexdigest()}
     except Exception as exc:  # noqa: BLE001

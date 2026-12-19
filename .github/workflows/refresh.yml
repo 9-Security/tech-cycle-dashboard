@@ -244,6 +244,8 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET || 'tech-cycle-raw' }}
         run: python tools/archive_raw.py --feed-only .cache/range_feed/full.json
   build:
+    outputs:
+      commit: ${{ steps.stage.outputs.commit }}
     needs: refresh
     # Build after a successful refresh, or on push (refresh skipped).
     # A failed refresh skips build and deploy, so the site keeps the last good data.
@@ -259,7 +261,9 @@ jobs:
           ref: main  # includes the data commit pushed by the refresh job
           persist-credentials: false
       - name: Stage static site
+        id: stage
         run: |
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           mkdir -p _site
           cp -r index.html validation.html signals.html risk.html stocks.html scenarios.html css js static data _site/
           touch _site/.nojekyll
@@ -274,6 +278,9 @@ jobs:
           path: _site
 
   deploy:
+    outputs:
+      deployed: ${{ steps.receipt.outputs.deployed }}
+      attempt: ${{ steps.receipt.outputs.attempt }}
     # Separate job: the artifact is finalized before deploy starts, and
     # re-running a failed deploy does not upload a duplicate artifact.
     needs: build
@@ -294,6 +301,33 @@ jobs:
       - uses: actions/configure-pages@v5
       - id: deployment
         uses: actions/deploy-pages@v4
+
+      - id: receipt
+        run: |
+          echo "deployed=$(date -u +%Y-%m-%dT%H:%M:%S+00:00)" >> "$GITHUB_OUTPUT"
+          echo "attempt=$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
+
+  snapshot:
+    needs: [refresh, build, deploy]
+    if: always() && needs.refresh.result == 'success' && needs.refresh.outputs.scope == 'full' && needs.deploy.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.build.outputs.commit }}
+          persist-credentials: false
+      - name: Index the deployed commit
+        env:
+          DEPLOYED: ${{ needs.deploy.outputs.deployed }}
+          DEPLOY_ATTEMPT: ${{ needs.deploy.outputs.attempt }}
+          ARCHIVE_STATUS: ${{ needs.refresh.outputs.archive_ran == 'yes' && needs.refresh.outputs.archive || 'skipped' }}
+          PIT_STATUS: ${{ needs.refresh.outputs.pit_ran == 'yes' && needs.refresh.outputs.pit || 'skipped' }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config --local credential.helper '!gh auth git-credential'
+          python3 engine/tools/index_deploy.py --record
 
   notify:
     # Report the run's state as GitHub issues (the owner is notified of new

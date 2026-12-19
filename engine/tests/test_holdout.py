@@ -199,3 +199,39 @@ def test_next_open_issue_does_not_affect_standard_holdout(tmp_path, problem):
     assert _next_open(bt, wf, CFG, raw, tmp_path, issues) is None
     assert issues[0]["component"] == "next_open"
     assert comparison(bt, wf, CFG)["dates"] == ["2027-01"]
+
+
+@pytest.mark.parametrize("n", [0, 1, 12])
+def test_execution_ledger_reconciles_and_keeps_prices_private(tmp_path, n):
+    from tcd import execution_ledger, next_open
+
+    bt, wf = sample(n)
+    raw = opening_data(tmp_path, bt)
+    report = dict(holdout=comparison(bt, wf, CFG),
+                  next_open=next_open.comparison(bt, wf, CFG, raw, tmp_path))
+    book = execution_ledger.build(bt, wf, CFG, raw, tmp_path, report)
+    assert len(book["entries"]) == 8*n
+    assert book["market"][0]["month"] == "2026-12"
+    assert book["market"][0]["raw_open"] == pytest.approx(220)
+    public = execution_ledger.public_view(book, "abc")
+    assert public["market"][0]["pre_fill_equity_factor"] == pytest.approx(1.1)
+    assert "raw_open" not in json.dumps(clean(public), allow_nan=False)
+    assert "adjusted_open" not in public["market"][0]
+    if not n:
+        return
+    for e in public["entries"]:
+        assert e["base_cost"] == pytest.approx(abs(e["signed_trade"]) * .0015)
+        slip = .001 if e["tracker"] == "next_open" else 0
+        assert e["slippage"] == pytest.approx(abs(e["signed_trade"]) * slip)
+        if e["month"] == "2027-01":
+            assert e["carry"] == pytest.approx(1)
+            assert e["nav_start"] == 1
+            assert e["signed_trade"] < 0
+        if e["month"] == "2027-02" and e["model"] == "tilt_v3":
+            if slip:
+                assert e["carry"] != pytest.approx(e["target"])
+            else:
+                assert e["signed_trade"] == 0
+    report["next_open"]["models"][0]["monthly_returns"][0] += .01
+    with pytest.raises(ValueError, match="Return mismatch"):
+        execution_ledger.build(bt, wf, CFG, raw, tmp_path, report)
