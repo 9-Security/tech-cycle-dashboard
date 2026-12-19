@@ -93,3 +93,15 @@ def test_benchmarks_match_fixed_rv63_returns_with_december_costs():
     for row, full in zip(tracked, fixed_rv63(bt, CFG)):
         assert row["model"] == full["model"]
         assert row["final_nav"] * (1 + bt.risk[0]) == pytest.approx(full["final_nav"])
+
+
+def test_holdout_failure_is_reported_not_fatal():
+    from tcd.cli import _holdout
+
+    bt, wf = sample(2)
+    issues = []
+    assert _holdout(bt, wf, CFG, issues)["dates"] == ["2027-01", "2027-02"]
+    assert issues == []
+    wf.dates = wf.dates + pd.offsets.MonthEnd()
+    assert _holdout(bt, wf, CFG, issues) is None
+    assert issues[0]["component"] == "holdout" and "dates differ" in issues[0]["error"]

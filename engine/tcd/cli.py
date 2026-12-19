@@ -77,6 +77,16 @@ def _issue(issues: list, component: str, exc: Exception) -> None:
     log.error("%s failed (published as a report issue): %s", component, msg)
 
 
+def _holdout(bt, wf, bcfg, issues: list) -> dict | None:
+    """Report-only holdout table: a failure is published as an issue and never
+    blocks the refresh (validation.html then shows the tracker as missing)."""
+    try:
+        return holdout.comparison(bt, wf, bcfg)
+    except Exception as exc:  # noqa: BLE001 - report-only block
+        _issue(issues, "holdout", exc)
+        return None
+
+
 def session_in_progress(market: str, last_bar: pd.Timestamp, now_utc: datetime) -> bool:
     """True when the latest daily bar is still being traded (its close is not
     final), e.g. a manual run during the US or Taiwan session."""
@@ -190,7 +200,7 @@ def refresh(args: argparse.Namespace) -> int:
     validation = {**meta, **vrun.report, "config": cfg.to_dict(),
                   "candidate": {**vrun3.report, "design_date": V3_DESIGN_DATE, "since_design": since_design,
                                 "promotion": promo},
-                  "holdout": holdout.comparison(bt, vrun3.wf, cfg.backtest),
+                  "holdout": _holdout(bt, vrun3.wf, cfg.backtest, issues),
                   "model_comparison": [
                       {"model": "regime_v2", "label": "v2 regime (live)", **m2},
                       {"model": "tilt_v3", "label": "v3 tilt + vol target (candidate)", **m3},
