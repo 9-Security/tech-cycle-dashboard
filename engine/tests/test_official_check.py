@@ -80,3 +80,49 @@ def test_merge_keeps_last_good_row_when_source_is_down():
     b = m["stocks"]["B"]
     assert b["status"] == "warn" and b["extra"] == ["2026-10-23"] and b["stale"] is True and b["last_error"] == "HTTP 307"
     assert m["updated"] == {"TW": "t0"}  # nothing was checked: stamp not advanced
+
+
+def test_unresponsive_source_is_skipped_after_consecutive_failures(monkeypatch, tmp_path):
+    """A source that keeps timing out must not hold the refresh for every name."""
+    from tcd import official_check as oc
+    from tcd.sources.store import RawStore
+
+    calls = []
+
+    def fetch_us(s, last, store, cfg, pace):
+        calls.append(s)
+        if s == "OK1":
+            return pd.Series({last: 1.0}), None
+        return None, "ReadTimeout"
+
+    monkeypatch.setitem(oc.FETCH, "US", fetch_us)
+    names = ["OK1", "BAD1", "BAD2", "BAD3", "BAD4"]
+    wl = {"stocks": [{"symbol": s, "market": "US"} for s in names]}
+    day = pd.Timestamp("2026-12-18")
+    prices = {s: pd.DataFrame({"close": [1.0]}, index=[day]) for s in names}
+    out = oc.run(prices, wl, RawStore(tmp_path, offline=True), "20261219T000000Z",
+                 cfg=OfficialConfig(pause_s=0, backoff_s=0), markets=("US",))
+    assert calls == ["OK1", "BAD1", "BAD2"]
+    assert out["stocks"]["OK1"]["status"] == "ok"
+    assert all(out["stocks"][s]["status"] == "unavailable" for s in names[1:])
+    assert out["stocks"]["BAD3"]["reason"].startswith("skipped")
+
+
+def test_a_success_resets_the_failure_count(monkeypatch, tmp_path):
+    from tcd import official_check as oc
+    from tcd.sources.store import RawStore
+
+    calls = []
+
+    def fetch_us(s, last, store, cfg, pace):
+        calls.append(s)
+        return (pd.Series({last: 1.0}), None) if s.startswith("OK") else (None, "HTTP 429")
+
+    monkeypatch.setitem(oc.FETCH, "US", fetch_us)
+    names = ["BAD1", "OK1", "BAD2", "OK2"]
+    wl = {"stocks": [{"symbol": s, "market": "US"} for s in names]}
+    day = pd.Timestamp("2026-12-18")
+    prices = {s: pd.DataFrame({"close": [1.0]}, index=[day]) for s in names}
+    oc.run(prices, wl, RawStore(tmp_path, offline=True), "20261219T000000Z",
+           cfg=OfficialConfig(pause_s=0, backoff_s=0), markets=("US",))
+    assert calls == names

@@ -407,6 +407,8 @@ First live run (2026-11-23, 18 names, 35 trading days each): zero price differen
 
 **US second source (added 2026-11-23).** Module `engine/tcd/sources/nasdaq.py`: Nasdaq's public quote API (`api.nasdaq.com/api/quote/{symbol}/historical`), one request per stock for the same two-month window, consolidated closes for NYSE- and Nasdaq-listed names (it is an exchange operator's feed, not an independent audit, but it does not come from Yahoo). Same comparison rules and statuses as Taiwan; results for both markets live in `data/official_check.json` with a per-market `updated` stamp (each refresh replaces only its own market's rows). US runs with the 22:15 UTC full refresh; Taiwan with both runs. Stooq was considered and rejected: it now requires a browser JavaScript check, which an automated job should not bypass.
 
+**Unresponsive source (2026-12-19).** On 2026-12-19 Nasdaq's API stopped answering (read timeouts). Each name then cost about four minutes of timeouts and retries, so the full refresh hit its 25-minute job limit and was cancelled after the data itself had been computed. After `max_consecutive_failures` (2) names of one market fail in a row, the remaining names of that market are marked `unavailable` with reason `skipped: …` and not requested. A success resets the count. As before, when every name of a market is unavailable the previous results are kept, marked stale, and the problem is reported; the check never blocks a refresh.
+
 First US run (2026-11-23, 10 names × 37 trading days): zero price differences (largest gap 0.001%, rounding), no missing days, no extra Yahoo bars.
 
 ## 16. Independent code review and corrections (2026-11-23)
