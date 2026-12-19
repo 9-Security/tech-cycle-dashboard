@@ -162,7 +162,7 @@ class TiltGrid:
 
 # Date the v3 design was fixed. Months after it are a true holdout for v3:
 # the design itself was chosen after seeing full-sample signal studies.
-V3_DESIGN_DATE = "2026-11-23"
+V3_DESIGN_DATE = "2026-12-19"
 
 
 @dataclass(frozen=True)
@@ -176,7 +176,7 @@ class PromotionRule:
     max_refresh_gap_days: int = 7  # longest allowed gap between successful daily refreshes
     # Fingerprint of the frozen v3 specification at the design date. Any change
     # to it resets the evaluation clock (new design date + new fingerprint).
-    spec_fingerprint: str = "c88c89ce7609e47a04a122edf509aa3e798214cd79aeab2a32cdf059d58ef82a"
+    spec_fingerprint: str = "f05dca3eede60f9d8cbbab7eca3156653b66a60ca5dadcf4f4b28eb85ca3abfb"
 
 
 @dataclass(frozen=True)

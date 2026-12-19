@@ -18,7 +18,9 @@ from .backtest import metrics
 from .config import BacktestConfig, FeatureConfig, PromotionRule, TiltGrid
 from .validation import sharpe_diff_test
 
-SPEC_SOURCES = ("model_tilt.py", "features.py", "fundamentals.py", "backtest.py")
+# validation.py builds the walk-forward v3 weights and returns that the rule
+# judges, so a change to it changes the spec (added 2026-12-19).
+SPEC_SOURCES = ("model_tilt.py", "features.py", "fundamentals.py", "backtest.py", "validation.py")
 
 
 def spec_fingerprint(tilt_grid: TiltGrid, features: FeatureConfig, backtest: BacktestConfig) -> str:
