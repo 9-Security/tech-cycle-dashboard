@@ -12,14 +12,14 @@ TOOLS = Path(__file__).resolve().parents[1] / "tools"
 STUB = r'''#!/usr/bin/env python3
 import os, shutil, sys
 from pathlib import Path
-store = Path(os.environ["STUB_STORE"])
+store = Path(__file__).resolve().parents[1] / "store"
 a = sys.argv[1:]
 op = a[1]
 def val(flag):
     return a[a.index(flag) + 1]
 key = val("--key")
 obj = store / key
-with open(os.environ["STUB_LOG"], "a") as fh:
+with open(store.parent / "log", "a") as fh:
     fh.write(op + " " + key + "\n")
 if op == "head-object":
     if obj.exists():
@@ -31,6 +31,8 @@ if op == "put-object":
     shutil.copy(val("--body"), obj)
     sys.exit(0)
 if op == "get-object":
+    assert os.environ["AWS_ACCESS_KEY_ID"] == "reader"
+    assert "R2_SECRET_ACCESS_KEY" not in os.environ
     if not obj.exists():
         sys.exit(254)
     shutil.copy(obj, [x for x in a[2:] if not x.startswith("--")][-2])
@@ -50,7 +52,7 @@ def _env(tmp_path, configured=True):
     for k in ("R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY", "R2_BUCKET"):
         env.pop(k, None)
     if configured:
-        env.update(R2_ACCOUNT_ID="acct", R2_ACCESS_KEY_ID="id", R2_SECRET_ACCESS_KEY="secret", R2_BUCKET="b")
+        env.update(R2_ACCOUNT_ID="a"*32, R2_READ_ACCESS_KEY_ID="reader", R2_READ_SECRET_ACCESS_KEY="readsecret", R2_ACCESS_KEY_ID="id", R2_SECRET_ACCESS_KEY="secret", R2_BUCKET="b")
     return env
 
 
@@ -120,3 +122,36 @@ def test_private_range_feed_is_uploaded(tmp_path):
     assert not (tmp_path / "gh_out").exists()          # and no archive outputs for the notify job
     r = _run("archive_raw.py", ["--feed-only", str(tmp_path / "no.json")], env)
     assert r.returncode == 0 and "nothing to upload" in r.stdout
+
+
+def test_pinned_read_only_ledger(tmp_path):
+    env = _env(tmp_path)
+    out = tmp_path / "private"
+    validation = tmp_path / "validation.json"
+    body = b'{"entries":[]}'
+    sha = hashlib.sha256(body).hexdigest()
+    validation.write_text(json.dumps({"execution_ledger": {"private_sha256": sha}}))
+    blob = tmp_path / "store" / "blobs" / (sha + ".gz")
+    blob.parent.mkdir(parents=True)
+    blob.write_bytes(gzip.compress(body))
+    args = ["--validation", str(validation), "--out", str(out)]
+    writer = {k: v for k, v in env.items() if not k.startswith("R2_READ_")}
+    assert _run("restore_raw.py", args, writer).returncode == 2
+    assert not out.exists()
+    assert _run("restore_raw.py", args, env).returncode == 0
+    assert (out / "execution_ledger.json").read_bytes() == body
+    assert (out.stat().st_mode & 0o077) == 0
+    assert _run("restore_raw.py", args, env).returncode != 0
+    assert (tmp_path / "log").read_text().strip() == f"get-object blobs/{sha}.gz"
+
+
+def test_index_cannot_escape_restore_directory(tmp_path):
+    env = _env(tmp_path)
+    key = "runs/23-1-full.json"
+    index = tmp_path / "store" / key
+    index.parent.mkdir(parents=True)
+    index.write_text(json.dumps(dict(run_id="23", attempt="1", scope="full",
+                                     files={"../outside": {"sha256": "0"*64}})))
+    r = _run("restore_raw.py", ["--index", key, "--out", str(tmp_path / "cache")], env)
+    assert r.returncode and "unsafe archive entry" in r.stderr
+    assert not (tmp_path / "outside").exists()
