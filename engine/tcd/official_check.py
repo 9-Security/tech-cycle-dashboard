@@ -40,6 +40,10 @@ class OfficialConfig:
     pause_s: float = 2.0       # between requests (the exchanges throttle bursts)
     backoff_s: float = 15.0    # one slow retry after a throttled / failed request
     max_listed: int = 10       # issues listed per category in the output
+    # Stop asking a market's source after this many names in a row failed. Each
+    # failure can cost minutes of timeouts, so an unresponsive source would
+    # otherwise push the whole refresh past its job time limit.
+    max_consecutive_failures: int = 2
 
 
 def compare(yahoo_close: pd.Series, official: pd.Series, cfg: OfficialConfig) -> dict:
@@ -119,6 +123,7 @@ def run(prices: dict[str, pd.DataFrame], watchlist: dict, store: RawStore, as_of
             time.sleep(cfg.pause_s)
         state["first"] = False
 
+    failures: dict[str, int] = {}  # consecutive fetch failures per market
     for spec in watchlist["stocks"]:
         s, mk = spec["symbol"], spec["market"]
         if mk not in markets or VENUES[mk](s) is None:
@@ -127,11 +132,20 @@ def run(prices: dict[str, pd.DataFrame], watchlist: dict, store: RawStore, as_of
         if px is None:
             stocks[s] = {"market": mk, "status": "unavailable", "reason": "no Yahoo prices"}
             continue
+        if failures.get(mk, 0) >= cfg.max_consecutive_failures:
+            stocks[s] = {"market": mk, "venue": VENUES[mk](s), "status": "unavailable",
+                         "reason": f"skipped: {failures[mk]} names in a row failed"}
+            continue
         off, err = FETCH[mk](s, px["close"].dropna().index[-1], store, cfg, pace)
         if err:
+            failures[mk] = failures.get(mk, 0) + 1
             stocks[s] = {"market": mk, "venue": VENUES[mk](s), "status": "unavailable", "reason": err[:200]}
             log.warning("second-source check %s: %s", s, err)
+            if failures[mk] == cfg.max_consecutive_failures:
+                log.warning("second-source check: skipping the remaining %s names after %d failures in a row",
+                            mk, failures[mk])
             continue
+        failures[mk] = 0
         stocks[s] = {"market": mk, "venue": VENUES[mk](s), **compare(px["close"], off, cfg)}
     return {"as_of": as_of, "settings": asdict(cfg), "stocks": stocks, "updated": {m: as_of for m in markets},
             "source": {"TWSE": twofficial.TWSE_URL, "TPEx": twofficial.TPEX_URL, "Nasdaq": nasdaq.URL}}
