@@ -191,6 +191,14 @@ Design rules fixed *before* the v3 walk-forward was run:
 * Promotion is governed by the pre-registered rule in [model-promotion.md](model-promotion.md) (adopted 2026-11-23): ≥ 24 post-design months, v3 Sharpe above vol-matched buy & hold, Max DD within 5 pts, unchanged spec, reliable daily refresh. Status is computed daily; the switch is an owner decision.
 
 
+### Independent comparison from January 2027
+
+The [Validation tracker](../validation.html#holdout) uses the same completed months for v3 and the three fixed RV63 targets (15%, 20%, 25%). Each full refresh rebuilds `validation.json → holdout` from the current panel, so source revisions can change earlier values. These are simulated returns. This comparison has no role in refits or promotion.
+
+The tracker takes v3 net returns directly from the stitched walk-forward portfolio. RV63 divides each target by the previous month's annualized 63-day realized volatility, capped at 100% exposure, with no trading band. All four retain cash returns and the 15 bp one-way cost on weight changes, including the change from December into January.
+
+NAV starts at 1 before January. Drawdown includes this initial peak. The spread in percentage points equals v3 cumulative net return minus each benchmark's cumulative net return. Monthly results appear after the first complete month. CAGR, annualized volatility and excess-return Sharpe appear after 12 complete months, with undefined statistics left blank.
+
 ## 9. Risk estimation — what is and is not predictable (2026-11-23)
 
 Module `engine/tcd/risk_model.py`, page `risk.html`, data `data/risk.json`.

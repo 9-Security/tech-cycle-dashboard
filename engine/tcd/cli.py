@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import __version__
+from . import __version__, holdout
 from .config import EngineConfig
 from .export import build_series, write_all
 from .features import build_panel
@@ -75,6 +75,16 @@ def _issue(issues: list, component: str, exc: Exception) -> None:
     msg = redact(f"{type(exc).__name__}: {exc}")[:300]
     issues.append({"component": component, "error": msg})
     log.error("%s failed (published as a report issue): %s", component, msg)
+
+
+def _holdout(bt, wf, bcfg, issues: list) -> dict | None:
+    """Report-only holdout table: a failure is published as an issue and never
+    blocks the refresh (validation.html then shows the tracker as missing)."""
+    try:
+        return holdout.comparison(bt, wf, bcfg)
+    except Exception as exc:  # noqa: BLE001 - report-only block
+        _issue(issues, "holdout", exc)
+        return None
 
 
 def session_in_progress(market: str, last_bar: pd.Timestamp, now_utc: datetime) -> bool:
@@ -190,6 +200,7 @@ def refresh(args: argparse.Namespace) -> int:
     validation = {**meta, **vrun.report, "config": cfg.to_dict(),
                   "candidate": {**vrun3.report, "design_date": V3_DESIGN_DATE, "since_design": since_design,
                                 "promotion": promo},
+                  "holdout": _holdout(bt, vrun3.wf, cfg.backtest, issues),
                   "model_comparison": [
                       {"model": "regime_v2", "label": "v2 regime (live)", **m2},
                       {"model": "tilt_v3", "label": "v3 tilt + vol target (candidate)", **m3},

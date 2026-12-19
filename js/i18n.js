@@ -212,6 +212,16 @@
   // --------------------------------------------------------- validation
   add("val.title", "Tech Cycle — Validation", "科技週期 — 驗證");
   add("val.asof", "Nested walk-forward · as of <strong>{asof}</strong>", "巢狀 walk-forward · 資料時間 <strong>{asof}</strong>");
+  add("holdout.title", "Independent holdout · v3 vs RV63", "獨立樣本外追蹤 · v3 與 RV63");
+  add("holdout.missing", "This snapshot predates the tracker. Waiting for a full refresh.", "這份快照尚未包含追蹤資料，請等候完整更新。");
+  add("holdout.wait", "Tracking begins in {start}. Waiting for the first complete month.", "自 {start} 起追蹤，等待首個完整月份結束。");
+  add("holdout.first", "{start} · 1 complete month", "{start} · 共 1 個完整月份");
+  add("holdout.range", "{start} through {end} · {n} complete months", "{start} 至 {end} · 共 {n} 個完整月份");
+  add("holdout.cols", "Model|Net return|v3 minus model (pp)|NAV|Max DD|CAGR|Annual vol|Sharpe", "模型|累計淨報酬|v3 減該模型（百分點）|淨值|最大回撤|年化報酬|年化波動率|夏普");
+  add("holdout.history", "Monthly net returns", "逐月淨報酬");
+  add("holdout.month", "Month", "月份");
+  add("holdout.note", "NAV starts at 1. Returns include trading costs and use prior-month signals. Annual metrics appear after 12 complete months. RV63 targets are fixed and do not affect v3 promotion.",
+    "起始淨值為 1。報酬依上月訊號計算並扣除交易成本。滿 12 個完整月份後顯示年化指標。RV63 目標固定，不影響 v3 升級判定。");
   add("val.models.h2", "Model comparison — v2 regime (live) vs v3 tilt + vol target (candidate)", "模型比較 — v2 市場狀態模型（上線）vs v3 加減碼＋波動目標（候選）");
   add("val.models.col0", "Model (OOS {a} → {b})", "模型（樣本外 {a} → {b}）");
   add("val.cols.metrics", "Sharpe|CAGR|Vol|Max DD|Calmar|Final NAV|Avg weight", "夏普|年化報酬|波動|最大回撤|Calmar|期末淨值|平均權重");
