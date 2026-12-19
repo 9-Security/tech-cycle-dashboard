@@ -398,7 +398,7 @@ Also reported (descriptive, no verdict): variance ratio with clustered 90% CI (t
 
 Expected timing: market verdicts after about 3 months, single-stock verdicts after about 1 year. Until then the page shows "not enough data yet", which is not evidence for or against the model.
 
-## 15. Second-source close check (Taiwan: official exchanges; US: Nasdaq)
+## 15. Second-source close check (Taiwan: official exchanges; US: Nasdaq and Stock Analysis)
 
 Modules `engine/tcd/sources/twofficial.py`, `engine/tcd/official_check.py`; output `data/official_check.json`; one line in the Taiwan section of `stocks.html` and one line per stock in the detail panel. Report only: it never changes prices, the model or its outputs, and a failure never blocks a refresh.
 
@@ -416,6 +416,14 @@ First live run (2026-11-23, 18 names, 35 trading days each): zero price differen
 **US second source (added 2026-11-23).** Module `engine/tcd/sources/nasdaq.py`: Nasdaq's public quote API (`api.nasdaq.com/api/quote/{symbol}/historical`), one request per stock for the same two-month window, consolidated closes for NYSE- and Nasdaq-listed names (it is an exchange operator's feed, not an independent audit, but it does not come from Yahoo). Same comparison rules and statuses as Taiwan; results for both markets live in `data/official_check.json` with a per-market `updated` stamp (each refresh replaces only its own market's rows). US runs with the 22:15 UTC full refresh; Taiwan with both runs. Stooq was considered and rejected: it now requires a browser JavaScript check, which an automated job should not bypass.
 
 **Unresponsive source (2026-12-19).** On 2026-12-19 Nasdaq's API stopped answering (read timeouts). Each name then cost about four minutes of timeouts and retries, so the full refresh hit its 25-minute job limit and was cancelled after the data itself had been computed. After `max_consecutive_failures` (2) names of one market fail in a row, the remaining names of that market are marked `unavailable` with reason `skipped: …` and not requested. A success resets the count. As before, when every name of a market is unavailable the previous results are kept, marked stale, and the problem is reported; the check never blocks a refresh.
+
+**US recovery policy.** The 2026-12-19 run [50500501850](https://github.com/9-Security/tech-cycle-dashboard/actions/runs/50500501850) exhausted two nested retries on AAPL and MSFT. Each stock incurred four 60-second read timeouts and the remaining eight were skipped. This was a transport failure before price comparison.
+
+US checks now use one request per provider per symbol, with a 10-second socket timeout. After two consecutive provider failures the run skips that provider. Two consecutive stocks without either source still stop further US requests. The Taiwan retry policy is unchanged.
+
+If Nasdaq is unavailable, [Stock Analysis](https://stockanalysis.com/stocks/aapl/history/) supplies daily history. The adapter selects the close (`c`) over the same calendar window and ignores dividend-adjusted prices (`a`). A valid Nasdaq price disagreement remains a warning. Nasdaq data more than five calendar days behind Yahoo is considered stale. The fallback must cover every Yahoo date in the window so an omission cannot be treated as a non-trading day by the ledger. The fallback never fills missing Yahoo prices. Both sources retain the 0.5% tolerance and missing-day checks.
+
+The per-stock `venue` and `source_errors` identify successful comparisons and skipped or failed providers. If both fail, any previous comparison remains marked stale and counts as unavailable in the summary. The market timestamp advances only on a fresh check. Public endpoints can change or become unavailable.
 
 First US run (2026-11-23, 10 names × 37 trading days): zero price differences (largest gap 0.001%, rounding), no missing days, no extra Yahoo bars.
 

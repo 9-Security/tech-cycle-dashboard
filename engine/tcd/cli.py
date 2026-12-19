@@ -405,7 +405,7 @@ def _write_json_atomic(path: Path, obj) -> None:
 
 def _official(args, prices: dict, wl: dict, as_of: str, cfg: EngineConfig,
               markets: tuple[str, ...] = ("US", "TW")) -> Exception | None:
-    """Second-source close check: TW vs TWSE / TPEx, US vs Nasdaq (report only,
+    """Second-source close check: TW vs TWSE / TPEx, US vs Nasdaq or Stock Analysis (report only,
     never blocks). Returns the problem to report, if any."""
     try:
         store = RawStore(Path(args.cache) / "official", offline=args.offline, timeout=cfg.fetch.timeout_s, retries=1)

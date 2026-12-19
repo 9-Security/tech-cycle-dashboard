@@ -1,10 +1,9 @@
 """Cross-check Yahoo daily closes against a second source.
 
-Taiwan: TWSE / TPEx official closes. US: Nasdaq's public quote API
-(consolidated closes for NYSE and Nasdaq names).
+Taiwan: TWSE / TPEx official closes. US: Nasdaq with Stock Analysis fallback.
 
 Report only: the check never changes prices, the model or the ledger, and a
-failure never blocks a refresh. For each Taiwan name it compares Yahoo's
+failure never blocks a refresh. For each name it compares Yahoo's
 (split-adjusted, not dividend-adjusted) close with the official close over
 the current and previous calendar month:
 
@@ -22,11 +21,11 @@ from __future__ import annotations
 
 import logging
 import time
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 
 import pandas as pd
 
-from .sources import nasdaq, twofficial
+from .sources import nasdaq, stockanalysis, twofficial
 from .sources.http import FetchError
 from .sources.store import RawStore
 
@@ -44,6 +43,8 @@ class OfficialConfig:
     # failure can cost minutes of timeouts, so an unresponsive source would
     # otherwise push the whole refresh past its job time limit.
     max_consecutive_failures: int = 2
+    us_timeout_s: float = 10.0
+    us_max_lag_days: int = 5  # tolerate a delayed close across a long weekend
 
 
 def compare(yahoo_close: pd.Series, official: pd.Series, cfg: OfficialConfig) -> dict:
@@ -100,20 +101,48 @@ def _fetch_tw(s: str, last: pd.Timestamp, store: RawStore, cfg: OfficialConfig, 
     return off[~off.index.duplicated(keep="last")].sort_index(), None
 
 
-def _fetch_us(s: str, last: pd.Timestamp, store: RawStore, cfg: OfficialConfig, pace) -> tuple[pd.Series | None, str | None]:
-    start = last.normalize().replace(day=1) - pd.DateOffset(months=cfg.months - 1)
-    pace()
-    return _with_retry(lambda: nasdaq.fetch_range(store, s, start, last.normalize()), store, cfg)
-
-
+US_SOURCES = {"Nasdaq": nasdaq, "Stock Analysis": stockanalysis}
 VENUES = {"TW": lambda s: twofficial.venue(s), "US": lambda s: "Nasdaq"}
-FETCH = {"TW": _fetch_tw, "US": _fetch_us}
+
+
+def _check_us(symbol: str, close: pd.Series, store: RawStore, cfg: OfficialConfig,
+              pace, failures: dict[str, int]) -> dict:
+    """One request per provider. A fallback success must not reopen Nasdaq."""
+    end = close.index[-1].normalize()
+    start = end.replace(day=1) - pd.DateOffset(months=cfg.months - 1)
+    errors = {}
+    for venue, source in US_SOURCES.items():
+        if failures.get(venue, 0) >= cfg.max_consecutive_failures:
+            errors[venue] = "skipped after consecutive failures"
+            continue
+        pace()
+        try:
+            off = source.fetch_range(store, symbol, start, end).loc[start:end]
+            if off.empty or off.index[-1] < end - pd.Timedelta(days=cfg.us_max_lag_days):
+                raise FetchError("empty or stale history")
+            if venue == "Stock Analysis":
+                # A vendor omission cannot establish an exchange holiday.
+                # Never feed such a gap to the ledger as an extra Yahoo bar.
+                if len(close.loc[start:end].index.difference(off.index)):
+                    raise FetchError("incomplete coverage of Yahoo dates")
+            result = compare(close, off, cfg)
+            if not result.get("compared"):
+                raise FetchError("no overlapping closes")
+        except (FetchError, ValueError) as exc:
+            failures[venue] = failures.get(venue, 0) + 1
+            errors[venue] = str(exc)[:200]
+            log.warning("US close check %s via %s: %s", symbol, venue, exc)
+            continue
+        failures[venue] = 0
+        return {"venue": venue, "source_errors": errors, **result}
+    reason = "; ".join(f"{name}: {err}" for name, err in errors.items())
+    return {"status": "unavailable", "reason": reason, "source_errors": errors}
 
 
 def run(prices: dict[str, pd.DataFrame], watchlist: dict, store: RawStore, as_of: str,
         cfg: OfficialConfig | None = None, markets: tuple[str, ...] = ("US", "TW")) -> dict:
     """Second-source close check for the watchlist names of `markets`:
-    Taiwan vs TWSE / TPEx (official), US vs Nasdaq's quote API."""
+    Taiwan vs TWSE / TPEx (official), US vs Nasdaq or Stock Analysis."""
     cfg = cfg or OfficialConfig()
     stocks = {}
     state = {"first": True}
@@ -123,20 +152,29 @@ def run(prices: dict[str, pd.DataFrame], watchlist: dict, store: RawStore, as_of
             time.sleep(cfg.pause_s)
         state["first"] = False
 
+    # Keep the existing TW timeout and retry policy. Share the raw manifest.
+    us_store = replace(store, timeout=min(store.timeout, cfg.us_timeout_s), retries=0)
+    provider_failures = {}
     failures: dict[str, int] = {}  # consecutive fetch failures per market
     for spec in watchlist["stocks"]:
         s, mk = spec["symbol"], spec["market"]
         if mk not in markets or VENUES[mk](s) is None:
             continue
         px = prices.get(s)
-        if px is None:
+        close = px["close"].dropna() if px is not None else None
+        if close is None or close.empty:
             stocks[s] = {"market": mk, "status": "unavailable", "reason": "no Yahoo prices"}
             continue
         if failures.get(mk, 0) >= cfg.max_consecutive_failures:
             stocks[s] = {"market": mk, "venue": VENUES[mk](s), "status": "unavailable",
                          "reason": f"skipped: {failures[mk]} names in a row failed"}
             continue
-        off, err = FETCH[mk](s, px["close"].dropna().index[-1], store, cfg, pace)
+        if mk == "US":
+            row = _check_us(s, close, us_store, cfg, pace, provider_failures)
+            stocks[s] = {"market": mk, **row}
+            failures[mk] = failures.get(mk, 0) + 1 if row["status"] == "unavailable" else 0
+            continue
+        off, err = _fetch_tw(s, close.index[-1], store, cfg, pace)
         if err:
             failures[mk] = failures.get(mk, 0) + 1
             stocks[s] = {"market": mk, "venue": VENUES[mk](s), "status": "unavailable", "reason": err[:200]}
@@ -148,7 +186,8 @@ def run(prices: dict[str, pd.DataFrame], watchlist: dict, store: RawStore, as_of
         failures[mk] = 0
         stocks[s] = {"market": mk, "venue": VENUES[mk](s), **compare(px["close"], off, cfg)}
     return {"as_of": as_of, "settings": asdict(cfg), "stocks": stocks, "updated": {m: as_of for m in markets},
-            "source": {"TWSE": twofficial.TWSE_URL, "TPEx": twofficial.TPEX_URL, "Nasdaq": nasdaq.URL}}
+            "source": {"TWSE": twofficial.TWSE_URL, "TPEx": twofficial.TPEX_URL, "Nasdaq": nasdaq.URL,
+                       "Stock Analysis": stockanalysis.URL}}
 
 
 def merge(existing: dict | None, new: dict, markets: tuple[str, ...], watchlist: dict) -> dict:
@@ -169,9 +208,13 @@ def merge(existing: dict | None, new: dict, markets: tuple[str, ...], watchlist:
             stocks[s] = v
     order = [x["symbol"] for x in watchlist["stocks"] if x["symbol"] in stocks]
     stocks = {s: {**stocks[s], "market": mk_of.get(s, stocks[s].get("market"))} for s in order}
+    # Keep the prior comparison for drill-down, but never count it as fresh.
+    def current_status(row):
+        return "unavailable" if row.get("stale") else row["status"]
+
     by = {}
     for m in ("US", "TW"):
-        st = [v["status"] for v in stocks.values() if v["market"] == m]
+        st = [current_status(v) for v in stocks.values() if v["market"] == m]
         if st:
             by[m] = {k: int(v) for k, v in pd.Series(st).value_counts().items()}
     updated = dict((existing or {}).get("updated", {}))
@@ -183,5 +226,5 @@ def merge(existing: dict | None, new: dict, markets: tuple[str, ...], watchlist:
         if any(v.get("market") == m and v["status"] != "unavailable" for v in new["stocks"].values()):
             updated[m] = stamp
     return {**new, "stocks": stocks, "summary_by_market": by, "updated": updated,
-            "summary": {k: int(v) for k, v in pd.Series([v["status"] for v in stocks.values()]).value_counts().items()} if stocks else {},
+            "summary": {k: int(v) for k, v in pd.Series([current_status(v) for v in stocks.values()]).value_counts().items()} if stocks else {},
             "n": len(stocks)}

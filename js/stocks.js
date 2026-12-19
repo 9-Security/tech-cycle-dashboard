@@ -82,9 +82,11 @@
     }
     const oc = OFFICIAL && OFFICIAL.stocks ? OFFICIAL.stocks[s.symbol] : null;
     if (oc) {
+      if (oc.stale) pts.push(t("st.off.stale"));
       if (oc.status === "unavailable") pts.push(t("st.d.off.na", { src: t("st.off.src." + s.market) }));
       else {
-        let x = t("st.d.off", { src: t("st.off.src." + s.market), n: oc.compared, w0: oc.window[0], w1: oc.window[1], m: oc.n_mismatch, mx: pct(oc.max_abs_diff || 0, 2), miss: oc.n_missing });
+        const src = s.market === "US" ? t("st.off.src.US") + " (" + oc.venue + ")" : t("st.off.src.TW");
+        let x = t("st.d.off", { src, n: oc.compared, w0: oc.window[0], w1: oc.window[1], m: oc.n_mismatch, mx: pct(oc.max_abs_diff || 0, 2), miss: oc.n_missing });
         if (oc.n_extra) x += (zh ? "" : " ") + t("st.d.off.extra", { d: oc.extra.join(", ") });
         pts.push(x);
       }
@@ -147,11 +149,13 @@
     ["US", "TW"].forEach((mk) => {
       const list = Object.entries(oc.stocks || {}).filter(([sym, v]) => (v.market || (sym.indexOf(".TW") > 0 ? "TW" : "US")) === mk).map(([, v]) => v);
       if (!list.length) return;
-      const ok = list.filter((v) => v.status === "ok").length, na = list.filter((v) => v.status === "unavailable").length;
-      const diff = list.filter((v) => v.n_mismatch || v.n_missing).length;
-      const ex = list.filter((v) => v.status === "warn" && !v.n_mismatch && !v.n_missing).length;
-      const u = (oc.updated || {})[mk] || oc.as_of;
-      setHTML("off-" + mk.toLowerCase(), t("st.off.line." + mk, { n: list.length, ok: ok, diff: diff, ex: ex, na: na, u: esc(stampFmt(u)) }));
+      const fresh = list.filter((v) => !v.stale && v.status !== "unavailable");
+      const ok = fresh.filter((v) => v.status === "ok").length, na = list.length - fresh.length;
+      const diff = fresh.filter((v) => v.n_mismatch || v.n_missing).length;
+      const ex = fresh.filter((v) => v.status === "warn" && !v.n_mismatch && !v.n_missing).length;
+      const u = (oc.updated || {})[mk] || (fresh.length ? oc.as_of : null);
+      const fallback = fresh.filter((v) => v.venue === "Stock Analysis").length;
+      setHTML("off-" + mk.toLowerCase(), t("st.off.line." + mk, { n: list.length, ok, diff, ex, na, fallback, u: u ? esc(stampFmt(u)) : "—" }));
     });
   }
 

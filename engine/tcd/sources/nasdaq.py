@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import re
+from datetime import datetime
 
 import pandas as pd
 
@@ -23,9 +24,12 @@ HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; tech-cycle-dashboard research
 
 
 def _num(s) -> float | None:
-    t = re.sub(r"[^\d.\-]", "", str(s))
+    t = str(s).strip().removeprefix("$")
+    if not re.fullmatch(r"(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)(?:[.][0-9]+)?", t):
+        return None
+    t = t.replace(",", "")
     try:
-        return float(t) if t not in ("", "-", ".") else None
+        return float(t)
     except ValueError:
         return None
 
@@ -34,20 +38,22 @@ def parse(raw: bytes, symbol: str) -> pd.Series:
     """Date -> close. Raises FetchError on an error payload."""
     try:
         p = json.loads(raw)
-    except json.JSONDecodeError as exc:
+    except ValueError as exc:
         raise FetchError(f"nasdaq {symbol}: not JSON ({exc})") from exc
-    data = p.get("data") or {}
-    rows = ((data.get("tradesTable") or {}).get("rows")) if data else None
-    if rows is None:
-        msg = (p.get("status") or {}).get("bCodeMessage") or (p.get("status") or {}).get("rCode")
-        raise FetchError(f"nasdaq {symbol}: no data ({msg})")
-    out = {}
-    for r in rows:
-        try:
-            d = pd.to_datetime(r["date"], format="%m/%d/%Y")
-        except (KeyError, ValueError) as exc:
-            raise FetchError(f"nasdaq {symbol}: bad row {r!r}") from exc
-        out[d] = _num(r.get("close"))
+    try:
+        data = p["data"]
+        rows = data["tradesTable"]["rows"]
+        if data.get("symbol", symbol) != symbol or not isinstance(rows, list) or not rows:
+            raise ValueError
+        out = {}
+        for r in rows:
+            d = pd.Timestamp(datetime.strptime(r["date"], "%m/%d/%Y"))
+            price = _num(r["close"])
+            if pd.isna(d) or d in out or price is None or not 0 < price < float("inf"):
+                raise ValueError
+            out[d] = price
+    except (KeyError, TypeError, ValueError):
+        raise FetchError(f"nasdaq {symbol}: invalid historical quotes") from None
     return pd.Series(out, dtype=object).sort_index()
 
 
