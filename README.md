@@ -55,6 +55,10 @@ data/                   generated artifacts (committed by the daily job)
 docs/methodology.md     method, results, limitations
 ```
 
+## Research
+
+[ALFRED vintage study](docs/alfred.md) compares historical macro revisions and release timing in separate v2 and v3 walk-forward runs. Run it independently with `cd engine && python -m research.alfred`.
+
 ## Run locally
 
 ```bash
