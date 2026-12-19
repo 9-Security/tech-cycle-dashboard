@@ -215,6 +215,9 @@
   add("val.cols.metrics", "Sharpe|CAGR|Vol|Max DD|Calmar|Final NAV|Avg weight", "夏普|年化報酬|波動|最大回撤|Calmar|期末淨值|平均權重");
   add("val.model.regime_v2", "v2 regime (live)", "v2 市場狀態模型（上線）");
   add("val.model.tilt_v3", "v3 tilt + vol target (candidate)", "v3 加減碼＋波動目標（候選）");
+  add("val.model.rv63_15", "RV63 15% (exploratory)", "RV63 15%（探索性）");
+  add("val.model.rv63_20", "RV63 20% (exploratory)", "RV63 20%（探索性）");
+  add("val.model.rv63_25", "RV63 25% (exploratory)", "RV63 25%（探索性）");
   add("val.model.buy_hold", "Buy & hold", "買進持有");
   add("val.model.vol_matched_bh_v3", "Vol-matched B&H (to v3, ex-post)", "同波動買進持有（對齊 v3，事後）");
   add("val.design.none", "v3 was designed on {d} after seeing the full-sample signal study, so its walk-forward numbers above are still optimistic. Only months after the design date are a clean test: none yet.",

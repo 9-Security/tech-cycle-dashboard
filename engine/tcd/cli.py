@@ -40,7 +40,7 @@ from dataclasses import replace
 
 from .backtest import metrics
 from .config import V3_DESIGN_DATE
-from .validation import _pick, full_validation, prepare, tilt_spec, valuation_comparison
+from .validation import _pick, fixed_rv63, full_validation, prepare, tilt_spec, valuation_comparison
 
 log = logging.getLogger("tcd")
 
@@ -195,6 +195,7 @@ def refresh(args: argparse.Namespace) -> int:
                       {"model": "tilt_v3", "label": "v3 tilt + vol target (candidate)", **m3},
                       {"model": "buy_hold", "label": "Buy & hold", **vrun.report["bh"]},
                       {"model": "vol_matched_bh_v3", "label": "Vol-matched B&H (to v3, ex-post)", **vrun3.report["vol_matched_bh"]},
+                      *fixed_rv63(bt, cfg.backtest),
                   ]}
     last_obs = pd.Timestamp(panel.attrs["last_obs"])
     health = {

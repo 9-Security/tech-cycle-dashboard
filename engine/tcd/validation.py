@@ -128,14 +128,27 @@ class WalkForward:
     live_year: int | None = None
 
 
+def fixed_rv63(bt: BTData, cfg: BacktestConfig) -> list[dict]:
+    """Exploratory comparisons with no annual selection or no-trade band."""
+    oos = bt.dates.year >= cfg.oos_start_year
+    rows = []
+    for pct in (15, 20, 25):
+        params = TiltParams(vol_target=pct / 100, band=0.0)
+        weights = model_tilt.components(bt.sig, params)["raw"][:-1][oos]
+        sim = simulate(bt.risk[oos], bt.safe[oos], weights, cfg.cost_bps)
+        m = metrics(sim.ret, bt.safe[oos], weights, sim.cost)
+        rows.append({"model": f"rv63_{pct}", "label": f"RV63 ({pct}%)", **_pick(m)})
+    return rows
+
+
 def nested_walk_forward(bt: BTData, grid: GridRun, bcfg: BacktestConfig, live_year: int) -> WalkForward:
     years = bt.dates.year
     first_oos = int(np.argmax(years >= bcfg.oos_start_year))
     if years[first_oos] < bcfg.oos_start_year:
         raise ValueError("no backtest months on/after oos_start_year")
 
-    executed = np.full(bt.n, np.nan)
-    target = np.full(bt.n, np.nan)
+    # Index i holds the decision for execution in month i, including next month.
+    decisions = np.full(bt.n + 1, np.nan)
     codes = np.zeros(bt.n, dtype=np.int8)
     folds: list[dict] = []
     live_params = None
@@ -151,14 +164,25 @@ def nested_walk_forward(bt: BTData, grid: GridRun, bcfg: BacktestConfig, live_ye
         k_best = int(np.argmax(scores))
         p = grid.params[k_best]
         test = np.flatnonzero(years == Y)
-        if len(test):
-            executed[test] = grid.executed[k_best, test]
-            target[test] = grid.target[k_best, test]
-            codes[test] = grid.codes[k_best, test]
-            test_ret = grid.ret[k_best, test]
-            test_ret_pct = float(np.prod(1 + test_ret) - 1)
+        # December's signal belongs to the January refit. Include the live
+        # decision even if this fold has no realized returns yet.
+        stop = train_end + len(test) + int(Y == live_year)
+        window = slice(train_end, stop)
+        if isinstance(p, TiltParams):
+            signals = {name: values[window] for name, values in bt.sig.items()}
+            c = model_tilt.components(signals, p)
+            raw = c["raw"]
+            if train_end == first_oos:
+                decisions[window] = model_tilt.apply_band(raw, p.band)
+            else:
+                # Seed the band with the holding from the preceding fold.
+                seeded = np.r_[decisions[train_end - 1], raw]
+                decisions[window] = model_tilt.apply_band(seeded, p.band)[1:]
+            codes[train_end - 1:stop - 1] = model_tilt.states(c, p)
         else:
-            test_ret_pct = None
+            signals = slice(train_end - 1, stop - 1)
+            decisions[window] = grid.target[k_best, signals]
+            codes[signals] = grid.codes[k_best, signals]
         train_m = metrics(grid.ret[k_best, :train_end], bt.safe[:train_end])
         folds.append({
             "test_year": Y,
@@ -168,12 +192,18 @@ def nested_walk_forward(bt: BTData, grid: GridRun, bcfg: BacktestConfig, live_ye
             "train_objective": float(scores[k_best]),
             "train_sharpe": train_m.get("sharpe"),
             "test_months": int(len(test)),
-            "test_return": test_ret_pct,
+            "test_return": None,
         })
         live_params = p
 
     oos = slice(first_oos, bt.n)
+    executed, target = decisions[:-1], decisions[1:]
     sim = simulate(bt.risk[oos], bt.safe[oos], executed[oos], bcfg.cost_bps)
+    # Charge January turnover against the actual December holding.
+    for fold in folds:
+        if fold["test_months"]:
+            annual = sim.ret[years[oos] == fold["test_year"]]
+            fold["test_return"] = float(np.prod(1 + annual) - 1)
     return WalkForward(
         dates=bt.dates[oos], executed=executed[oos], target=target[oos], codes=codes[oos],
         sim=sim, folds=folds, live_params=live_params, live_year=live_year,
