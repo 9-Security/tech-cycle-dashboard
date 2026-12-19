@@ -1,0 +1,402 @@
+{
+  "oos_start": 2000,
+  "oos_end": "2026-11-30",
+  "snapshot": "2026-12-19",
+  "panel_sha256": "8d44930bdbcfb5f4b1bf6a0edcc0b7d6eef9a35c74824dac555b09cdee56a67e",
+  "vintage_sha256": {
+    "CP_7e5e67066766ec51.csv": "e79ee75ca8f9391995ef57107b8bcf703741e12e5925e0b67fc678878423a8cf",
+    "CP_b20348af393e1281.csv": "320744e3545229db75eaf97d2bb97932cdb9be87fed00ff1988b80105b078732",
+    "CP_6eefde72c08496f9.csv": "c28f772b698fac459ccb952dc39bebd6ca76f7635cf3e8de46714032edebe630",
+    "CP_13fdc21b0ad0d3b6.csv": "371a4c54914ce707ecd71938525327199003ffa2344548948726fd92ba946ae3",
+    "CP_275ec88f93c97fb7.csv": "4a59305e2a0d684b5151d8d52a35e0cda752ad20c5572979d86da7bd6fbbff8b",
+    "CP_e714438f05f48d5d.csv": "321fc43e9c5d66a4efcdd126812c3211f1317b8e5021984d4f9fd9e28574fd4b",
+    "CP_10aea5e93b9bed65.csv": "ffc2998eb23d4c851a52d6c02c40587093e956e91cacaad501e08ca751311e50",
+    "CP_17c805d87324b30d.csv": "7113df6123089339656b0de058f6eadba264a91132f50ae679b20209e0936ff3",
+    "CP_d849c3f526095485.csv": "4b94091973cf6735de07b79a535c671abb472f49059a964a1ab1de5e0b2b2383",
+    "CP_d3b55b49af9e06cc.csv": "b7c5e378233292d15fd4ea12f321d2eda34e4186096ad4173a8857907d4756e7",
+    "CP_b6fdafccffb9d087.csv": "786a44e0f3ded5d146434b12a1c87dc0ef5383f6d170ac00abaaac61924d024b",
+    "CP_c7301a064b5df5c2.csv": "c72acc8438345c96286d85e05b8f890e59d2fc55c239f51dae9e53510b8d4579",
+    "CP_b76a701fdfd4dcf3.csv": "b4664c1cee0f72e2d9eeb6efc644812c5f24eaa17efb4bea36a468eb6fc9ec04",
+    "CP_896e3a957e94bcc3.csv": "d8c3053316e9b9106248f67c9c9ee03a1989b7ddd3b443d33b4136bbef5075c9",
+    "CP_d040ec937bca8bb7.csv": "9275b57c12d7d18ffa41dcadf91242f6b0808ba8cc1c4caa1c6e7031a68a0e84",
+    "CP_1bdb585c7c3e5896.csv": "6c791f589b1039b717e97c7c6f1d6829dc3d01973c3df0d25c23e6cc7c961803",
+    "CP_738a980240e3fa93.csv": "1f3aa9852b48b2d1a68692807764ced4523c67c1ed695fe55e7082666ab86532",
+    "CP_1a33e54f7883c228.csv": "1a72e2f6c22d49ab378501cfda40b871be9e27ce5957cfd7f3b022b2062799de",
+    "CP_2c086a800fcf241e.csv": "4309b60d44a526b73b8dc12b3f8190a2df4dbe0d2af18a899a247873c29ca864",
+    "CP_c3a607fa789bf523.csv": "70aa8014c45b9d1ce763f71ea9cdfa3a0af08603b3b14db3e99b8e203ad0fc0c",
+    "CP_f8e6ee0dd8ac9012.csv": "6781468c0e94ce5f5ef3ec208bd4b928755a4b166a0cfcd848cbef27dad60c9c",
+    "CP_2dee38efabd5da6d.csv": "3a7bed241c60fbeb0a2a3442ca2dd0a8f0b2f39aa887e9a95e5f5a9dc1177129",
+    "CP_aa483c5ae4fb7325.csv": "c434ca65d42b9dc5522005f628ecc706fce30fb333e76cb47696849d01e72674",
+    "CP_0e9da16b3ce11ce7.csv": "87a270c5f8fcd734a8e85294435aabfc3dc9abd3eb2bfb21036a3bfb20067b8e",
+    "GDP_b9f126bfff9a819a.csv": "4199d1323a6a11097ecc9cd2cabb103a123aefd780659b77531e1139ce8c50d5",
+    "A679RC1Q027SBEA_b9f126bfff9a819a.csv": "fb90f8c1a9ea623d840310eceb8cc7afd9f1e002f79fc77041ddd17e8fbc12c8"
+  },
+  "earn_months": 235,
+  "capex_months": 244,
+  "paired_capex_months": 2,
+  "proxy_last_return": "2013-04-30",
+  "results": {
+    "v2": {
+      "published": {
+        "changed_refits": [],
+        "full": {
+          "months": 323,
+          "cagr": 0.020382990111362576,
+          "sharpe": 0.08003942440597016,
+          "max_dd": -0.7190491795825649,
+          "final_nav": 1.7213786398997912,
+          "changed_weights": 0
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.05883815169749296,
+          "sharpe": -0.39573310737759965,
+          "max_dd": -0.7190491795825649,
+          "final_nav": 0.44551006419411915,
+          "changed_weights": 0
+        }
+      },
+      "matched": {
+        "changed_refits": [],
+        "full": {
+          "months": 323,
+          "cagr": 0.020382990111362576,
+          "sharpe": 0.08003942440597016,
+          "max_dd": -0.7190491795825649,
+          "final_nav": 1.7213786398997912,
+          "changed_weights": 0
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.05883815169749296,
+          "sharpe": -0.39573310737759965,
+          "max_dd": -0.7190491795825649,
+          "final_nav": 0.44551006419411915,
+          "changed_weights": 0
+        }
+      },
+      "earn_only": {
+        "changed_refits": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "full": {
+          "months": 323,
+          "cagr": 0.038347669669648976,
+          "sharpe": 0.2090829560259548,
+          "max_dd": -0.5437218861065825,
+          "final_nav": 2.75355337900739,
+          "changed_weights": 35
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.021278112400937466,
+          "sharpe": -0.25158256821243685,
+          "max_dd": -0.5437218861065825,
+          "final_nav": 0.7506843178509205,
+          "changed_weights": 25
+        }
+      },
+      "vintage": {
+        "changed_refits": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "full": {
+          "months": 323,
+          "cagr": 0.038347669669648976,
+          "sharpe": 0.2090829560259548,
+          "max_dd": -0.5437218861065825,
+          "final_nav": 2.75355337900739,
+          "changed_weights": 35
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.021278112400937466,
+          "sharpe": -0.25158256821243685,
+          "max_dd": -0.5437218861065825,
+          "final_nav": 0.7506843178509205,
+          "changed_weights": 25
+        }
+      },
+      "released": {
+        "changed_refits": [
+          2000,
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "full": {
+          "months": 323,
+          "cagr": 0.03612624577515988,
+          "sharpe": 0.1919002790588954,
+          "max_dd": -0.5437218861065825,
+          "final_nav": 2.5993085205017405,
+          "changed_weights": 40
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.025500488974831592,
+          "sharpe": -0.28524597189903983,
+          "max_dd": -0.5437218861065825,
+          "final_nav": 0.7086334909913145,
+          "changed_weights": 30
+        }
+      },
+      "revision_effect": {
+        "contrast": "vintage minus matched",
+        "cagr_pp": 1.79646795582864,
+        "max_dd_pp": 17.53272934759824,
+        "sharpe": {
+          "diff": 0.12904353161998466,
+          "p_gt0": 0.9036,
+          "ci90": [
+            -0.021111036069275512,
+            0.30358060939864123
+          ],
+          "n": 323,
+          "method": "paired moving-block bootstrap, 12-month blocks, 5000 reps"
+        }
+      },
+      "timing_effect": {
+        "contrast": "released minus vintage",
+        "cagr_pp": -0.2221423894489094,
+        "max_dd_pp": 0.0,
+        "sharpe": {
+          "diff": -0.017182676967059413,
+          "p_gt0": 0.0,
+          "ci90": [
+            -0.05488649444458816,
+            0.0
+          ],
+          "n": 323,
+          "method": "paired moving-block bootstrap, 12-month blocks, 5000 reps"
+        }
+      }
+    },
+    "v3": {
+      "published": {
+        "changed_refits": [],
+        "full": {
+          "months": 323,
+          "cagr": 0.07810358352195323,
+          "sharpe": 0.44357981323863543,
+          "max_dd": -0.5657374654579386,
+          "final_nav": 7.570272483237559,
+          "changed_weights": 0
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.005545345838827598,
+          "sharpe": -0.09201865131132095,
+          "max_dd": -0.5657374654579386,
+          "final_nav": 0.9285382428092989,
+          "changed_weights": 0
+        }
+      },
+      "matched": {
+        "changed_refits": [],
+        "full": {
+          "months": 323,
+          "cagr": 0.07810358352195323,
+          "sharpe": 0.44357981323863543,
+          "max_dd": -0.5657374654579386,
+          "final_nav": 7.570272483237559,
+          "changed_weights": 0
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.005545345838827598,
+          "sharpe": -0.09201865131132095,
+          "max_dd": -0.5657374654579386,
+          "final_nav": 0.9285382428092989,
+          "changed_weights": 0
+        }
+      },
+      "earn_only": {
+        "changed_refits": [
+          2000,
+          2001,
+          2004,
+          2005,
+          2007,
+          2008,
+          2023,
+          2025
+        ],
+        "full": {
+          "months": 323,
+          "cagr": 0.08089280489901629,
+          "sharpe": 0.4710543366674438,
+          "max_dd": -0.5113919670945034,
+          "final_nav": 8.11550745218328,
+          "changed_weights": 47
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": 0.0003329889935850261,
+          "sharpe": -0.06502210693666273,
+          "max_dd": -0.5113919670945034,
+          "final_nav": 1.0044489816637,
+          "changed_weights": 34
+        }
+      },
+      "vintage": {
+        "changed_refits": [
+          2000,
+          2001,
+          2004,
+          2005,
+          2007,
+          2008,
+          2023,
+          2025
+        ],
+        "full": {
+          "months": 323,
+          "cagr": 0.08089280489901629,
+          "sharpe": 0.4710543366674438,
+          "max_dd": -0.5113919670945034,
+          "final_nav": 8.11550745218328,
+          "changed_weights": 47
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": 0.0003329889935850261,
+          "sharpe": -0.06502210693666273,
+          "max_dd": -0.5113919670945034,
+          "final_nav": 1.0044489816637,
+          "changed_weights": 34
+        }
+      },
+      "released": {
+        "changed_refits": [
+          2000,
+          2001,
+          2004,
+          2008,
+          2018,
+          2024,
+          2025,
+          2026
+        ],
+        "full": {
+          "months": 323,
+          "cagr": 0.080252345736328,
+          "sharpe": 0.4670151599167063,
+          "max_dd": -0.5113919670945034,
+          "final_nav": 7.987063163866643,
+          "changed_weights": 55
+        },
+        "proxy": {
+          "months": 160,
+          "cagr": -0.001323925681474325,
+          "sharpe": -0.07512104464098986,
+          "max_dd": -0.5113919670945034,
+          "final_nav": 0.9824910566384705,
+          "changed_weights": 33
+        }
+      },
+      "revision_effect": {
+        "contrast": "vintage minus matched",
+        "cagr_pp": 0.2789221377063056,
+        "max_dd_pp": 5.434549836343516,
+        "sharpe": {
+          "diff": 0.02747452342880835,
+          "p_gt0": 0.7132,
+          "ci90": [
+            -0.03053410807512914,
+            0.12476700710460358
+          ],
+          "n": 323,
+          "method": "paired moving-block bootstrap, 12-month blocks, 5000 reps"
+        }
+      },
+      "timing_effect": {
+        "contrast": "released minus vintage",
+        "cagr_pp": -0.06404591626882894,
+        "max_dd_pp": 0.0,
+        "sharpe": {
+          "diff": -0.004039176750737505,
+          "p_gt0": 0.3696,
+          "ci90": [
+            -0.02400249206688534,
+            0.01399736279924307
+          ],
+          "n": 323,
+          "method": "paired moving-block bootstrap, 12-month blocks, 5000 reps"
+        }
+      }
+    }
+  }
+}
