@@ -14,6 +14,17 @@ FIRST_MONTH = "2027-01"
 
 def comparison(bt: BTData, wf: WalkForward, cfg: BacktestConfig) -> dict:
     """Use completed months from prepare() and preserve December-to-January turnover."""
+    oos, window, dates = _window(bt, wf, cfg)
+    # Slice net returns, never restart a portfolio at the holdout boundary.
+    returns = {"tilt_v3": wf.sim.ret[window]}
+    for pct in (15, 20, 25):
+        params = TiltParams(vol_input="rv63", vol_target=pct / 100, band=0.0)
+        _, _, sim = run(bt, params, cfg.cost_bps)
+        returns[f"rv63_{pct}"] = sim.ret[oos][window]
+    return _summary(dates, returns, bt.safe[oos][window])
+
+
+def _window(bt, wf, cfg):
     oos = bt.dates.year >= cfg.oos_start_year
     if not bt.dates[oos].equals(wf.dates):
         raise ValueError("v3 and RV63 evaluation dates differ")
@@ -23,14 +34,10 @@ def comparison(bt: BTData, wf: WalkForward, cfg: BacktestConfig) -> dict:
     if not dates.equals(expected):
         raise ValueError("Incomplete monthly holdout window")
 
-    # Slice net returns, never restart a portfolio at the holdout boundary.
-    returns = {"tilt_v3": wf.sim.ret[window]}
-    for pct in (15, 20, 25):
-        params = TiltParams(vol_input="rv63", vol_target=pct / 100, band=0.0)
-        _, _, sim = run(bt, params, cfg.cost_bps)
-        returns[f"rv63_{pct}"] = sim.ret[oos][window]
+    return oos, window, dates
 
-    safe = bt.safe[oos][window]
+
+def _summary(dates, returns, safe):
     rows = []
     for model, net in returns.items():
         if not np.isfinite(net).all():

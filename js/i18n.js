@@ -212,6 +212,10 @@
   // --------------------------------------------------------- validation
   add("val.title", "Tech Cycle — Validation", "科技週期 — 驗證");
   add("val.asof", "Nested walk-forward · as of <strong>{asof}</strong>", "巢狀 walk-forward · 資料時間 <strong>{asof}</strong>");
+  add("nextOpen.title", "Independent holdout · Next Open + 10 bps", "獨立樣本外追蹤 · 次日開盤成交（Next Open）＋10 bps");
+  add("nextOpen.note", "From January 2027, holdings drift until the first trading day’s open each month, then rebalance to the prior month’s target. One-way cost is 25 bps (15 base + 10 slippage). Simulated NAV starts at 1. Annual metrics appear after 12 complete months. No effect on v3 promotion.",
+    "自 2027 年 1 月起，持倉自然漂移至每月首個交易日開盤，再按上月底目標調倉。單邊成本共 25 bps（基本 15＋滑價 10）。模擬淨值自 1 起算，滿 12 個完整月份後顯示年化指標，不影響 v3 升級判定。");
+  add("holdout.unavailable", "Tracker unavailable for this refresh. Check the report issues.", "本次更新無法計算此追蹤表，請查看報告異常紀錄。");
   add("holdout.title", "Independent holdout · v3 vs RV63", "獨立樣本外追蹤 · v3 與 RV63");
   add("holdout.missing", "This snapshot predates the tracker. Waiting for a full refresh.", "這份快照尚未包含追蹤資料，請等候完整更新。");
   add("holdout.wait", "Tracking begins in {start}. Waiting for the first complete month.", "自 {start} 起追蹤，等待首個完整月份結束。");

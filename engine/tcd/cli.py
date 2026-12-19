@@ -17,7 +17,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from . import __version__, holdout
+from . import __version__, holdout, next_open
 from .config import EngineConfig
 from .export import build_series, write_all
 from .features import build_panel
@@ -84,6 +84,14 @@ def _holdout(bt, wf, bcfg, issues: list) -> dict | None:
         return holdout.comparison(bt, wf, bcfg)
     except Exception as exc:  # noqa: BLE001 - report-only block
         _issue(issues, "holdout", exc)
+        return None
+
+
+def _next_open(bt, wf, bcfg, raw, cache, issues):
+    try:
+        return next_open.comparison(bt, wf, bcfg, raw, cache)
+    except Exception as exc:  # report-only, independent of the standard holdout
+        _issue(issues, "next_open", exc)
         return None
 
 
@@ -201,6 +209,7 @@ def refresh(args: argparse.Namespace) -> int:
                   "candidate": {**vrun3.report, "design_date": V3_DESIGN_DATE, "since_design": since_design,
                                 "promotion": promo},
                   "holdout": _holdout(bt, vrun3.wf, cfg.backtest, issues),
+                  "next_open": _next_open(bt, vrun3.wf, cfg.backtest, raw, Path(args.cache), issues),
                   "model_comparison": [
                       {"model": "regime_v2", "label": "v2 regime (live)", **m2},
                       {"model": "tilt_v3", "label": "v3 tilt + vol target (candidate)", **m3},
