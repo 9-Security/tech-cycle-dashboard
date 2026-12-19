@@ -105,3 +105,97 @@ def test_holdout_failure_is_reported_not_fatal():
     wf.dates = wf.dates + pd.offsets.MonthEnd()
     assert _holdout(bt, wf, CFG, issues) is None
     assert issues[0]["component"] == "holdout" and "dates differ" in issues[0]["error"]
+
+
+def opening_data(tmp_path, bt, gap=1.1):
+    import hashlib
+    from types import SimpleNamespace
+
+    previous = pd.Timestamp("2026-11-30")
+    prices = [100.]
+    dates = [previous]
+    opens = [100.]
+    for end, r in zip(bt.dates, bt.risk):
+        first = end.replace(day=1) + pd.offsets.BDay(1)
+        dates.extend([first, pd.offsets.BDay().rollback(end)])
+        last = prices[-1]
+        prices.extend([last, last * (1 + r)])
+        opens.extend([last * gap, last * gap])
+    # Use a different raw price scale to exercise open adjustment.
+    bars = pd.DataFrame({"adjclose": prices, "close": np.array(prices) * 2}, index=dates)
+    result = {"meta": {"symbol": "XLK"},
+              "timestamp": [int(d.timestamp()) + 15 * 3600 for d in dates],
+              "indicators": {"quote": [{"open": [x * 2 for x in opens]}],
+                             "adjclose": [{"adjclose": prices}]}}
+    payload = json.dumps({"chart": {"result": [result]}}).encode()
+    name = "yahoo_XLK.json"
+    (tmp_path / name).write_bytes(payload)
+    return SimpleNamespace(xlk=bars, ndx=bars.copy(),
+                           manifest={name: {"sha256": hashlib.sha256(payload).hexdigest()}})
+
+
+def test_next_open_waits_for_complete_january():
+    from tcd import next_open
+
+    report = next_open.comparison(*sample(0), CFG, None, None)
+    assert report["dates"] == [] and report["first_month"] == "2027-01"
+    assert len(report["models"]) == 4
+    assert all(m["final_nav"] is None for m in report["models"])
+
+
+def test_next_open_inherits_december_and_sells_at_january_open(tmp_path):
+    from tcd import next_open
+
+    bt, wf = sample(1)
+    bt.safe = np.zeros(bt.n)
+    report = next_open.comparison(bt, wf, CFG, opening_data(tmp_path, bt), tmp_path)
+    assert report["base_bps"] + report["slippage_bps"] == 25
+    assert report["dates"] == ["2027-01"]
+    assert [m["model"] for m in report["models"]] == ["tilt_v3", "rv63_15", "rv63_20", "rv63_25"]
+    for m, target in zip(report["models"], [.4, .5, 2/3, 5/6]):
+        sold = (1 - target) / (1 - .0025 * target)
+        nav = 1.1 * (1 - .0025 * sold) * (target * .9 / 1.1 + 1 - target)
+        assert m["monthly_returns"] == pytest.approx([nav - 1])
+        assert m["final_nav"] == pytest.approx(nav)
+        assert m["sharpe"] is None
+
+
+def test_unchanged_target_pays_for_drift():
+    from tcd.next_open import _net
+
+    # A doubling in December turns 50% into 2/3 before January's rebalance.
+    ones = np.ones(2)
+    r = _net(ones / 2, np.array([1., 0.]), ones - 1, ones, ones, .0025)
+    assert r[0] == pytest.approx(-.0025 * (2/3 - .5) / (1 - .0025 * .5))
+
+
+def test_next_open_annual_metrics_and_no_future_leakage(tmp_path):
+    from tcd import next_open
+
+    reports = []
+    for n in (11, 12):
+        bt, wf = sample(n)
+        reports.append(next_open.comparison(bt, wf, CFG, opening_data(tmp_path, bt), tmp_path))
+    for short, full in zip(*(r["models"] for r in reports)):
+        assert short["monthly_returns"] == full["monthly_returns"][:11]
+        assert short["cagr"] is None
+        assert full["cagr"] == pytest.approx(full["final_nav"] - 1)
+        assert np.isfinite(full["sharpe"])
+
+
+@pytest.mark.parametrize("problem", ["missing_open", "hash", "session", "return"])
+def test_next_open_issue_does_not_affect_standard_holdout(tmp_path, problem):
+    from tcd.cli import _next_open
+
+    bt, wf = sample(1)
+    raw = opening_data(tmp_path, bt, gap=0 if problem == "missing_open" else 1.1)
+    if problem == "hash":
+        (tmp_path / "yahoo_XLK.json").write_bytes(b"{}")
+    elif problem == "session":
+        raw.xlk = raw.xlk.drop(raw.xlk.index[-2])
+    elif problem == "return":
+        raw.xlk.iloc[-1, 0] *= 1.1
+    issues = []
+    assert _next_open(bt, wf, CFG, raw, tmp_path, issues) is None
+    assert issues[0]["component"] == "next_open"
+    assert comparison(bt, wf, CFG)["dates"] == ["2027-01"]

@@ -199,6 +199,12 @@ The tracker takes v3 net returns directly from the stitched walk-forward portfol
 
 NAV starts at 1 before January. Drawdown includes this initial peak. The spread in percentage points equals v3 cumulative net return minus each benchmark's cumulative net return. Monthly results appear after the first complete month. CAGR, annualized volatility and excess-return Sharpe appear after 12 complete months, with undefined statistics left blank.
 
+#### Next Open with drift and 10 bp additional slippage
+
+The [Next Open tracker](../validation.html#nextOpen) publishes a separate simulation in `validation.json → next_open`. It uses the same four allocations and reporting window. December 2026 open-to-close performance seeds the drifting holdings. Only returns from January 2027 count. Old holdings earn the gap through the first trading session’s open, then rebalance every month even when the target is unchanged. Each trade costs 25 bp of traded value (15 bp base plus 10 bp slippage), paid from portfolio wealth at the fill.
+
+The simulated XLK fill uses the cached open times adjusted close divided by close. Cash compounds by elapsed calendar time, assuming a 6.5-hour session. Each asset earns the remaining monthly growth after the fill. This assumes the signals are ready at the open. Full refreshes recompute history from the current data. A missing fill or inconsistent session calendar produces a report issue and an unavailable table. The original tracker, refits and promotion remain independent.
+
 ## 9. Risk estimation — what is and is not predictable (2026-11-23)
 
 Module `engine/tcd/risk_model.py`, page `risk.html`, data `data/risk.json`.
