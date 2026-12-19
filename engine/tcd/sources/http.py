@@ -45,7 +45,11 @@ def get(
             # The message quotes the header value (may hold the SEC contact secret).
             raise FetchError(f"GET {url}: invalid request header (value not shown)") from None
         except requests.RequestException as exc:
-            last = FetchError(redact(f"{type(exc).__name__}: {exc}"))
+            # A requests exception may include the full query, including an API key.
+            if params and "api_key" in params:
+                last = FetchError(type(exc).__name__)
+            else:
+                last = FetchError(redact(f"{type(exc).__name__}: {exc}"))
         if attempt < retries:
             wait = 2 ** attempt
             log.warning("retry %d/%d for %s in %ss (%s)", attempt + 1, retries, url, wait, last)
