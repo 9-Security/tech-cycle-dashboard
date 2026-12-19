@@ -30,7 +30,9 @@ Note: scaling buy & hold with cash does not change its excess-return Sharpe, so 
 | C3 | v3 Max drawdown vs vol-matched B&H, post-design window | no worse than **5 percentage points** below the benchmark |
 | C4 | Full OOS history (2000→latest), recomputed with new data | v3 Sharpe ≥ B&H Sharpe |
 | C5 | v3 specification unchanged (config values + `model_tilt.py`, `features.py`, `fundamentals.py`, `backtest.py`, `validation.py`) | fingerprint equals the frozen value |
-| C6 | Operations: longest gap between successful daily refreshes during the window | **≤ 7 days** |
+| C6 | Operations: longest refresh gap since the design date | **≤ 7 days** |
+
+C6 measures UTC calendar days from the design date (2026-12-19), including the wait for the first successful refresh. The current run closes the interval before it is logged. Count each successful date once and ignore dates outside this interval. With an existing log and no runs in the interval, the gap is the full elapsed time. A missing log leaves C6 undetermined. Seven days passes and eight days fails. The monthly performance window starts separately in January 2027.
 
 Annual walk-forward refits are part of the v3 specification and do not count as changes.
 

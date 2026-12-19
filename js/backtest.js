@@ -35,6 +35,7 @@
 
     const c3 = status.candidate;
     if (c3) {
+      if (c3.design_date) setText("v3-design-date", t("index.nav.design", { d: c3.design_date }));
       setText("p-v3", fmt(c3.executed_weight, 2));
       const me = c3.month_end, pv = c3.provisional;
       setText("p-v3-sub", t("index.sub.v3", { state: t("state." + me.state.code), vol: pct(me.vol_forecast, 0), scale: fmt(me.vol_scale, 2),

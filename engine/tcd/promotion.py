@@ -36,15 +36,21 @@ def spec_fingerprint(tilt_grid: TiltGrid, features: FeatureConfig, backtest: Bac
 
 
 def refresh_gaps(history_csv: Path, start: pd.Timestamp, now: pd.Timestamp) -> int | None:
-    """Longest gap (days) between successful runs in [start, now], counting `now`."""
-    if not history_csv.exists():
+    """Longest UTC calendar gap from the design date through the current run."""
+    start, now = start.normalize(), now.normalize()
+    if now < start or not history_csv.exists():
         return None
+    # The current refresh has not been appended yet. Include both boundaries
+    # even when the history contains only runs from the previous design.
+    days = {start, now}
     with history_csv.open(newline="") as fh:
-        runs = [pd.Timestamp(r["run_at"][:8]) for r in csv.DictReader(fh) if r.get("run_at")]
-    runs = sorted({d for d in runs if d >= start} | {now.normalize()})
-    if len(runs) < 2:
-        return 0
-    return int(max((b - a).days for a, b in zip(runs, runs[1:])))
+        for row in csv.DictReader(fh):
+            if row.get("run_at"):
+                day = pd.Timestamp(row["run_at"][:8])
+                if start <= day <= now:
+                    days.add(day)
+    ordered = sorted(days)
+    return max(((b - a).days for a, b in zip(ordered, ordered[1:])), default=0)
 
 
 def evaluate(*, dates: pd.DatetimeIndex, v3_ret: np.ndarray, bh_ret: np.ndarray, safe: np.ndarray,
@@ -84,7 +90,7 @@ def evaluate(*, dates: pd.DatetimeIndex, v3_ret: np.ndarray, bh_ret: np.ndarray,
                  "pass": current_fingerprint == rule.spec_fingerprint,
                  "detail": "fingerprint matches" if current_fingerprint == rule.spec_fingerprint
                  else f"changed ({current_fingerprint[:12]} != {rule.spec_fingerprint[:12]}): reset design date"})
-    crit.append({"id": "C6", "name": f"No gap > {rule.max_refresh_gap_days} days between successful daily refreshes",
+    crit.append({"id": "C6", "name": f"No refresh gap > {rule.max_refresh_gap_days} days since the design date",
                  "pass": None if max_gap_days is None else max_gap_days <= rule.max_refresh_gap_days,
                  "detail": "no history" if max_gap_days is None else f"longest gap {max_gap_days} d"})
 
