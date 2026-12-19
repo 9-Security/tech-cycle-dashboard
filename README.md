@@ -4,6 +4,8 @@ Live research dashboard for a **tech Capex-cycle strategy**: the live v2 regime 
 
 > Research only. Not investment advice. Not an auto-trading signal.
 
+[Execution realism study](docs/execution.md) compares v3 and three RV63 benchmarks under delayed fills, portfolio drift and slippage.
+
 ## Pages
 
 All pages are bilingual (English / 繁體中文). Use the switch in the top bar, or open any page with `?lang=zh-TW` / `?lang=en`; the choice is remembered in the browser. Translations live in `js/i18n.js`; narrative sentences (scenarios, verdicts, promotion status) are rebuilt in the browser from structured fields in `data/*.json`, so both languages come from the same numbers.
