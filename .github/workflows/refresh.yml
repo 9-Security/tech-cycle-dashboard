@@ -153,6 +153,7 @@ jobs:
           # which is public for a public repository. If unset, a generic agent without contact
           # details is used.
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
           ALLOW_INTRADAY: ${{ inputs.allow_intraday }}
           RAW_ARCHIVE_ENABLED: ${{ secrets.R2_ACCESS_KEY_ID != '' && '1' || '' }}
         run: |
