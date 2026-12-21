@@ -216,6 +216,19 @@
   add("nextOpen.note", "From January 2027, holdings drift until the first trading day’s open each month, then rebalance to the prior month’s target. One-way cost is 25 bps (15 base + 10 slippage). Simulated NAV starts at 1. Annual metrics appear after 12 complete months. No effect on v3 promotion.",
     "自 2027 年 1 月起，持倉自然漂移至每月首個交易日開盤，再按上月底目標調倉。單邊成本共 25 bps（基本 15＋滑價 10）。模擬淨值自 1 起算，滿 12 個完整月份後顯示年化指標，不影響 v3 升級判定。");
   add("holdout.unavailable", "Tracker unavailable for this refresh. Check the report issues.", "本次更新無法計算此追蹤表，請查看報告異常紀錄。");
+  add("audit.title", "Monthly execution audit", "每月成交稽核");
+  add("audit.wait", "Waiting for the first full deployment after January 2027 closes.", "等待 2027 年 1 月結束後首次完整部署。");
+  add("audit.pending", "The latest completed month is awaiting verification.", "最新完整月份尚待稽核。");
+  add("audit.missing", "Audit summary unavailable.", "暫時無法取得稽核摘要。");
+  add("audit.pass", "{month} · All eight portfolios reconciled", "{month} · 八組績效對帳一致");
+  add("audit.fail", "{month} · Discrepancy detected", "{month} · 發現對帳差異");
+  add("audit.unverified", "{month} · Verification incomplete. Check the audit workflow.", "{month} · 尚未完成驗證，請查看稽核工作流程。");
+  add("audit.cols", "Execution|Model|Monthly net return|NAV|Max absolute error|Status", "成交情境|模型|單月淨報酬|淨值|最大絕對誤差|狀態");
+  add("audit.standard", "Month-end", "月底成交");
+  add("audit.open", "Next Open + 10 bps", "次日開盤＋10 bps");
+  add("audit.note", "Replays the first full snapshot after month-end from private archives. Tolerance 1e−9 per field. Later revisions may differ. No effect on promotion.",
+    "以私人封存重算月底後首份完整快照，各欄容許誤差為 1e−9。後續修訂可能產生差異，稽核不影響升級判定。");
+  add("audit.history", "Audit history (JSON)", "歷次稽核摘要（JSON）");
   add("holdout.title", "Independent holdout · v3 vs RV63", "獨立樣本外追蹤 · v3 與 RV63");
   add("holdout.missing", "This snapshot predates the tracker. Waiting for a full refresh.", "這份快照尚未包含追蹤資料，請等候完整更新。");
   add("holdout.wait", "Tracking begins in {start}. Waiting for the first complete month.", "自 {start} 起追蹤，等待首個完整月份結束。");

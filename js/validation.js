@@ -122,12 +122,38 @@
       [esc(date), ...h.models.map((m) => pct(m.monthly_returns[i], 2))]).reverse());
   }
 
+  async function renderAudit(holdout) {
+    try {
+      const { months } = await loadJSON("data/execution_audit.json");
+      const latest = Object.keys(months).sort().pop();
+      const dates = holdout?.dates || [];
+      if (!latest) {
+        setText("auditStatus", t(dates.length ? "audit.pending" : "audit.wait"));
+        return;
+      }
+      const result = months[latest];
+      const pending = dates.length && dates[dates.length - 1] > latest;
+      setText("auditStatus", t("audit." + result.status, { month: latest }) +
+        (pending ? " · " + t("audit.pending") : ""));
+      if (result.rows.length) {
+        table("auditTable", cols("audit.cols"), result.rows.map(r => [
+          esc(t(r.tracker === "holdout" ? "audit.standard" : "audit.open")),
+          esc(t("val.model." + r.model)), pct(r.monthly_return, 2), fmt(r.nav, 4),
+          Number(r.max_error).toExponential(2), tagState(r.passed)
+        ]));
+      }
+    } catch {
+      setText("auditStatus", t("audit.missing"));
+    }
+  }
+
   async function boot() {
     const [v, health, cross] = await Promise.all([loadJSON("data/validation.json"), loadJSON("data/health.json").catch(() => null),
       loadJSON("data/cross_market.json").catch(() => null)]);
     renderCross(cross);
     renderHoldout(v.holdout, "holdout");
     renderHoldout(v.next_open, "nextOpen");
+    renderAudit(v.holdout);
     document.body.dataset.ready = "1";
     renderBanner(health);
     setHTML("asof-line", t("val.asof", { asof: esc(v.as_of) }));
