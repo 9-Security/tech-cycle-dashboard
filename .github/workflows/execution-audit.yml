@@ -1,0 +1,115 @@
+name: Monthly execution audit
+
+on:
+  schedule:
+    # Look for the first full deployment after month-end. Retry unavailable data.
+    - cron: '45 6,23 * * *'
+  workflow_dispatch:
+    inputs:
+      smoke:
+        description: Verify private ledger download only (no publication)
+        type: boolean
+        default: false
+
+permissions: {}
+concurrency:
+  group: monthly-execution-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    outputs:
+      summary: ${{ steps.check.outputs.summary }}
+      status: ${{ steps.check.outputs.status }}
+    defaults:
+      run:
+        working-directory: engine
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - id: select
+        env:
+          SMOKE: ${{ inputs.smoke }}
+        run: |
+          if [ "$SMOKE" = true ]; then
+            python -m audit.monthly select --smoke
+          else
+            python -m audit.monthly select
+          fi
+      - if: steps.select.outputs.mode == 'monthly'
+        run: python -m pip install --require-hashes -r requirements-dev.lock
+      - name: Restore and verify private objects
+        id: restore
+        if: steps.select.outputs.mode != ''
+        continue-on-error: ${{ steps.select.outputs.mode == 'monthly' }}
+        env:
+          R2_READ_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
+          R2_READ_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ vars.R2_BUCKET || 'tech-cycle-raw' }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          ARCHIVE: ${{ steps.select.outputs.index }}
+          MODE: ${{ steps.select.outputs.mode }}
+        run: |
+          if [ "$MODE" = smoke ]; then
+            python tools/restore_raw.py --validation ../data/validation.json --out "$RUNNER_TEMP/raw"
+          else
+            python tools/restore_raw.py --index "$ARCHIVE" --out "$RUNNER_TEMP/raw"
+          fi
+      - id: check
+        if: steps.select.outputs.mode == 'monthly'
+        env:
+          RESTORED: ${{ steps.restore.outcome }}
+        run: python -m audit.monthly audit
+
+  publish:
+    needs: audit
+    if: needs.audit.outputs.summary != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Append only the public result
+        env:
+          SUMMARY: ${{ needs.audit.outputs.summary }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          path = pathlib.Path("data/execution_audit.json")
+          history = json.loads(path.read_text())
+          result = json.loads(os.environ["SUMMARY"])
+          month = result["month"]
+          previous = history["months"].get(month, {})
+          if previous.get("status") not in ("pass", "fail") and (
+              previous.get("status"), previous.get("phase")) != (result["status"], result.get("phase")):
+              history["months"][month] = result
+              path.write_text(json.dumps(history, indent=2, sort_keys=True, allow_nan=False) + "\n")
+          PY
+      - name: Commit summary
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add data/execution_audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'data: monthly execution audit'
+          git -c credential.helper='!gh auth git-credential' pull --rebase origin main
+          git -c credential.helper='!gh auth git-credential' push origin HEAD:main
+      - name: Signal discrepancies or unavailable evidence
+        if: needs.audit.outputs.status != 'pass'
+        run: exit 1
