@@ -18,6 +18,11 @@ class FetchError(RuntimeError):
 _EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
 
 
+# Query parameters that carry secrets (FRED "api_key", Twelve Data "apikey").
+# A requests exception message can quote the full URL, so it is not shown.
+PRIVATE_PARAMS = frozenset({"api_key", "apikey"})
+
+
 def redact(text: str) -> str:
     """Remove e-mail addresses from text bound for logs or outputs."""
     return _EMAIL.sub("<redacted>", str(text))
@@ -46,7 +51,7 @@ def get(
             raise FetchError(f"GET {url}: invalid request header (value not shown)") from None
         except requests.RequestException as exc:
             # A requests exception may include the full query, including an API key.
-            if params and "api_key" in params:
+            if params and PRIVATE_PARAMS.intersection(params):
                 last = FetchError(type(exc).__name__)
             else:
                 last = FetchError(redact(f"{type(exc).__name__}: {exc}"))

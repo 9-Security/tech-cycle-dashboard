@@ -154,7 +154,11 @@
       const diff = fresh.filter((v) => v.n_mismatch || v.n_missing).length;
       const ex = fresh.filter((v) => v.status === "warn" && !v.n_mismatch && !v.n_missing).length;
       const u = (oc.updated || {})[mk] || (fresh.length ? oc.as_of : null);
-      const fallback = fresh.filter((v) => v.venue === "Stock Analysis").length;
+      // Every US name not checked against Nasdaq, counted per fallback venue.
+      const fb = {};
+      fresh.filter((v) => v.venue && v.venue !== "Nasdaq").forEach((v) => { fb[v.venue] = (fb[v.venue] || 0) + 1; });
+      const fbNames = Object.keys(fb).sort();
+      const fallback = fbNames.length ? fbNames.map((k) => esc(k) + " × " + fb[k]).join(", ") : t("st.off.fb.none");
       setHTML("off-" + mk.toLowerCase(), t("st.off.line." + mk, { n: list.length, ok, diff, ex, na, fallback, u: u ? esc(stampFmt(u)) : "—" }));
     });
   }
