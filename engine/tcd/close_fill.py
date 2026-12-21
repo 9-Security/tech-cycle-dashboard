@@ -14,10 +14,13 @@ Rule (owner decision 2026-11-24, option A): the missing close is filled from
   * no dividend or split event is dated on that bar (adjusted history would
     not yet reflect it);
   * a second, official source reports the close of the SAME date within
-    TOLERANCE of Yahoo's price: Nasdaq's quote API for US symbols ("Closed at
-    <date> 4:00 PM ET"), TWSE / TPEx daily trading data for Taiwan symbols
-    (added 2026-12-10: Yahoo left the 2026-12-09 Taiwan closes null for hours
-    and the range's settlement stopped a day behind).
+    TOLERANCE of Yahoo's price: for US symbols Twelve Data's daily bar when
+    TWELVE_DATA_API_KEY is set (added 2026-12-21), otherwise or if it has no
+    bar for that date, Nasdaq's quote API ("Closed at <date> 4:00 PM ET");
+    TWSE / TPEx daily trading data for Taiwan symbols (added 2026-12-10:
+    Yahoo left the 2026-12-09 Taiwan closes null for hours and the range's
+    settlement stopped a day behind). A valid close that disagrees is final:
+    the next source is never asked to overrule it.
 Otherwise the bar stays dropped (fail closed). Every attempt is recorded in
 LOG and published in health.json -> close_fills.
 """
@@ -26,16 +29,18 @@ from __future__ import annotations
 import json
 import logging
 import re
+from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 
 import pandas as pd
 
-from .sources import twofficial
+from .sources import twelvedata, twofficial
 from .sources.http import FetchError
 from .sources.store import RawStore
 
 log = logging.getLogger(__name__)
 
+NASDAQ_TIMEOUT_S = 10.0  # one short request: an unresponsive API must not stall the refresh
 TOLERANCE = 0.0025  # 0.25%: consolidated vs primary-listing close differ by far less
 INFO_URL = "https://api.nasdaq.com/api/quote/{symbol}/info"
 HEADERS = {"User-Agent": "Mozilla/5.0 (compatible; tech-cycle-dashboard research)", "Accept": "application/json"}
@@ -121,6 +126,36 @@ def nasdaq_close(store: RawStore, symbol: str, day: str) -> tuple[float | None, 
     return None, f"Nasdaq quote unavailable ({last_err or 'unknown symbol'})"
 
 
+def twelvedata_close(store: RawStore, symbol: str, day: str) -> tuple[float | None, str | None]:
+    """Close of `day` from Twelve Data's daily bars, or (None, reason)."""
+    d = pd.Timestamp(day)
+    try:
+        closes = twelvedata.fetch_range(store, symbol, d, d)
+    except FetchError as exc:
+        return None, f"Twelve Data unavailable ({str(exc)[:80]})"
+    if d not in closes.index:
+        return None, f"no Twelve Data close for {day} yet"
+    return float(closes.loc[d]), None
+
+
+def us_close(store: RawStore, symbol: str, day: str) -> tuple[str, float | None, str | None]:
+    """(source, close, reason): Twelve Data first when configured, then Nasdaq.
+    Nasdaq is asked only if Twelve Data has no close for that date."""
+    reasons = []
+    d = pd.Timestamp(day)
+    if twelvedata.available(store, symbol, d, d):
+        px, why = twelvedata_close(store, symbol, day)
+        if px is not None:
+            return "Twelve Data", px, None
+        reasons.append(why)
+    fast = replace(store, timeout=min(store.timeout, NASDAQ_TIMEOUT_S), retries=0) \
+        if isinstance(store, RawStore) else store
+    px, why = nasdaq_close(fast, symbol, day)
+    if px is not None:
+        return "Nasdaq", px, None
+    return "Nasdaq", None, "; ".join([*reasons, why])
+
+
 def taiwan_close(store: RawStore, symbol: str, day: str) -> tuple[float | None, str | None]:
     """Official close of `day` from TWSE / TPEx (the same source as official_check), or (None, reason).
     The cache key carries the day, so a month file fetched earlier that day is not reused."""
@@ -151,9 +186,14 @@ def apply(df: pd.DataFrame, result: dict, symbol: str, store: RawStore | None) -
     elif store is None:
         rec["reason"] = "no store for the second source"
     else:
-        src = "official" if taiwan else "Nasdaq"
-        nq, why = (taiwan_close if taiwan else nasdaq_close)(store, symbol, p["date"])
-        rec["nasdaq" if not taiwan else "official"] = nq
+        if taiwan:
+            src = "official"
+            nq, why = taiwan_close(store, symbol, p["date"])
+            rec["official"] = nq
+        else:
+            src, nq, why = us_close(store, symbol, p["date"])
+            rec["nasdaq" if src == "Nasdaq" else "twelve_data"] = nq
+        rec["source"] = src
         if nq is None:
             rec["reason"] = why
         elif abs(p["price"] / nq - 1) > TOLERANCE:

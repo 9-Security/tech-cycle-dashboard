@@ -1,6 +1,7 @@
 """Cross-check Yahoo daily closes against a second source.
 
-Taiwan: TWSE / TPEx official closes. US: Nasdaq with Stock Analysis fallback.
+Taiwan: TWSE / TPEx official closes. US: Nasdaq, then Twelve Data (when a key
+is configured), then Stock Analysis.
 
 Report only: the check never changes prices, the model or the ledger, and a
 failure never blocks a refresh. For each name it compares Yahoo's
@@ -25,7 +26,7 @@ from dataclasses import asdict, dataclass, replace
 
 import pandas as pd
 
-from .sources import nasdaq, stockanalysis, twofficial
+from .sources import nasdaq, stockanalysis, twelvedata, twofficial
 from .sources.http import FetchError
 from .sources.store import RawStore
 
@@ -101,7 +102,7 @@ def _fetch_tw(s: str, last: pd.Timestamp, store: RawStore, cfg: OfficialConfig, 
     return off[~off.index.duplicated(keep="last")].sort_index(), None
 
 
-US_SOURCES = {"Nasdaq": nasdaq, "Stock Analysis": stockanalysis}
+US_SOURCES = {"Nasdaq": nasdaq, "Twelve Data": twelvedata, "Stock Analysis": stockanalysis}
 VENUES = {"TW": lambda s: twofficial.venue(s), "US": lambda s: "Nasdaq"}
 
 
@@ -112,6 +113,8 @@ def _check_us(symbol: str, close: pd.Series, store: RawStore, cfg: OfficialConfi
     start = end.replace(day=1) - pd.DateOffset(months=cfg.months - 1)
     errors = {}
     for venue, source in US_SOURCES.items():
+        if venue == "Twelve Data" and not twelvedata.available(store, symbol, start, end):
+            continue  # optional keyed source: absent, not failed
         if failures.get(venue, 0) >= cfg.max_consecutive_failures:
             errors[venue] = "skipped after consecutive failures"
             continue
@@ -120,7 +123,7 @@ def _check_us(symbol: str, close: pd.Series, store: RawStore, cfg: OfficialConfi
             off = source.fetch_range(store, symbol, start, end).loc[start:end]
             if off.empty or off.index[-1] < end - pd.Timedelta(days=cfg.us_max_lag_days):
                 raise FetchError("empty or stale history")
-            if venue == "Stock Analysis":
+            if venue != "Nasdaq":
                 # A vendor omission cannot establish an exchange holiday.
                 # Never feed such a gap to the ledger as an extra Yahoo bar.
                 if len(close.loc[start:end].index.difference(off.index)):
@@ -142,7 +145,7 @@ def _check_us(symbol: str, close: pd.Series, store: RawStore, cfg: OfficialConfi
 def run(prices: dict[str, pd.DataFrame], watchlist: dict, store: RawStore, as_of: str,
         cfg: OfficialConfig | None = None, markets: tuple[str, ...] = ("US", "TW")) -> dict:
     """Second-source close check for the watchlist names of `markets`:
-    Taiwan vs TWSE / TPEx (official), US vs Nasdaq or Stock Analysis."""
+    Taiwan vs TWSE / TPEx (official), US vs Nasdaq, Twelve Data or Stock Analysis."""
     cfg = cfg or OfficialConfig()
     stocks = {}
     state = {"first": True}
@@ -187,7 +190,7 @@ def run(prices: dict[str, pd.DataFrame], watchlist: dict, store: RawStore, as_of
         stocks[s] = {"market": mk, "venue": VENUES[mk](s), **compare(px["close"], off, cfg)}
     return {"as_of": as_of, "settings": asdict(cfg), "stocks": stocks, "updated": {m: as_of for m in markets},
             "source": {"TWSE": twofficial.TWSE_URL, "TPEx": twofficial.TPEX_URL, "Nasdaq": nasdaq.URL,
-                       "Stock Analysis": stockanalysis.URL}}
+                       "Twelve Data": twelvedata.URL, "Stock Analysis": stockanalysis.URL}}
 
 
 def merge(existing: dict | None, new: dict, markets: tuple[str, ...], watchlist: dict) -> dict:
