@@ -428,7 +428,7 @@ def _write_json_atomic(path: Path, obj) -> None:
 
 def _official(args, prices: dict, wl: dict, as_of: str, cfg: EngineConfig,
               markets: tuple[str, ...] = ("US", "TW")) -> Exception | None:
-    """Second-source close check: TW vs TWSE / TPEx, US vs Nasdaq or Stock Analysis (report only,
+    """Second-source close check: TW vs TWSE / TPEx, US vs Nasdaq, Twelve Data or Stock Analysis (report only,
     never blocks). Returns the problem to report, if any."""
     try:
         store = RawStore(Path(args.cache) / "official", offline=args.offline, timeout=cfg.fetch.timeout_s, retries=1)
@@ -542,6 +542,9 @@ def main(argv: list[str] | None = None) -> int:
 
     logging.basicConfig(level=logging.DEBUG if args.verbose else logging.INFO,
                         format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    # urllib3 logs each request line, query string included, at DEBUG; that
+    # would print private API keys (FRED api_key, Twelve Data apikey) under -v.
+    logging.getLogger("urllib3.connectionpool").setLevel(logging.INFO)
     try:
         if args.cmd == "stocks":
             return stocks_refresh(args)
