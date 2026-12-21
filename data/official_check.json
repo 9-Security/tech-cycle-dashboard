@@ -1,5 +1,5 @@
 {
- "as_of": "20261221T064638Z",
+ "as_of": "20261221T065627Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -13,7 +13,7 @@
  "stocks": {
   "AAPL": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "GET https://api.nasdaq.com/api/quote/AAPL/historical failed after 1 attempts: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=10.0)"
    },
@@ -23,7 +23,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 4.036352652114772e-08,
+   "max_abs_diff": 1.426180007424449e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -35,7 +35,7 @@
   },
   "MSFT": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "GET https://api.nasdaq.com/api/quote/MSFT/historical failed after 1 attempts: ReadTimeout: HTTPSConnectionPool(host='api.nasdaq.com', port=443): Read timed out. (read timeout=10.0)"
    },
@@ -45,7 +45,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 9.603996761864408e-06,
+   "max_abs_diff": 1.0239080028284775e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -57,7 +57,7 @@
   },
   "AMZN": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -67,7 +67,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 5.6801107151116526e-08,
+   "max_abs_diff": 1.9878730217470775e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -79,7 +79,7 @@
   },
   "GOOGL": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -89,7 +89,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 1.6704679816959e-05,
+   "max_abs_diff": 1.6990787443660338e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -101,7 +101,7 @@
   },
   "META": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -111,7 +111,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 4.913769247050226e-08,
+   "max_abs_diff": 7.92175680608409e-09,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -123,7 +123,7 @@
   },
   "NVDA": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -133,7 +133,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 5.5143944965863056e-08,
+   "max_abs_diff": 3.731040343346592e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -145,7 +145,7 @@
   },
   "ORCL": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -167,7 +167,7 @@
   },
   "AMD": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -177,7 +177,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 5.236617406367827e-08,
+   "max_abs_diff": 1.095322077482308e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -189,7 +189,7 @@
   },
   "INTC": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -211,7 +211,7 @@
   },
   "AVGO": {
    "market": "US",
-   "venue": "Stock Analysis",
+   "venue": "Twelve Data",
    "source_errors": {
     "Nasdaq": "skipped after consecutive failures"
    },
@@ -221,7 +221,7 @@
    ],
    "official_last": "2026-12-18",
    "compared": 34,
-   "max_abs_diff": 4.868855119077864e-08,
+   "max_abs_diff": 1.5450500656655208e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -561,10 +561,10 @@
    "venue": "TPEx",
    "window": [
     "2026-11-02",
-    "2026-12-18"
+    "2026-12-21"
    ],
-   "official_last": "2026-12-18",
-   "compared": 35,
+   "official_last": "2026-12-21",
+   "compared": 36,
    "max_abs_diff": 0.0,
    "mismatches": [],
    "n_mismatch": 0,
@@ -572,20 +572,19 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [
-    "2026-12-21"
-   ],
+   "not_yet": [],
    "status": "ok"
   }
  },
  "updated": {
-  "US": "20261219T162357Z",
-  "TW": "20261221T064638Z"
+  "US": "20261221T065627Z",
+  "TW": "20261221T065627Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
   "TPEx": "https://www.tpex.org.tw/www/zh-tw/afterTrading/tradingStock",
   "Nasdaq": "https://api.nasdaq.com/api/quote/{symbol}/historical",
+  "Twelve Data": "https://api.twelvedata.com/time_series",
   "Stock Analysis": "https://api.stockanalysis.com/api/symbol/s/{symbol}/history"
  },
  "summary_by_market": {
