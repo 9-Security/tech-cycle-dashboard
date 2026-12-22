@@ -1,5 +1,5 @@
 {
- "as_of": "20261222T031908Z",
+ "as_of": "20261222T041320Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -146,7 +146,7 @@
     "scored": 234,
     "pending": 18
    },
-   "backtest_breach_rate_mean": 0.049074234443832646
+   "backtest_breach_rate_mean": 0.049084576133251026
   }
  },
  "stocks": {
@@ -193,7 +193,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04504839910647804
+   "backtest_breach_rate": 0.045234549516008936
   },
   "2356.TW": {
    "n": 13,
