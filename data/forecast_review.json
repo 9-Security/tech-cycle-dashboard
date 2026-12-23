@@ -1,5 +1,5 @@
 {
- "as_of": "20261223T033917Z",
+ "as_of": "20261223T213120Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -76,13 +76,14 @@
      "forecast_vol_ann": 0.4157314331743446
     }
    },
-   "logged": 170,
+   "logged": 180,
    "logged_since": "2026-11-27",
    "status_counts": {
     "scored": 160,
+    "origin_missing": 10,
     "pending": 10
    },
-   "backtest_breach_rate_mean": 0.04716241711350918
+   "backtest_breach_rate_mean": 0.047152959954439765
   },
   "TW": {
    "n": 234,
@@ -146,7 +147,7 @@
     "scored": 234,
     "pending": 18
    },
-   "backtest_breach_rate_mean": 0.04926456957766302
+   "backtest_breach_rate_mean": 0.04924949607214139
   }
  },
  "stocks": {
@@ -166,7 +167,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04398061871039881
+   "backtest_breach_rate": 0.04416697726425643
   },
   "2317.TW": {
    "n": 13,
@@ -220,7 +221,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04429555183324028
+   "backtest_breach_rate": 0.044481667597245485
   },
   "2454.TW": {
    "n": 13,
@@ -229,7 +230,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.046429964884900504
+   "backtest_breach_rate": 0.04662504877097152
   },
   "3017.TW": {
    "n": 13,
@@ -247,7 +248,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04919040787046526
+   "backtest_breach_rate": 0.049395367903258866
   },
   "3131.TWO": {
    "n": 13,
@@ -310,7 +311,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.06680584551148225
+   "backtest_breach_rate": 0.06576200417536535
   },
   "AAPL": {
    "n": 16,
@@ -364,7 +365,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04804236807263098
+   "backtest_breach_rate": 0.047947796481936825
   },
   "META": {
    "n": 16,
@@ -414,6 +415,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 0
+  "forecasts_added": 10
  }
 }
