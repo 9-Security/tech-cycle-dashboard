@@ -1,5 +1,5 @@
 {
- "as_of": "20261223T021550Z",
+ "as_of": "20261223T033917Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -82,7 +82,7 @@
     "scored": 160,
     "pending": 10
    },
-   "backtest_breach_rate_mean": 0.047152959954439765
+   "backtest_breach_rate_mean": 0.04716241711350918
   },
   "TW": {
    "n": 234,
@@ -146,7 +146,7 @@
     "scored": 234,
     "pending": 18
    },
-   "backtest_breach_rate_mean": 0.04915796756870871
+   "backtest_breach_rate_mean": 0.04926456957766302
   }
  },
  "stocks": {
@@ -238,7 +238,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.048985447837671656
+   "backtest_breach_rate": 0.04919040787046526
   },
   "3037.TW": {
    "n": 13,
@@ -256,7 +256,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.058602554470323066
+   "backtest_breach_rate": 0.05897821187077385
   },
   "3231.TW": {
    "n": 13,
@@ -274,7 +274,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.050338534000588755
+   "backtest_breach_rate": 0.05063291139240506
   },
   "3443.TW": {
    "n": 13,
@@ -310,7 +310,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.06576200417536535
+   "backtest_breach_rate": 0.06680584551148225
   },
   "AAPL": {
    "n": 16,
@@ -364,7 +364,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.047947796481936825
+   "backtest_breach_rate": 0.04804236807263098
   },
   "META": {
    "n": 16,
