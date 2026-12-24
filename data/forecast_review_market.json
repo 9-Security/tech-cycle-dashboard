@@ -1,5 +1,5 @@
 {
- "as_of": "20261223T213120Z",
+ "as_of": "20261224T023317Z",
  "settings": {
   "var_level": 0.05,
   "min_days_var": 250,
@@ -67,14 +67,14 @@
    "pending": 1
   },
   "vol_5d": {
-   "n": 16,
-   "var_ratio": 0.910466019761367,
+   "n": 17,
+   "var_ratio": 0.9277048801386683,
    "logged": 21,
    "logged_since": "2026-11-23",
    "other_models": {
     "8d7e08f31003": 1
    },
-   "pending": 5
+   "pending": 4
   },
   "vol_1m": {
    "n": 0,
@@ -139,18 +139,18 @@
    "pending": 1
   },
   "exposure_cap_5d": {
-   "n": 17,
-   "median_ratio": 0.8762384978042249,
+   "n": 18,
+   "median_ratio": 0.9124353836040237,
    "share_above_overshoot": 0.0,
    "overshoot": 1.5,
    "logged": 22,
    "logged_since": "2026-11-20",
    "other_models": {},
-   "pending": 5
+   "pending": 4
   }
  },
  "last_run": {
-  "forecasts_added": 14,
+  "forecasts_added": 0,
   "new_var_breaches": []
  },
  "panel": {

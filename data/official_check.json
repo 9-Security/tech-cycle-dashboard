@@ -1,5 +1,5 @@
 {
- "as_of": "20261223T213120Z",
+ "as_of": "20261224T023317Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -22,18 +22,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.0002628751410331809,
+   "compared": 37,
+   "max_abs_diff": 2.9203049756176824e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "MSFT": {
    "market": "US",
@@ -46,18 +44,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.00023903814972348059,
+   "compared": 37,
+   "max_abs_diff": 2.1729211097110124e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "AMZN": {
    "market": "US",
@@ -70,18 +66,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.00014634053042295037,
+   "compared": 37,
+   "max_abs_diff": 3.6597864072618336e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "GOOGL": {
    "market": "US",
@@ -94,18 +88,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.00020743513204579678,
+   "compared": 37,
+   "max_abs_diff": 3.455186103895613e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "META": {
    "market": "US",
@@ -118,18 +110,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 1.3707047298971986e-05,
+   "compared": 37,
+   "max_abs_diff": 4.1083510815553836e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "NVDA": {
    "market": "US",
@@ -142,18 +132,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.0006395505869367657,
+   "compared": 37,
+   "max_abs_diff": 3.731040343346592e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "ORCL": {
    "market": "US",
@@ -166,18 +154,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 8.487062017970004e-05,
+   "compared": 37,
+   "max_abs_diff": 3.803405901336987e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "AMD": {
    "market": "US",
@@ -190,18 +176,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.0005129472827369863,
+   "compared": 37,
+   "max_abs_diff": 1.095322077482308e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "INTC": {
    "market": "US",
@@ -214,18 +198,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.0009491759427042723,
+   "compared": 37,
+   "max_abs_diff": 3.349286059606271e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "AVGO": {
    "market": "US",
@@ -238,18 +220,16 @@
     "2026-12-23"
    ],
    "official_last": "2026-12-23",
-   "compared": 36,
-   "max_abs_diff": 0.0007261716339796997,
+   "compared": 37,
+   "max_abs_diff": 1.5450500656655208e-08,
    "mismatches": [],
    "n_mismatch": 0,
-   "missing": [
-    "2026-12-22"
-   ],
-   "n_missing": 1,
+   "missing": [],
+   "n_missing": 0,
    "extra": [],
    "n_extra": 0,
    "not_yet": [],
-   "status": "warn"
+   "status": "ok"
   },
   "2330.TW": {
    "market": "TW",
@@ -267,7 +247,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2454.TW": {
@@ -286,7 +268,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3661.TW": {
@@ -305,7 +289,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3443.TW": {
@@ -324,7 +310,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2317.TW": {
@@ -343,7 +331,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2382.TW": {
@@ -362,7 +352,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3231.TW": {
@@ -381,7 +373,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "6669.TW": {
@@ -400,7 +394,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2356.TW": {
@@ -419,7 +415,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2308.TW": {
@@ -438,7 +436,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3017.TW": {
@@ -457,7 +457,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3324.TWO": {
@@ -476,7 +478,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2059.TW": {
@@ -495,7 +499,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2345.TW": {
@@ -514,7 +520,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "2383.TW": {
@@ -533,7 +541,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3037.TW": {
@@ -552,7 +562,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3711.TW": {
@@ -571,7 +583,9 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   },
   "3131.TWO": {
@@ -590,13 +604,15 @@
    "n_missing": 0,
    "extra": [],
    "n_extra": 0,
-   "not_yet": [],
+   "not_yet": [
+    "2026-12-24"
+   ],
    "status": "ok"
   }
  },
  "updated": {
-  "US": "20261223T213120Z",
-  "TW": "20261223T213120Z"
+  "US": "20261224T023317Z",
+  "TW": "20261224T023317Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
@@ -607,15 +623,14 @@
  },
  "summary_by_market": {
   "US": {
-   "warn": 10
+   "ok": 10
   },
   "TW": {
    "ok": 18
   }
  },
  "summary": {
-  "ok": 18,
-  "warn": 10
+  "ok": 28
  },
  "n": 28
 }
