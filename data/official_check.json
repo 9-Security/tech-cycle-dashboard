@@ -1,5 +1,5 @@
 {
- "as_of": "20261224T023317Z",
+ "as_of": "20261224T034236Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -23,7 +23,7 @@
    ],
    "official_last": "2026-12-23",
    "compared": 37,
-   "max_abs_diff": 2.9203049756176824e-08,
+   "max_abs_diff": 1.426180007424449e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -45,7 +45,7 @@
    ],
    "official_last": "2026-12-23",
    "compared": 37,
-   "max_abs_diff": 2.1729211097110124e-08,
+   "max_abs_diff": 1.0239080028284775e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -67,7 +67,7 @@
    ],
    "official_last": "2026-12-23",
    "compared": 37,
-   "max_abs_diff": 3.6597864072618336e-08,
+   "max_abs_diff": 1.9878730217470775e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -89,7 +89,7 @@
    ],
    "official_last": "2026-12-23",
    "compared": 37,
-   "max_abs_diff": 3.455186103895613e-08,
+   "max_abs_diff": 1.6990787443660338e-08,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -611,8 +611,8 @@
   }
  },
  "updated": {
-  "US": "20261224T023317Z",
-  "TW": "20261224T023317Z"
+  "US": "20261224T034236Z",
+  "TW": "20261224T034236Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
