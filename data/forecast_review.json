@@ -1,5 +1,5 @@
 {
- "as_of": "20261224T213134Z",
+ "as_of": "20261225T023051Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -62,7 +62,7 @@
    "by_level": {
     "green": {
      "n": 18,
-     "realized_vol_ann": 0.18979566716796353,
+     "realized_vol_ann": 0.18979566716796348,
      "forecast_vol_ann": 0.2854007689329516
     },
     "red": {
@@ -140,10 +140,11 @@
      "forecast_vol_ann": 0.8084583348297609
     }
    },
-   "logged": 252,
+   "logged": 270,
    "logged_since": "2026-11-26",
    "status_counts": {
-    "scored": 252
+    "scored": 252,
+    "pending": 18
    },
    "backtest_breach_rate_mean": 0.049234642095961
   }
@@ -413,6 +414,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 10
+  "forecasts_added": 18
  }
 }

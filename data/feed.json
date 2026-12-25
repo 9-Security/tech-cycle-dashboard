@@ -1,5 +1,5 @@
 {
- "generated_at": "20261224T213134Z",
+ "generated_at": "20261225T023051Z",
  "data_as_of": "2026-12-24",
  "rules": {
   "rules_version": "1.0",
@@ -9,7 +9,7 @@
   "light": "yellow",
   "vol_percentile": 0.733965,
   "var95_1d": 0.027438,
-  "vol_1d_ann": 0.262815,
+  "vol_1d_ann": 0.26282,
   "exposure_cap": 0.7,
   "exposure_band": "C",
   "v2_weight": 0.25,
@@ -28,7 +28,7 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 167.559998,
+   "close": 167.56,
    "ret_1d": 0.0045,
    "ret_5d": 0.0141,
    "ret_20d": 0.0772,
@@ -154,7 +154,7 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 345.670013,
+   "close": 345.67,
    "ret_1d": 0.0095,
    "ret_5d": 0.0515,
    "ret_20d": -0.0279,
@@ -177,7 +177,7 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 466.630005,
+   "close": 466.63,
    "ret_1d": 0.014,
    "ret_5d": 0.0625,
    "ret_20d": -0.0476,
@@ -188,7 +188,7 @@
    "risk": {
     "level": "yellow",
     "vol_1d_ann": 0.353617,
-    "var95": 0.031838,
+    "var95": 0.031837,
     "vol_percentile": 0.726351,
     "beta_1y": 0.54023,
     "ret_1m": -0.05946,
@@ -200,7 +200,7 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 141.830002,
+   "close": 141.83,
    "ret_1d": 0.0072,
    "ret_5d": 0.0295,
    "ret_20d": -0.0485,
@@ -223,7 +223,7 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 292.910004,
+   "close": 292.91,
    "ret_1d": 0.0121,
    "ret_5d": 0.0464,
    "ret_20d": 0.0734,
@@ -246,8 +246,8 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 274.209991,
-   "ret_1d": 0.0035,
+   "close": 274.21,
+   "ret_1d": 0.0036,
    "ret_5d": 0.057,
    "ret_20d": 0.1218,
    "ret_60d": 0.1006,
@@ -269,7 +269,7 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 736.890015,
+   "close": 736.89,
    "ret_1d": 0.0091,
    "ret_5d": 0.047,
    "ret_20d": 0.2092,
@@ -280,7 +280,7 @@
    "risk": {
     "level": "yellow",
     "vol_1d_ann": 0.375574,
-    "var95": 0.032402,
+    "var95": 0.032403,
     "vol_percentile": 0.643288,
     "beta_1y": 0.791743,
     "ret_1m": 0.250302,
@@ -302,10 +302,10 @@
    "from_high_260d": -0.1684,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.458854,
+    "vol_1d_ann": 0.458855,
     "var95": 0.042411,
     "vol_percentile": 0.831342,
-    "beta_1y": 1.476103,
+    "beta_1y": 1.476102,
     "ret_1m": 0.325611,
     "from_52w_high": -0.168398
    }
@@ -338,7 +338,7 @@
    "market": "US",
    "currency": "USD",
    "date": "2026-12-24",
-   "close": 120.040001,
+   "close": 120.04,
    "ret_1d": 0.0188,
    "ret_5d": 0.0002,
    "ret_20d": 0.1556,
@@ -371,8 +371,8 @@
    "from_high_260d": -0.5951,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.611827,
-    "var95": 0.055274,
+    "vol_1d_ann": 0.611826,
+    "var95": 0.055272,
     "vol_percentile": 0.916978,
     "beta_1y": 2.536865,
     "ret_1m": 0.041423,
@@ -395,9 +395,9 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.415267,
-    "var95": 0.039417,
+    "var95": 0.039416,
     "vol_percentile": 0.847777,
-    "beta_1y": 0.971973,
+    "beta_1y": 0.973019,
     "ret_1m": -0.010687,
     "from_52w_high": -0.177167
    }
@@ -420,7 +420,7 @@
     "vol_1d_ann": 0.599799,
     "var95": 0.056531,
     "vol_percentile": 0.912371,
-    "beta_1y": 1.531219,
+    "beta_1y": 1.52572,
     "ret_1m": -0.035665,
     "from_52w_high": -0.33491
    }
@@ -443,7 +443,7 @@
     "vol_1d_ann": 0.751959,
     "var95": 0.068884,
     "vol_percentile": 0.845392,
-    "beta_1y": 1.586083,
+    "beta_1y": 1.577592,
     "ret_1m": 0.144244,
     "from_52w_high": -0.22656
    }
@@ -463,10 +463,10 @@
    "from_high_260d": -0.2515,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.943008,
+    "vol_1d_ann": 0.943007,
     "var95": 0.087659,
     "vol_percentile": 0.980612,
-    "beta_1y": 1.650493,
+    "beta_1y": 1.655766,
     "ret_1m": 0.271203,
     "from_52w_high": -0.251452
    }
@@ -489,7 +489,7 @@
     "vol_1d_ann": 0.481636,
     "var95": 0.044444,
     "vol_percentile": 0.838675,
-    "beta_1y": 0.930314,
+    "beta_1y": 0.931478,
     "ret_1m": 0.089588,
     "from_52w_high": -0.25016
    }
@@ -512,7 +512,7 @@
     "vol_1d_ann": 0.437957,
     "var95": 0.041271,
     "vol_percentile": 0.814843,
-    "beta_1y": 0.73347,
+    "beta_1y": 0.734791,
     "ret_1m": 0.1341,
     "from_52w_high": -0.259863
    }
@@ -535,7 +535,7 @@
     "vol_1d_ann": 0.524855,
     "var95": 0.049052,
     "vol_percentile": 0.87013,
-    "beta_1y": 0.932291,
+    "beta_1y": 0.933293,
     "ret_1m": -0.032895,
     "from_52w_high": -0.257576
    }
@@ -558,7 +558,7 @@
     "vol_1d_ann": 0.710155,
     "var95": 0.064291,
     "vol_percentile": 0.873233,
-    "beta_1y": 1.184425,
+    "beta_1y": 1.194542,
     "ret_1m": 0.171329,
     "from_52w_high": -0.359464
    }
@@ -581,7 +581,7 @@
     "vol_1d_ann": 0.448532,
     "var95": 0.043451,
     "vol_percentile": 0.772769,
-    "beta_1y": 0.882696,
+    "beta_1y": 0.880666,
     "ret_1m": 0.017812,
     "from_52w_high": -0.516433
    }
@@ -604,7 +604,7 @@
     "vol_1d_ann": 0.672694,
     "var95": 0.063575,
     "vol_percentile": 0.955934,
-    "beta_1y": 1.645033,
+    "beta_1y": 1.647166,
     "ret_1m": -0.018957,
     "from_52w_high": -0.587138
    }
@@ -625,9 +625,9 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.886078,
-    "var95": 0.084977,
+    "var95": 0.084978,
     "vol_percentile": 0.991213,
-    "beta_1y": 1.483354,
+    "beta_1y": 1.494742,
     "ret_1m": -0.086444,
     "from_52w_high": -0.369064
    }
@@ -650,7 +650,7 @@
     "vol_1d_ann": 0.825065,
     "var95": 0.077771,
     "vol_percentile": 0.966536,
-    "beta_1y": 1.455694,
+    "beta_1y": 1.458859,
     "ret_1m": -0.003759,
     "from_52w_high": -0.535088
    }
@@ -673,7 +673,7 @@
     "vol_1d_ann": 0.810746,
     "var95": 0.075173,
     "vol_percentile": 0.977753,
-    "beta_1y": 1.268813,
+    "beta_1y": 1.274055,
     "ret_1m": -0.150653,
     "from_52w_high": -0.617885
    }
@@ -696,7 +696,7 @@
     "vol_1d_ann": 0.937816,
     "var95": 0.091033,
     "vol_percentile": 0.995447,
-    "beta_1y": 1.548861,
+    "beta_1y": 1.554047,
     "ret_1m": 0.08214,
     "from_52w_high": -0.417259
    }
@@ -719,7 +719,7 @@
     "vol_1d_ann": 0.928735,
     "var95": 0.087672,
     "vol_percentile": 0.989224,
-    "beta_1y": 1.667332,
+    "beta_1y": 1.669938,
     "ret_1m": -0.031297,
     "from_52w_high": -0.485852
    }
@@ -742,7 +742,7 @@
     "vol_1d_ann": 0.937516,
     "var95": 0.091274,
     "vol_percentile": 0.985163,
-    "beta_1y": 1.864174,
+    "beta_1y": 1.866454,
     "ret_1m": -0.041026,
     "from_52w_high": -0.576604
    }
@@ -765,7 +765,7 @@
     "vol_1d_ann": 0.657442,
     "var95": 0.06283,
     "vol_percentile": 0.939067,
-    "beta_1y": 1.673519,
+    "beta_1y": 1.67134,
     "ret_1m": 0.040984,
     "from_52w_high": -0.333333
    }
@@ -786,9 +786,9 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.913558,
-    "var95": 0.080525,
+    "var95": 0.080526,
     "vol_percentile": 0.984197,
-    "beta_1y": 1.393655,
+    "beta_1y": 1.39148,
     "ret_1m": -0.19708,
     "from_52w_high": -0.713125
    }
@@ -797,8 +797,8 @@
  "fx": {
   "pair": "USD/TWD",
   "unit": "TWD per USD",
-  "date": "2026-12-23",
-  "rate": 33.0779
+  "date": "2026-12-24",
+  "rate": 33.053699
  },
  "full_feed": "private: the range settles with the full price series held in a private bucket"
 }
