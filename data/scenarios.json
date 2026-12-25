@@ -1,9 +1,9 @@
 {
- "as_of": "20261225T023051Z",
+ "as_of": "20261225T032310Z",
  "DATA_SOURCE": "REAL",
  "data_source": "REAL",
  "engine_version": "3.9.0",
- "git_sha": "c7a4d8fc6adc",
+ "git_sha": "e89cf74deccb",
  "n_months": 323,
  "panel_start": "2000-01-31",
  "panel_end": "2026-11-30",
@@ -49,10 +49,10 @@
   {
    "id": "overheat",
    "signal": "Overheat score",
-   "value": 0.7877687696691721,
+   "value": 0.7877688038953615,
    "threshold": 1.5,
    "direction": "above",
-   "distance": 0.7122312303308279,
+   "distance": 0.7122311961046385,
    "active": false,
    "weight": 0.75
   },
