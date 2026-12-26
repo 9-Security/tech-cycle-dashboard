@@ -1,5 +1,5 @@
 {
- "generated_at": "20261226T021807Z",
+ "generated_at": "20261226T032221Z",
  "data_as_of": "2026-12-24",
  "rules": {
   "rules_version": "1.0",
@@ -9,7 +9,7 @@
   "light": "yellow",
   "vol_percentile": 0.733965,
   "var95_1d": 0.027438,
-  "vol_1d_ann": 0.262818,
+  "vol_1d_ann": 0.262819,
   "exposure_cap": 0.7,
   "exposure_band": "C",
   "v2_weight": 0.25,
@@ -188,7 +188,7 @@
    "risk": {
     "level": "yellow",
     "vol_1d_ann": 0.353617,
-    "var95": 0.031838,
+    "var95": 0.031837,
     "vol_percentile": 0.726351,
     "beta_1y": 0.54023,
     "ret_1m": -0.05946,
@@ -211,7 +211,7 @@
    "risk": {
     "level": "yellow",
     "vol_1d_ann": 0.663338,
-    "var95": 0.057948,
+    "var95": 0.057947,
     "vol_percentile": 0.786092,
     "beta_1y": 1.669857,
     "ret_1m": -0.085747,
@@ -348,7 +348,7 @@
    "from_high_260d": -0.5128,
    "risk": {
     "level": "yellow",
-    "vol_1d_ann": 0.52745,
+    "vol_1d_ann": 0.527449,
     "var95": 0.046518,
     "vol_percentile": 0.754461,
     "beta_1y": 1.514338,
@@ -372,7 +372,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.611826,
-    "var95": 0.055272,
+    "var95": 0.055273,
     "vol_percentile": 0.916978,
     "beta_1y": 2.536865,
     "ret_1m": 0.041423,
@@ -395,7 +395,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.415267,
-    "var95": 0.039417,
+    "var95": 0.039416,
     "vol_percentile": 0.847777,
     "beta_1y": 0.973019,
     "ret_1m": -0.010687,
@@ -647,7 +647,7 @@
    "from_high_260d": -0.5351,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.825066,
+    "vol_1d_ann": 0.825065,
     "var95": 0.077771,
     "vol_percentile": 0.966536,
     "beta_1y": 1.458859,
@@ -671,7 +671,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.810746,
-    "var95": 0.075173,
+    "var95": 0.075174,
     "vol_percentile": 0.977753,
     "beta_1y": 1.274055,
     "ret_1m": -0.150653,
@@ -716,7 +716,7 @@
    "from_high_260d": -0.4859,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.928735,
+    "vol_1d_ann": 0.928734,
     "var95": 0.087672,
     "vol_percentile": 0.989224,
     "beta_1y": 1.669938,
