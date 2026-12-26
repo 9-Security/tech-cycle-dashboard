@@ -1,5 +1,5 @@
 {
- "generated_at": "20261226T141643Z",
+ "generated_at": "20261226T170141Z",
  "data_as_of": "2026-12-24",
  "rules": {
   "rules_version": "1.0",
@@ -8,8 +8,8 @@
  "market": {
   "light": "yellow",
   "vol_percentile": 0.733965,
-  "var95_1d": 0.027438,
-  "vol_1d_ann": 0.262819,
+  "var95_1d": 0.027439,
+  "vol_1d_ann": 0.26282,
   "exposure_cap": 0.7,
   "exposure_band": "C",
   "v2_weight": 0.25,
@@ -165,7 +165,7 @@
    "risk": {
     "level": "green",
     "vol_1d_ann": 0.277285,
-    "var95": 0.025093,
+    "var95": 0.025092,
     "vol_percentile": 0.302591,
     "beta_1y": 0.250734,
     "ret_1m": -0.023724,
@@ -211,9 +211,9 @@
    "risk": {
     "level": "yellow",
     "vol_1d_ann": 0.663338,
-    "var95": 0.057947,
+    "var95": 0.057948,
     "vol_percentile": 0.786092,
-    "beta_1y": 1.669857,
+    "beta_1y": 1.669858,
     "ret_1m": -0.085747,
     "from_52w_high": -0.406217
    }
@@ -348,7 +348,7 @@
    "from_high_260d": -0.5128,
    "risk": {
     "level": "yellow",
-    "vol_1d_ann": 0.52745,
+    "vol_1d_ann": 0.527449,
     "var95": 0.046518,
     "vol_percentile": 0.754461,
     "beta_1y": 1.514338,
@@ -371,8 +371,8 @@
    "from_high_260d": -0.5951,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.611827,
-    "var95": 0.055273,
+    "vol_1d_ann": 0.611826,
+    "var95": 0.055274,
     "vol_percentile": 0.916978,
     "beta_1y": 2.536865,
     "ret_1m": 0.041423,
@@ -556,7 +556,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.710156,
-    "var95": 0.064291,
+    "var95": 0.06429,
     "vol_percentile": 0.873233,
     "beta_1y": 1.194542,
     "ret_1m": 0.171329,
@@ -602,7 +602,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.672694,
-    "var95": 0.063575,
+    "var95": 0.063576,
     "vol_percentile": 0.955934,
     "beta_1y": 1.647166,
     "ret_1m": -0.018957,
@@ -647,7 +647,7 @@
    "from_high_260d": -0.5351,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.825065,
+    "vol_1d_ann": 0.825066,
     "var95": 0.077771,
     "vol_percentile": 0.966536,
     "beta_1y": 1.458859,
