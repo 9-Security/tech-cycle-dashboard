@@ -1,5 +1,5 @@
 {
- "generated_at": "20261225T213143Z",
+ "generated_at": "20261226T001614Z",
  "data_as_of": "2026-12-24",
  "rules": {
   "rules_version": "1.0",
@@ -9,7 +9,7 @@
   "light": "yellow",
   "vol_percentile": 0.733965,
   "var95_1d": 0.027438,
-  "vol_1d_ann": 0.262816,
+  "vol_1d_ann": 0.262819,
   "exposure_cap": 0.7,
   "exposure_band": "C",
   "v2_weight": 0.25,
@@ -213,7 +213,7 @@
     "vol_1d_ann": 0.663338,
     "var95": 0.057947,
     "vol_percentile": 0.786092,
-    "beta_1y": 1.669857,
+    "beta_1y": 1.669858,
     "ret_1m": -0.085747,
     "from_52w_high": -0.406217
    }
@@ -395,7 +395,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.415267,
-    "var95": 0.039416,
+    "var95": 0.039417,
     "vol_percentile": 0.847777,
     "beta_1y": 0.973019,
     "ret_1m": -0.010687,
@@ -418,7 +418,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.599799,
-    "var95": 0.056531,
+    "var95": 0.05653,
     "vol_percentile": 0.912371,
     "beta_1y": 1.52572,
     "ret_1m": -0.035665,
@@ -555,7 +555,7 @@
    "from_high_260d": -0.3595,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.710155,
+    "vol_1d_ann": 0.710156,
     "var95": 0.064291,
     "vol_percentile": 0.873233,
     "beta_1y": 1.194542,
@@ -602,7 +602,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.672694,
-    "var95": 0.063575,
+    "var95": 0.063576,
     "vol_percentile": 0.955934,
     "beta_1y": 1.647166,
     "ret_1m": -0.018957,
