@@ -1,5 +1,5 @@
 {
- "as_of": "20261227T011639Z",
+ "as_of": "20261227T040121Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -575,8 +575,8 @@
   }
  },
  "updated": {
-  "US": "20261227T011639Z",
-  "TW": "20261227T011639Z"
+  "US": "20261227T040121Z",
+  "TW": "20261227T040121Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
