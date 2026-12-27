@@ -1,5 +1,5 @@
 {
- "generated_at": "20261227T150142Z",
+ "generated_at": "20261227T174641Z",
  "data_as_of": "2026-12-24",
  "rules": {
   "rules_version": "1.0",
@@ -9,7 +9,7 @@
   "light": "yellow",
   "vol_percentile": 0.733965,
   "var95_1d": 0.027438,
-  "vol_1d_ann": 0.262816,
+  "vol_1d_ann": 0.262818,
   "exposure_cap": 0.7,
   "exposure_band": "C",
   "v2_weight": 0.25,
@@ -372,7 +372,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.611826,
-    "var95": 0.055273,
+    "var95": 0.055272,
     "vol_percentile": 0.916978,
     "beta_1y": 2.536865,
     "ret_1m": 0.041423,
@@ -463,8 +463,8 @@
    "from_high_260d": -0.2515,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.943008,
-    "var95": 0.08766,
+    "vol_1d_ann": 0.943007,
+    "var95": 0.087659,
     "vol_percentile": 0.980612,
     "beta_1y": 1.655766,
     "ret_1m": 0.271203,
@@ -555,7 +555,7 @@
    "from_high_260d": -0.3595,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.710156,
+    "vol_1d_ann": 0.710155,
     "var95": 0.064291,
     "vol_percentile": 0.873233,
     "beta_1y": 1.194542,
@@ -602,7 +602,7 @@
    "risk": {
     "level": "red",
     "vol_1d_ann": 0.672694,
-    "var95": 0.063576,
+    "var95": 0.063575,
     "vol_percentile": 0.955934,
     "beta_1y": 1.647166,
     "ret_1m": -0.018957,
@@ -647,7 +647,7 @@
    "from_high_260d": -0.5351,
    "risk": {
     "level": "red",
-    "vol_1d_ann": 0.825065,
+    "vol_1d_ann": 0.825066,
     "var95": 0.077771,
     "vol_percentile": 0.966536,
     "beta_1y": 1.458859,
@@ -797,8 +797,8 @@
  "fx": {
   "pair": "USD/TWD",
   "unit": "TWD per USD",
-  "date": "2026-12-26",
-  "rate": 32.983002
+  "date": "2026-12-24",
+  "rate": 33.053699
  },
  "full_feed": "private: the range settles with the full price series held in a private bucket"
 }
