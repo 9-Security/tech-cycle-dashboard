@@ -1,6 +1,15 @@
 {
- "as_of": "20261228T121639Z",
- "events": [],
+ "as_of": "20261228T213147Z",
+ "events": [
+  {
+   "type": "light_change",
+   "date": "2026-12-28",
+   "from": "red",
+   "to": "yellow",
+   "confirmed_closes": 2,
+   "vol_percentile": 0.7413106639406004
+  }
+ ],
  "recent": [
   {
    "type": "cap_band_change",
@@ -44,20 +53,29 @@
    "confirmed_closes": 2,
    "cap_to": 0.5,
    "run": "20261221T213134Z"
+  },
+  {
+   "type": "light_change",
+   "date": "2026-12-28",
+   "from": "red",
+   "to": "yellow",
+   "confirmed_closes": 2,
+   "vol_percentile": 0.7413106639406004,
+   "run": "20261228T213147Z"
   }
  ],
  "state": {
   "light": {
-   "confirmed": "red",
-   "candidate": "yellow",
-   "count": 1,
-   "last_date": "2026-12-24"
+   "confirmed": "yellow",
+   "candidate": null,
+   "count": 0,
+   "last_date": "2026-12-28"
   },
   "cap": {
    "confirmed": "C",
    "candidate": null,
    "count": 0,
-   "last_date": "2026-12-24"
+   "last_date": "2026-12-28"
   }
  }
 }

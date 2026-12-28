@@ -1,5 +1,5 @@
 {
- "as_of": "20261228T121639Z",
+ "as_of": "20261228T213147Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -19,11 +19,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 1.426180007424449e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 2.9031720817140894e-05,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -41,11 +41,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 1.0463991895193203e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.0001294045011195344,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -63,11 +63,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 1.9878730217470775e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.00021898876827508573,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -85,11 +85,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 1.6990787443660338e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.00017239551836656375,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -107,11 +107,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 7.92175680608409e-09,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 2.7374330773266564e-05,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -129,11 +129,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 3.731040343346592e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.0001409311093563126,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -151,11 +151,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 3.803405901336987e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.00016993019349698102,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -173,11 +173,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 1.095322077482308e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.0005573598735778562,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -195,11 +195,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 3.349286059606271e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.00017110989377278063,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -217,11 +217,11 @@
    },
    "window": [
     "2026-11-02",
-    "2026-12-24"
+    "2026-12-28"
    ],
-   "official_last": "2026-12-24",
-   "compared": 38,
-   "max_abs_diff": 1.5450500656655208e-08,
+   "official_last": "2026-12-28",
+   "compared": 39,
+   "max_abs_diff": 0.00039577738896923176,
    "mismatches": [],
    "n_mismatch": 0,
    "missing": [],
@@ -575,8 +575,8 @@
   }
  },
  "updated": {
-  "US": "20261228T121639Z",
-  "TW": "20261228T121639Z"
+  "US": "20261228T213147Z",
+  "TW": "20261228T213147Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
