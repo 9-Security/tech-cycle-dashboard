@@ -1,5 +1,5 @@
 {
- "as_of": "20261228T044648Z",
+ "as_of": "20261228T093132Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -85,25 +85,25 @@
    "backtest_breach_rate_mean": 0.047135955082913523
   },
   "TW": {
-   "n": 252,
-   "n_dates": 14,
-   "breaches": 27,
+   "n": 270,
+   "n_dates": 15,
+   "breaches": 28,
    "first_date": "2026-11-27",
-   "last_date": "2026-12-22",
-   "too_many_z": 1.0451718263820002,
-   "too_many_p": 0.1479717810867115,
-   "breach_rate": 0.10714285714285714,
+   "last_date": "2026-12-28",
+   "too_many_z": 1.0518021767399997,
+   "too_many_p": 0.14644516008166308,
+   "breach_rate": 0.1037037037037037,
    "breach_ci": [
-    0.044287808226675274,
-    0.169997906059039
+    0.043608415529346536,
+    0.16379899187806085
    ],
-   "var_ratio": 1.0129085576445531,
+   "var_ratio": 0.9786734704685247,
    "var_ratio_ci": [
-    0.9002426990093061,
-    1.1255744162798
+    0.8527435706593987,
+    1.1046033702776508
    ],
-   "qlike_har": -5.053948472998974,
-   "qlike_ewma": -5.0700206208557494,
+   "qlike_har": -5.10206318340464,
+   "qlike_ewma": -5.108131886252088,
    "dm_t_vs_ewma": null,
    "interim": {
     "looks": [
@@ -128,48 +128,53 @@
    },
    "verdict": "insufficient",
    "rolling": {
-    "n_dates": 14,
-    "n": 252,
-    "breaches": 27,
-    "breach_rate": 0.10714285714285714
+    "n_dates": 15,
+    "n": 270,
+    "breaches": 28,
+    "breach_rate": 0.1037037037037037
    },
    "by_level": {
     "red": {
-     "n": 252,
-     "realized_vol_ann": 0.8268257138864313,
-     "forecast_vol_ann": 0.8084583348297609
+     "n": 269,
+     "realized_vol_ann": 0.8130713869063045,
+     "forecast_vol_ann": 0.8051008584427312
+    },
+    "yellow": {
+     "n": 1,
+     "realized_vol_ann": 0.2558878503348453,
+     "forecast_vol_ann": 0.4485316289539011
     }
    },
-   "logged": 270,
+   "logged": 288,
    "logged_since": "2026-11-26",
    "status_counts": {
-    "scored": 252,
+    "scored": 270,
     "pending": 18
    },
-   "backtest_breach_rate_mean": 0.049303156665417056
+   "backtest_breach_rate_mean": 0.04924528629504669
   }
  },
  "stocks": {
   "2059.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 3,
-   "breach_rate": 0.21428571428571427,
+   "breach_rate": 0.2,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.05207413945278023
   },
   "2308.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 2,
-   "breach_rate": 0.14285714285714285,
+   "breach_rate": 0.13333333333333333,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.044150521609538
   },
   "2317.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 0,
    "breach_rate": 0.0,
    "kupiec_p": null,
@@ -178,34 +183,34 @@
    "backtest_breach_rate": 0.04471086036671368
   },
   "2330.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 2,
-   "breach_rate": 0.14285714285714285,
+   "breach_rate": 0.13333333333333333,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.04018604651162791
   },
   "2345.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 2,
-   "breach_rate": 0.14285714285714285,
+   "breach_rate": 0.13333333333333333,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.045395348837209304
   },
   "2356.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 1,
-   "breach_rate": 0.07142857142857142,
+   "breach_rate": 0.06666666666666667,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.04427906976744186
   },
   "2382.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 0,
    "breach_rate": 0.0,
    "kupiec_p": null,
@@ -214,52 +219,52 @@
    "backtest_breach_rate": 0.04111627906976744
   },
   "2383.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 3,
-   "breach_rate": 0.21428571428571427,
+   "breach_rate": 0.2,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.044465116279069766
   },
   "2454.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 1,
-   "breach_rate": 0.07142857142857142,
+   "breach_rate": 0.06666666666666667,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.04660686427457098
   },
   "3017.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 2,
-   "breach_rate": 0.14285714285714285,
+   "breach_rate": 0.13333333333333333,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.049170251997541485
   },
   "3037.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 3,
-   "breach_rate": 0.21428571428571427,
+   "breach_rate": 0.2,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.04937512804753125
   },
   "3131.TWO": {
-   "n": 14,
+   "n": 15,
    "breaches": 2,
-   "breach_rate": 0.14285714285714285,
+   "breach_rate": 0.13333333333333333,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.05893393393393393
   },
   "3231.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 0,
    "breach_rate": 0.0,
    "kupiec_p": null,
@@ -268,49 +273,49 @@
    "backtest_breach_rate": 0.049374730487279
   },
   "3324.TWO": {
-   "n": 14,
+   "n": 15,
    "breaches": 2,
-   "breach_rate": 0.14285714285714285,
+   "breach_rate": 0.13333333333333333,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.050603118564283615
   },
   "3443.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 1,
-   "breach_rate": 0.07142857142857142,
+   "breach_rate": 0.06666666666666667,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.04933196300102775
   },
   "3661.TW": {
-   "n": 14,
-   "breaches": 1,
-   "breach_rate": 0.07142857142857142,
+   "n": 15,
+   "breaches": 2,
+   "breach_rate": 0.13333333333333333,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.06834862385321101
   },
   "3711.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 1,
-   "breach_rate": 0.07142857142857142,
+   "breach_rate": 0.06666666666666667,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "backtest_breach_rate": 0.04266815725731321
   },
   "6669.TW": {
-   "n": 14,
+   "n": 15,
    "breaches": 1,
-   "breach_rate": 0.07142857142857142,
+   "breach_rate": 0.06666666666666667,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.06666666666666667
+   "backtest_breach_rate": 0.065625
   },
   "AAPL": {
    "n": 18,
@@ -414,6 +419,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 0
+  "forecasts_added": 18
  }
 }
