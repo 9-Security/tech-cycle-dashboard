@@ -1,5 +1,5 @@
 {
- "as_of": "20261228T093132Z",
+ "as_of": "20261228T121639Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -82,7 +82,7 @@
     "scored": 180,
     "pending": 10
    },
-   "backtest_breach_rate_mean": 0.047135955082913523
+   "backtest_breach_rate_mean": 0.04714541045356405
   },
   "TW": {
    "n": 270,
@@ -141,7 +141,7 @@
     },
     "yellow": {
      "n": 1,
-     "realized_vol_ann": 0.2558878503348453,
+     "realized_vol_ann": 0.2558878503348442,
      "forecast_vol_ann": 0.4485316289539011
     }
    },
@@ -369,7 +369,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04793872919818457
+   "backtest_breach_rate": 0.04803328290468986
   },
   "META": {
    "n": 18,
@@ -419,6 +419,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 18
+  "forecasts_added": 0
  }
 }
