@@ -1,15 +1,6 @@
 {
- "as_of": "20261228T213147Z",
- "events": [
-  {
-   "type": "light_change",
-   "date": "2026-12-28",
-   "from": "red",
-   "to": "yellow",
-   "confirmed_closes": 2,
-   "vol_percentile": 0.7413106639406004
-  }
- ],
+ "as_of": "20261228T214644Z",
+ "events": [],
  "recent": [
   {
    "type": "cap_band_change",
