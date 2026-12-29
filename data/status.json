@@ -1,9 +1,9 @@
 {
- "as_of": "20261229T004638Z",
+ "as_of": "20261229T010144Z",
  "DATA_SOURCE": "REAL",
  "data_source": "REAL",
  "engine_version": "3.9.0",
- "git_sha": "35383a4486f2",
+ "git_sha": "edf9fff71c71",
  "n_months": 323,
  "panel_start": "2000-01-31",
  "panel_end": "2026-11-30",
@@ -53,11 +53,11 @@
   "signals": {
    "vix": 20.257894616377982,
    "vix_last": 15.430000305175781,
-   "overheat_score": 0.7777533834933341,
-   "val_z": -1.9253755427286552,
+   "overheat_score": 0.7777533258343767,
+   "val_z": -1.92537565804657,
    "val_src": "PE",
-   "pe_agg": 22.622736068821155,
-   "pe_level": 22.917392306060822,
+   "pe_agg": 22.622735628652322,
+   "pe_level": 22.917391860158883,
    "capex_z": 3.4808823097153234,
    "capex_ratio_firm": 0.31183051547155766,
    "capex_src": "SEC",
@@ -73,9 +73,9 @@
   "label": "v3 candidate: valuation/Capex tilts + vol targeting",
   "design_date": "2026-12-19",
   "panel_end": "2026-11-30",
-  "executed_weight": 0.009183448628176025,
+  "executed_weight": 0.009183448628176015,
   "month_end": {
-   "weight": 0.009183448628176025,
+   "weight": 0.009183448628176015,
    "state": {
     "code": 2,
     "label": "Vol-capped"
@@ -83,8 +83,8 @@
    "tilt": -0.7221538699292303,
    "base_weight": 0.027846130070769748,
    "earnings_cut_active": false,
-   "vol_forecast": 0.6064416799879333,
-   "vol_scale": 0.32979263563147493
+   "vol_forecast": 0.606441679987934,
+   "vol_scale": 0.3297926356314746
   },
   "params": {
    "c_px": 0.25,
@@ -101,16 +101,16 @@
   "provisional": {
    "month": "2026-12",
    "data_through": "2026-12-28",
-   "weight": 0.02970315928302618,
+   "weight": 0.029703144143451744,
    "state": {
     "code": 2,
     "label": "Vol-capped"
    },
-   "tilt": -0.6944675527806722,
-   "base_weight": 0.05553244721932782,
+   "tilt": -0.6944675816101509,
+   "base_weight": 0.055532418389849125,
    "earnings_cut_active": false,
-   "vol_forecast": 0.3739160988916202,
-   "vol_scale": 0.5348793501880488
+   "vol_forecast": 0.37391609535781495,
+   "vol_scale": 0.5348793552430852
   },
   "since_design": null,
   "note": "Candidate only. Live posture remains the v2 regime model until v3 earns out-of-sample evidence after its design date.",
@@ -122,14 +122,14 @@
   }
  },
  "metrics": {
-  "sharpe": 0.08003803975358584,
-  "sortino": 0.10009605691508158,
-  "cagr": 0.020382986888836108,
-  "ann_vol": 0.14454319081954725,
-  "max_dd": -0.7190494336038702,
-  "calmar": 0.028347128773437362,
-  "final_nav": 1.7213784935706142,
-  "period_return": 0.7213784935706142,
+  "sharpe": 0.08003810435646277,
+  "sortino": 0.10009614106813479,
+  "cagr": 0.020382985764475503,
+  "ann_vol": 0.1445433267666409,
+  "max_dd": -0.7190495015100608,
+  "calmar": 0.028347124532691594,
+  "final_nav": 1.7213784425153993,
+  "period_return": 0.7213784425153993,
   "ann_turnover": 1.4674922600619194,
   "avg_weight": 0.6160990712074303,
   "total_cost": 0.05925000000000001,
@@ -143,42 +143,42 @@
   "headline_source": "base_rate",
   "headline_p": 0.1553398058252427,
   "base_rate": 0.1553398058252427,
-  "model_p": 0.31622568366958315,
+  "model_p": 0.31622730340185307,
   "model_ci90": [
-   0.06532175606992915,
-   0.643671766450773
+   0.06532356436144605,
+   0.64367133746509
   ],
   "as_of_row": "2026-12-31",
   "vol_forecast_next_month": {
    "date": "2026-12-31",
-   "vol": 0.2919618044587878,
+   "vol": 0.29196133283992876,
    "band90": [
-    0.16082747152170762,
-    0.5598108453302131
+    0.16082611695510218,
+    0.5598099851913946
    ],
-   "current_rv21": 0.3739160988916202
+   "current_rv21": 0.37391609535781495
   },
-  "vol_forecast_oos_r2": 0.4959058309528981,
+  "vol_forecast_oos_r2": 0.4959036894859362,
   "short_term": {
    "date": "2026-12-28",
    "model": "har_vix",
    "label": "HAR + VIX",
    "spec": "log",
-   "vol_1d_ann": 0.2652748874757231,
-   "vol_1d": 0.01671074717455729,
+   "vol_1d_ann": 0.2652724665347031,
+   "vol_1d": 0.01671059466960782,
    "var_quantile": {
-    "used": -1.680393675060366,
-    "insample": -1.6377997007475713,
+    "used": -1.6804013321137445,
+    "insample": -1.63781213906368,
     "source": "oos"
    },
-   "var95_1d_insample_simple_ret": 0.026997723104970284,
-   "var95_1d": 0.028080633857658955,
-   "var95_1d_simple_ret": 0.02769003746284937,
-   "vol_5d_ann": 0.2542467291607663,
-   "vol_5d": 0.035812950816838406,
-   "ewma_vol_ann": 0.4219423204495574,
+   "var95_1d_insample_simple_ret": 0.026997682315836657,
+   "var95_1d": 0.028080505543221817,
+   "var95_1d_simple_ret": 0.027689912701435837,
+   "vol_5d_ann": 0.25424644609758046,
+   "vol_5d": 0.03581291094482909,
+   "ewma_vol_ann": 0.42194231953748645,
    "vol_hist_percentile": 0.7413106639406004,
-   "vol_hist_median": 0.19059639113857127,
+   "vol_hist_median": 0.19059627550949063,
    "vol_hist_start": "1990-02-01",
    "vol_hist_days": 9293
   },
@@ -193,25 +193,25 @@
   },
   "date": "2026-12-28",
   "vol_percentile": 0.7413106639406004,
-  "vol_ann": 0.2652748874757231,
-  "vol_median": 0.19059639113857127,
-  "vol_ratio": 1.3918148496466418,
-  "daily_move": 0.01671074717455729,
-  "var95": 0.02769003746284937,
+  "vol_ann": 0.2652724665347031,
+  "vol_median": 0.19059627550949063,
+  "vol_ratio": 1.3918029920867683,
+  "daily_move": 0.01671059466960782,
+  "var95": 0.027689912701435837,
   "hist_start": "1990-02-01",
   "mtd_month": "2026-12",
-  "mtd_return": 0.035495589831425534,
-  "pe": 22.917392306060822,
-  "val_z": -1.9253755427286552,
+  "mtd_return": 0.035495612492464135,
+  "pe": 22.917391860158883,
+  "val_z": -1.92537565804657,
   "val_state": "below",
   "earn_score": 0.6261233965030474,
   "earn_state": "growing"
  },
  "exposure_cap": {
   "date": "2026-12-28",
-  "forecast_vol_5d_ann": 0.2542467291607663,
-  "target_vol": 0.19059639113857127,
-  "cap_raw": 0.7496513004029743,
+  "forecast_vol_5d_ann": 0.25424644609758046,
+  "target_vol": 0.19059627550949063,
+  "cap_raw": 0.7496516802297377,
   "cap": 0.7,
   "band": "C",
   "rule": {
