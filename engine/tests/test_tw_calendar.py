@@ -82,3 +82,32 @@ def test_missing_index_row_as_loaded_is_kept_when_the_stocks_traded():
     px, wl = _null_index_case(n_moved=4, absent=True)
     out, rep = tw_calendar.clean(px, wl)
     assert "2026-11-25" not in out["S0.TW"].index.strftime("%Y-%m-%d") and rep["total"] == 6
+
+
+def _after_index_case(n_moved: int, n: int = 18):
+    # 2026-12-28: Yahoo's ^TWII ends 12-24 (12-28 close null). S0 (2330) closed at the
+    # same price as on 12-24; n_moved of the other names moved.
+    days = ["2026-12-23", "2026-12-24", "2026-12-28"]
+    px = {"^TWII": _df(days[:2], [37271.13, 38040.02])}
+    wl = {"stocks": [{"symbol": f"S{i}.TW", "market": "TW"} for i in range(n)]}
+    px["S0.TW"] = _df(days, [2065.0, 2120.0, 2120.0])
+    for i in range(1, n):
+        px[f"S{i}.TW"] = _df(days, [10.0, 11.0, 11.5 if i <= n_moved else 11.0])
+    return px, wl
+
+
+def test_unchanged_close_after_index_end_kept_when_the_market_traded():
+    px, wl = _after_index_case(n_moved=17)
+    out, rep = tw_calendar.clean(px, wl)
+    assert list(out["S0.TW"].index.strftime("%Y-%m-%d")) == ["2026-12-23", "2026-12-24", "2026-12-28"]
+    assert rep["total"] == 0
+    assert rep["after_index_open_days"] == {"2026-12-28": {"moved": 17, "of": 18, "open": True}}
+
+
+def test_unchanged_close_after_index_end_dropped_on_a_closure():
+    # Typhoon-style weekday closure: Yahoo repeats almost every close; few names moved.
+    px, wl = _after_index_case(n_moved=3)
+    out, rep = tw_calendar.clean(px, wl)
+    assert "2026-12-28" not in out["S0.TW"].index.strftime("%Y-%m-%d")
+    assert rep["after_index_open_days"] == {}
+    assert rep["total"] == 18 - 3   # every unchanged bar after the index end

@@ -14,9 +14,12 @@ bar is dropped if
   * ^TWII's close is exactly unchanged from its previous bar (a market-wide
     closure carried forward in the index too: e.g. typhoon days).
 Bars before the first ^TWII bar are kept (no evidence). Bars after the last
-^TWII bar are kept only if their close moved (guards against an index series
-that lags a day, while dropping the carried-forward bar Yahoo emits on a
-weekday closure).
+^TWII bar are kept if their close moved (guards against an index series that
+lags a day, while dropping the carried-forward bar Yahoo emits on a weekday
+closure). An unchanged close there is kept too when the other Taiwan stocks
+show the market traded that day (same MIN_NAMES / MOVED_SHARE rule as below):
+on 2026-12-28 ^TWII's close was null, 2330 closed at 2,120 as on 12-24, and
+its real bar was dropped while 17 of 18 names moved.
 
 Index missing on a trading day (2026-11-25 fix): Yahoo sometimes returns a
 ^TWII row with a null close (the loader drops it, so the day has no index bar)
@@ -38,7 +41,8 @@ log = logging.getLogger(__name__)
 
 RULE = ("Taiwan stock bars dropped inside the ^TWII window when ^TWII has no bar that day or its close is "
         "unchanged from the previous bar (market closed; Yahoo carried a price forward); a day without a ^TWII "
-        "close counts as open only if >= 5 Taiwan stocks have a bar and >= 80% of them moved")
+        "close counts as open only if >= 5 Taiwan stocks have a bar and >= 80% of them moved; after the last ^TWII "
+        "close an unchanged bar is dropped unless that day passes the same test")
 
 
 MIN_NAMES, MOVED_SHARE = 5, 0.8
@@ -58,19 +62,34 @@ def index_gap_days(twii_close: pd.Series, prices: dict[str, pd.DataFrame], tw_sy
     lo, hi, have = c_idx.index[0], c_idx.index[-1], set(c_idx.index)
     closes = {s: prices[s]["close"].dropna() for s in tw_symbols}
     days = sorted({d for c in closes.values() for d in c.index if lo <= d <= hi and d not in have})
-    out = {}
-    for d in days:
-        moved = of = 0
-        for c in closes.values():
-            if d not in c.index:
-                continue
-            prev = c[c.index < d]
-            if prev.empty:
-                continue
-            of += 1
-            moved += bool(c.loc[d] != prev.iloc[-1])
-        out[d] = {"moved": moved, "of": of, "open": of >= MIN_NAMES and moved >= MOVED_SHARE * of}
-    return out
+    return {d: _evidence(closes, d) for d in days}
+
+
+def _evidence(closes: dict[str, pd.Series], d: pd.Timestamp) -> dict:
+    """How many Taiwan stocks have a bar on `d` and how many of them moved: {moved, of, open}."""
+    moved = of = 0
+    for c in closes.values():
+        if d not in c.index:
+            continue
+        prev = c[c.index < d]
+        if prev.empty:
+            continue
+        of += 1
+        moved += bool(c.loc[d] != prev.iloc[-1])
+    return {"moved": moved, "of": of, "open": of >= MIN_NAMES and moved >= MOVED_SHARE * of}
+
+
+def after_index_days(twii_close: pd.Series, prices: dict[str, pd.DataFrame], tw_symbols: list[str]) -> dict:
+    """Days after the last usable ^TWII close with Taiwan stock bars, with the same evidence as
+    index_gap_days: {date: {moved, of, open}}. On an open day a stock's unchanged close is a real
+    price, not a carried-forward holiday bar (2026-12-28: ^TWII null, 2330 closed 2,120 as on 12-24)."""
+    c_idx = twii_close.dropna()
+    if c_idx.empty:
+        return {}
+    hi = c_idx.index[-1]
+    closes = {s: prices[s]["close"].dropna() for s in tw_symbols}
+    days = sorted({d for c in closes.values() for d in c.index if d > hi})
+    return {d: _evidence(closes, d) for d in days}
 
 
 def clean(prices: dict[str, pd.DataFrame], watchlist: dict, benchmark: str = "^TWII",
@@ -89,6 +108,8 @@ def clean(prices: dict[str, pd.DataFrame], watchlist: dict, benchmark: str = "^T
         open_days = open_days.union(pd.DatetimeIndex(recovered))
         log.warning("tw calendar: %s has no close on %s but the stocks traded; kept as open day(s)",
                     benchmark, ", ".join(str(d.date()) for d in recovered))
+    after_ev = after_index_days(b["close"], prices, tw)
+    after_open = pd.DatetimeIndex(sorted(d for d, v in after_ev.items() if v["open"]))
     out, dropped = dict(prices), {}
     for spec in watchlist["stocks"]:
         s = spec["symbol"]
@@ -98,13 +119,14 @@ def clean(prices: dict[str, pd.DataFrame], watchlist: dict, benchmark: str = "^T
         idx = df.index
         inside = (idx >= lo) & (idx <= hi)
         bad = inside & ~idx.isin(open_days)
-        # After the last ^TWII bar: keep a bar only if its close moved (an
-        # unchanged close there is the typical carried-forward holiday bar,
-        # e.g. a typhoon day while ^TWII still ends the day before).
+        # After the last ^TWII bar: an unchanged close is the typical carried-
+        # forward holiday bar (e.g. a typhoon day while ^TWII still ends the day
+        # before), unless the other Taiwan stocks show the market traded that
+        # day (same >= 5 names / >= 80% moved rule as for gaps inside the window).
         after = idx > hi
         if after.any():
             c = df["close"]
-            bad |= after & (c == c.shift(1)).to_numpy()
+            bad |= after & (c == c.shift(1)).to_numpy() & ~idx.isin(after_open)
         if bad.any():
             out[s] = df[~bad]
             dropped[s] = {"n": int(bad.sum()), "last": [str(d.date()) for d in idx[bad][-max_listed:]]}
@@ -112,4 +134,5 @@ def clean(prices: dict[str, pd.DataFrame], watchlist: dict, benchmark: str = "^T
     log.info("tw calendar: dropped %d holiday bars across %d Taiwan stocks", total, len(dropped))
     return out, {"rule": RULE, "applied": True, "window": [str(lo.date()), str(hi.date())],
                  "total": total, "by_symbol": dropped,
-                 "index_gap_open_days": {str(d.date()): gaps[d] for d in recovered}}
+                 "index_gap_open_days": {str(d.date()): gaps[d] for d in recovered},
+                 "after_index_open_days": {str(d.date()): after_ev[d] for d in after_open}}
