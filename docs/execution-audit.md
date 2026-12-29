@@ -18,7 +18,7 @@ python engine/tools/index_deploy.py --first 2027-02
 python engine/tools/index_deploy.py --first 2027-02 --panel 2027-01
 ```
 
-The lookup verifies the tagged commit and file hashes. Compare both outputs and inspect the first snapshot for missing rows. Cross-check the Actions deploy job if the index job failed or tags are missing. Git tags can be deleted or moved by privileged users. Restrict updates and deletion of `audit/full/**` with a ruleset while allowing the workflow to create tags. No historical backfill is implied.
+Only runs that push a data commit are indexed: a full run that writes nothing (e.g. started during the US session) has no build of its own and its snapshot job is skipped (2026-12-28 such a run failed the job instead). The lookup verifies the tagged commit and file hashes. Compare both outputs and inspect the first snapshot for missing rows. Cross-check the Actions deploy job if the index job failed or tags are missing. Git tags can be deleted or moved by privileged users. Restrict updates and deletion of `audit/full/**` with a ruleset while allowing the workflow to create tags. No historical backfill is implied.
 
 ## Private retrieval
 

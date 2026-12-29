@@ -107,6 +107,10 @@ jobs:
       pit_ran: ${{ steps.pit.outputs.ran }}
       archive: ${{ steps.archive.outcome }}
       archive_ran: ${{ steps.archive.outputs.ran }}
+      # "yes" only when this run pushed a data commit. A run that wrote nothing
+      # (e.g. a manual or watchdog run during the US session) has no build of its
+      # own to index: the snapshot job is skipped instead of failing.
+      committed: ${{ steps.commit.outputs.committed }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -198,6 +202,7 @@ jobs:
         working-directory: engine
         run: python tools/validate_data.py --data ../data --base-ref HEAD
       - name: Commit refreshed data
+        id: commit
         env:
           SCOPE: ${{ steps.scope.outputs.scope }}
           GH_TOKEN: ${{ github.token }}
@@ -224,7 +229,10 @@ jobs:
               # Re-validate after the rebase: the merged files must still be valid
               # and the ledger still append-only against the new base.
               (cd engine && python tools/validate_data.py --data ../data --base-ref HEAD~1) || exit 1
-              git -c http.extraheader="$AUTH" push "$URL" HEAD:main && exit 0
+              if git -c http.extraheader="$AUTH" push "$URL" HEAD:main; then
+                echo "committed=yes" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
             else
               git rebase --abort || true
             fi
@@ -310,7 +318,7 @@ jobs:
 
   snapshot:
     needs: [refresh, build, deploy]
-    if: always() && needs.refresh.result == 'success' && needs.refresh.outputs.scope == 'full' && needs.deploy.result == 'success'
+    if: always() && needs.refresh.result == 'success' && needs.refresh.outputs.scope == 'full' && needs.refresh.outputs.committed == 'yes' && needs.deploy.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
