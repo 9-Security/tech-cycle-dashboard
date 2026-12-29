@@ -1,5 +1,5 @@
 {
- "as_of": "20261229T045716Z",
+ "as_of": "20261229T213140Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -38,10 +38,12 @@
     "verdict": "before_first_look",
     "next_look": 60
    },
-   "logged": 0,
-   "logged_since": null,
-   "status_counts": {},
-   "backtest_breach_rate_mean": 0.047127458702295524
+   "logged": 10,
+   "logged_since": "2026-12-29",
+   "status_counts": {
+    "pending": 10
+   },
+   "backtest_breach_rate_mean": 0.04712841993662031
   },
   "TW": {
    "n": 0,
@@ -77,7 +79,98 @@
    "backtest_breach_rate_mean": 0.04923044855475781
   }
  },
- "stocks": {},
+ "stocks": {
+  "AAPL": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.03989928336238621
+  },
+  "MSFT": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.04590598101964246
+  },
+  "AMZN": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.041832352473357724
+  },
+  "GOOGL": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.04796640141467728
+  },
+  "META": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.05139442231075697
+  },
+  "NVDA": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.04426768113435933
+  },
+  "ORCL": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.04645773559920547
+  },
+  "AMD": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.053790886746076766
+  },
+  "INTC": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.048024201172244284
+  },
+  "AVGO": {
+   "n": 0,
+   "breaches": 0,
+   "breach_rate": null,
+   "kupiec_p": null,
+   "christoffersen_p": null,
+   "verdict": "insufficient",
+   "backtest_breach_rate": 0.051745254133496635
+  }
+ },
  "current_model": "618806f78b63",
  "model_id_aliases": {},
  "other_models": {
@@ -90,6 +183,6 @@
    "US",
    "TW"
   ],
-  "forecasts_added": 0
+  "forecasts_added": 10
  }
 }
