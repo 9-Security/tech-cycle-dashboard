@@ -1,5 +1,5 @@
 {
- "as_of": "20261230T034421Z",
+ "as_of": "20261230T213117Z",
  "events": [],
  "recent": [
   {
@@ -60,13 +60,13 @@
    "confirmed": "yellow",
    "candidate": null,
    "count": 0,
-   "last_date": "2026-12-29"
+   "last_date": "2026-12-30"
   },
   "cap": {
    "confirmed": "C",
-   "candidate": null,
-   "count": 0,
-   "last_date": "2026-12-29"
+   "candidate": "B",
+   "count": 1,
+   "last_date": "2026-12-30"
   }
  }
 }
