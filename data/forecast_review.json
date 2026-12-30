@@ -1,5 +1,5 @@
 {
- "as_of": "20261230T024109Z",
+ "as_of": "20261230T034421Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -76,7 +76,7 @@
    "logged": 0,
    "logged_since": null,
    "status_counts": {},
-   "backtest_breach_rate_mean": 0.04921562473994298
+   "backtest_breach_rate_mean": 0.04923195980479318
   }
  },
  "stocks": {
