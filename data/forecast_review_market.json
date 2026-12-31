@@ -1,5 +1,5 @@
 {
- "as_of": "20261231T035258Z",
+ "as_of": "20261231T213133Z",
  "settings": {
   "var_level": 0.05,
   "min_days_var": 250,
@@ -15,18 +15,18 @@
  },
  "targets": {
   "var_1d": {
-   "n": 24,
+   "n": 25,
    "breaches": 2,
-   "breach_rate": 0.08333333333333333,
+   "breach_rate": 0.08,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "first_date": "2026-11-23",
-   "var_ratio": 0.7685430826693255,
+   "var_ratio": 0.7717332581827385,
    "rolling": {
-    "n": 24,
+    "n": 25,
     "breaches": 2,
-    "breach_rate": 0.08333333333333333
+    "breach_rate": 0.08
    },
    "by_light": {
     "red": {
@@ -35,9 +35,9 @@
      "forecast_vol_ann": 0.42561948409888384
     },
     "yellow": {
-     "n": 3,
-     "realized_vol_ann": 0.0823388630571795,
-     "forecast_vol_ann": 0.2608576140027352
+     "n": 4,
+     "realized_vol_ann": 0.13050445479221834,
+     "forecast_vol_ann": 0.25518249810322025
     }
    },
    "interim": {
@@ -64,7 +64,7 @@
     "verdict": "before_first_look",
     "next_look": 60
    },
-   "logged": 25,
+   "logged": 26,
    "logged_since": "2026-11-23",
    "other_models": {
     "8d7e08f31003": 1
@@ -72,9 +72,9 @@
    "pending": 1
   },
   "vol_5d": {
-   "n": 20,
-   "var_ratio": 0.8204587968446221,
-   "logged": 25,
+   "n": 21,
+   "var_ratio": 0.7869499946353612,
+   "logged": 26,
    "logged_since": "2026-11-23",
    "other_models": {
     "8d7e08f31003": 1
@@ -82,9 +82,12 @@
    "pending": 5
   },
   "vol_1m": {
-   "n": 0,
+   "n": 1,
    "verdict": "insufficient",
-   "logged": 1,
+   "mean_log_error": -0.10755266942653287,
+   "mae_log": 0.10755266942653287,
+   "band_coverage": 1.0,
+   "logged": 2,
    "logged_since": "2026-11-30",
    "other_models": {
     "ebc4fcd6e218": 1
@@ -92,16 +95,16 @@
    "pending": 1
   },
   "var_1d_challenger": {
-   "n": 24,
+   "n": 25,
    "breaches": 0,
    "breach_rate": 0.0,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "first_date": "2026-11-23",
-   "var_ratio": 0.7685430826693255,
+   "var_ratio": 0.7717332581827385,
    "rolling": {
-    "n": 24,
+    "n": 25,
     "breaches": 0,
     "breach_rate": 0.0
    },
@@ -112,9 +115,9 @@
      "forecast_vol_ann": 0.42561948409888384
     },
     "yellow": {
-     "n": 3,
-     "realized_vol_ann": 0.0823388630571795,
-     "forecast_vol_ann": 0.2608576140027352
+     "n": 4,
+     "realized_vol_ann": 0.13050445479221834,
+     "forecast_vol_ann": 0.25518249810322025
     }
    },
    "interim": {
@@ -141,7 +144,7 @@
     "verdict": "before_first_look",
     "next_look": 60
    },
-   "logged": 25,
+   "logged": 26,
    "logged_since": "2026-11-23",
    "other_models": {
     "117dc393ad20": 1
@@ -149,18 +152,18 @@
    "pending": 1
   },
   "exposure_cap_5d": {
-   "n": 21,
-   "median_ratio": 0.8557094892262732,
+   "n": 22,
+   "median_ratio": 0.8399654855323428,
    "share_above_overshoot": 0.0,
    "overshoot": 1.5,
-   "logged": 26,
+   "logged": 27,
    "logged_since": "2026-11-20",
    "other_models": {},
    "pending": 5
   }
  },
  "last_run": {
-  "forecasts_added": 0,
+  "forecasts_added": 15,
   "new_var_breaches": []
  },
  "panel": {
@@ -179,60 +182,60 @@
   ],
   "per_symbol": {
    "EEM": {
-    "n": 25,
+    "n": 26,
     "breaches": 0,
     "rate": 0.0
    },
    "EWG": {
-    "n": 25,
+    "n": 26,
     "breaches": 1,
-    "rate": 0.04
+    "rate": 0.038461538461538464
    },
    "EWJ": {
-    "n": 25,
+    "n": 26,
     "breaches": 1,
-    "rate": 0.04
+    "rate": 0.038461538461538464
    },
    "EWU": {
-    "n": 25,
+    "n": 26,
     "breaches": 2,
-    "rate": 0.08
+    "rate": 0.07692307692307693
    },
    "SPY": {
-    "n": 25,
+    "n": 26,
     "breaches": 1,
-    "rate": 0.04
+    "rate": 0.038461538461538464
    },
    "XLE": {
-    "n": 25,
+    "n": 26,
     "breaches": 1,
-    "rate": 0.04
+    "rate": 0.038461538461538464
    },
    "XLF": {
-    "n": 25,
+    "n": 26,
     "breaches": 1,
-    "rate": 0.04
+    "rate": 0.038461538461538464
    },
    "XLV": {
-    "n": 25,
+    "n": 26,
     "breaches": 1,
-    "rate": 0.04
+    "rate": 0.038461538461538464
    },
    "^NDX": {
-    "n": 24,
+    "n": 25,
     "breaches": 0,
     "rate": 0.0
    },
    "^SOX": {
-    "n": 24,
+    "n": 25,
     "breaches": 0,
     "rate": 0.0
    }
   },
-  "logged": 258,
-  "n": 248,
-  "n_dates": 25,
-  "rate": 0.03225806451612903,
+  "logged": 268,
+  "n": 258,
+  "n_dates": 26,
+  "rate": 0.031007751937984496,
   "interim": {
    "looks": [
     {
@@ -256,20 +259,20 @@
   }
  },
  "challenger_comparison": {
-  "common_days": 24,
+  "common_days": 25,
   "incumbent": {
-   "n": 24,
+   "n": 25,
    "breaches": 2,
-   "breach_rate": 0.08333333333333333,
+   "breach_rate": 0.08,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "first_date": "2026-11-23",
-   "var_ratio": 0.7685430826693255,
+   "var_ratio": 0.7717332581827385,
    "rolling": {
-    "n": 24,
+    "n": 25,
     "breaches": 2,
-    "breach_rate": 0.08333333333333333
+    "breach_rate": 0.08
    },
    "by_light": {
     "red": {
@@ -278,9 +281,9 @@
      "forecast_vol_ann": 0.42561948409888384
     },
     "yellow": {
-     "n": 3,
-     "realized_vol_ann": 0.0823388630571795,
-     "forecast_vol_ann": 0.2608576140027352
+     "n": 4,
+     "realized_vol_ann": 0.13050445479221834,
+     "forecast_vol_ann": 0.25518249810322025
     }
    },
    "interim": {
@@ -309,16 +312,16 @@
    }
   },
   "challenger": {
-   "n": 24,
+   "n": 25,
    "breaches": 0,
    "breach_rate": 0.0,
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
    "first_date": "2026-11-23",
-   "var_ratio": 0.7685430826693255,
+   "var_ratio": 0.7717332581827385,
    "rolling": {
-    "n": 24,
+    "n": 25,
     "breaches": 0,
     "breach_rate": 0.0
    },
@@ -329,9 +332,9 @@
      "forecast_vol_ann": 0.42561948409888384
     },
     "yellow": {
-     "n": 3,
-     "realized_vol_ann": 0.0823388630571795,
-     "forecast_vol_ann": 0.2608576140027352
+     "n": 4,
+     "realized_vol_ann": 0.13050445479221834,
+     "forecast_vol_ann": 0.25518249810322025
     }
    },
    "interim": {

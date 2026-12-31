@@ -1,60 +1,60 @@
 {
- "as_of": "20261231T035258Z",
+ "as_of": "20261231T213133Z",
  "DATA_SOURCE": "REAL",
  "data_source": "REAL",
  "engine_version": "3.9.0",
- "git_sha": "385c7698de49",
- "n_months": 323,
+ "git_sha": "016219dc378b",
+ "n_months": 324,
  "panel_start": "2000-01-31",
- "panel_end": "2026-11-30",
+ "panel_end": "2026-12-31",
  "regime": {
   "code": 2,
   "label": "Shock"
  },
  "signals": {
-  "vix": 23.73238082159133,
-  "vix_last": 21.959999084472656,
-  "overheat_score": 0.9616107278232421,
-  "val_z": -1.7598018626069132,
+  "vix": 19.77090900594538,
+  "vix_last": 17.690000534057617,
+  "overheat_score": 0.6929993544521607,
+  "val_z": -2.094883600811002,
   "val_src": "PE",
-  "pe_agg": 23.2729020309317,
-  "pe_level": 23.57602653900271,
-  "capex_z": 3.6830233182533973,
-  "capex_ratio_firm": 0.3110951945672479,
+  "pe_agg": 21.982102414651514,
+  "pe_level": 22.26841453730608,
+  "capex_z": 3.4808823097153234,
+  "capex_ratio_firm": 0.31183051547155766,
   "capex_src": "SEC",
-  "earn_score": 0.27154020877325175,
+  "earn_score": 0.6261233965030474,
   "earn_src": "SEC",
   "shock_flag": 1
  },
  "weights": {
   "executed_weight": 0.25,
   "recommended_weight": 0.25,
-  "in_force_month": "2026-12",
-  "note": "Risk weight decided at 2026-11-30 month-end and held through 2026-12 (lag-1).",
+  "in_force_month": "2027-01",
+  "note": "Risk weight decided at 2026-12-31 month-end and held through 2027-01 (lag-1).",
   "target_weight": 0.25
  },
  "mode": "rule_based",
- "interpretation": "Official regime at 2026-11-30 month-end: Shock (risk weight 0.25 held through 2026-12). Month-to-date (2026-12, data through 2026-12-30) signals point to Shock; if the month ended today next month's weight would be 0.25. Parameters were chosen by walk-forward using data through Dec 2025 only. These are rule-based trigger distances, not return forecasts.",
+ "interpretation": "Official regime at 2026-12-31 month-end: Shock (risk weight 0.25 held through 2027-01). Parameters were chosen by walk-forward using data through Dec 2026 only. These are rule-based trigger distances, not return forecasts.",
  "triggers": [
   {
    "id": "shock",
    "signal": "VIX (monthly mean)",
-   "value": 19.869999885559082,
+   "value": 19.77090900594538,
    "threshold": 18.0,
    "direction": "above",
-   "distance": -1.869999885559082,
+   "distance": -1.7709090059453807,
    "active": true,
    "weight": 0.25
   },
   {
    "id": "overheat",
    "signal": "Overheat score",
-   "value": 0.7193833979207984,
+   "value": 0.6929993544521607,
    "threshold": 1.5,
    "direction": "above",
-   "distance": 0.7806166020792016,
+   "distance": 0.8070006455478393,
    "active": false,
-   "weight": 0.75
+   "weight": 0.5
   },
   {
    "id": "digestion",
@@ -73,8 +73,8 @@
    "horizon": "1-3 months",
    "thesis": "Signals stay on their current side of every threshold; regime remains Shock.",
    "flip_conditions": [
-    "VIX 19.87 vs Shock threshold 18.00",
-    "Overheat 0.72 vs threshold 1.50",
+    "VIX 19.77 vs Shock threshold 18.00",
+    "Overheat 0.69 vs threshold 1.50",
     "Earnings score 0.63 vs Digestion threshold -1.50"
    ],
    "suggested_defensive_posture": {
@@ -85,20 +85,20 @@
   {
    "id": "overheat",
    "horizon": "1-3 months",
-   "thesis": "Valuation extension + Capex intensity lift the overheat score by 0.78 to cross 1.50 while VIX stays below 18.00.",
+   "thesis": "Valuation extension + Capex intensity lift the overheat score by 0.81 to cross 1.50 while VIX stays below 18.00.",
    "flip_conditions": [
     "Overheat score > threshold",
     "Shock not active (Shock has priority)"
    ],
    "suggested_defensive_posture": {
-    "risk_weight": 0.75,
+    "risk_weight": 0.5,
     "rationale": "Overheat defense weight, applied the month after the signal."
    }
   },
   {
    "id": "shock",
    "horizon": "1-3 months",
-   "thesis": "Shock trigger already active (monthly-average VIX 19.87 > 18.00); Shock overrides every other regime.",
+   "thesis": "Shock trigger already active (monthly-average VIX 19.77 > 18.00); Shock overrides every other regime.",
    "flip_conditions": [
     "Monthly mean VIX > threshold"
    ],
