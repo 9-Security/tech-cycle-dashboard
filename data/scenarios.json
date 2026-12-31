@@ -1,9 +1,9 @@
 {
- "as_of": "20261230T213117Z",
+ "as_of": "20261231T023630Z",
  "DATA_SOURCE": "REAL",
  "data_source": "REAL",
  "engine_version": "3.9.0",
- "git_sha": "48f3418bb847",
+ "git_sha": "04d758ed12ee",
  "n_months": 323,
  "panel_start": "2000-01-31",
  "panel_end": "2026-11-30",
