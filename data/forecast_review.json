@@ -1,5 +1,5 @@
 {
- "as_of": "20270102T001634Z",
+ "as_of": "20270102T024044Z",
  "settings": {
   "var_level": 0.05,
   "min_days_stock": 250,
@@ -82,7 +82,7 @@
     "scored": 20,
     "pending": 10
    },
-   "backtest_breach_rate_mean": 0.047111445534334453
+   "backtest_breach_rate_mean": 0.04710199373849324
   },
   "TW": {
    "n": 0,
@@ -173,7 +173,7 @@
    "kupiec_p": null,
    "christoffersen_p": null,
    "verdict": "insufficient",
-   "backtest_breach_rate": 0.04801512287334594
+   "backtest_breach_rate": 0.047920604914933836
   },
   "META": {
    "n": 2,
