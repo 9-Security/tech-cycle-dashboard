@@ -1,5 +1,5 @@
 {
- "as_of": "20270101T213134Z",
+ "as_of": "20270102T001634Z",
  "settings": {
   "tolerance": 0.005,
   "months": 2,
@@ -575,8 +575,8 @@
   }
  },
  "updated": {
-  "US": "20270101T213134Z",
-  "TW": "20270101T213134Z"
+  "US": "20270102T001634Z",
+  "TW": "20270102T001634Z"
  },
  "source": {
   "TWSE": "https://www.twse.com.tw/rwd/zh/afterTrading/STOCK_DAY",
